@@ -785,6 +785,78 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 .pairD span{font-size:12px}
 #pickD{padding:16px}#pickD .closeD{padding:5px 8px;font-size:13px;margin-bottom:6px}#pickD #termD{margin:0}#pickD #listD{margin-top:10px}
 #pickD #listD label{overflow-wrap:anywhere}#listD input[type=checkbox]{min-width:18px;height:18px}
+/* D4: pastel accents on white */
+#pg-home .reviewD{background:#fff;color:#3f4546;border:1px solid #edc4d0;box-shadow:0 2px 2px #0001}
+#pg-home .reviewD b{color:#ab3c60;font-size:13px}
+.reviewD small{color:#686368}
+.reviewD strong{font-size:17px;line-height:24px}
+.pairD #weekD,.pairD #newsD{background:white;color:#454548;border:1px solid #79bfe4;padding:8px;display:flex;align-items:center;justify-content:center;gap:4px}
+.pairD #newsD{border-color:#69c5bc}
+.pairD #weekD b,.pairD #newsD b{border-radius:7px;padding:3px 9px;font-size:14px;background:#ffe3a0;color:#63471b}
+.pairD #newsD b{background:#ddf6f1;color:#006b64}
+.pairD span{color:#50565b}
+#chipsD button[aria-pressed="true"]{box-shadow:inset 0 0 0 1.6px #388e96;font-weight:700}
+#pg-home #historyD{display:flex;align-items:center;gap:10px;padding:9px 12px}
+#historyD .hc-head{margin:0;font-size:13px;flex:none}
+#new-mode-grid{display:flex;overflow:auto;scroll-snap-type:x proximity;min-width:0;flex:1;gap:8px}
+#new-mode-grid:empty:before{content:"再開できる演習はありません";color:#777;font-size:12px;padding:4px 0}
+#historyD .resume-btn{scroll-snap-align:start;flex:0 0 auto;padding:6px 36px 6px 8px;min-height:44px;border:1px solid #e7dcc1!important;background:#fffaf0;gap:6px}
+#historyD .mode-name{font-size:13px}
+#historyD .mode-desc{margin-top:1px;color:#6f695b;font-size:11px}
+#historyD .mode-icon{color:#ab761b;font-size:12px}
+#historyD .resume-del{right:3px;top:50%;transform:translateY(-50%);width:30px;height:32px;color:#806f59}
+#pg-weak .topbar{background:white;color:#454548;box-shadow:0 1px 3px #0001}
+#pg-weak .scroll-area{padding-bottom:110px}
+#pg-weak .weak-intro{font-size:14px;line-height:1.7;color:#555d60;margin:4px 0 14px}
+#pg-weak .practice{margin-top:10px;background:#e4f6f2;color:#036b62;border-radius:10px;font-weight:600;padding:10px 14px;font-size:13px}
+#pg-weak .yr-row{margin-bottom:12px}
+#bottom-nav .bn-icon{display:grid;place-items:center}
+.bn-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:520px){
+ #bottom-nav{width:calc(100% - 24px);padding:4px}
+ #bottom-nav .bn-btn{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:6px 1px;font-size:11px}
+ #pg-home #historyD{gap:7px;padding-inline:8px}
+ #historyD .hc-head{font-size:12px}
+}
+@media(min-width:900px){
+ #pg-home .scroll-area{padding:clamp(5px,1vh,12px) 16px 73px}
+ #pg-home .inner{max-width:1160px;display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:clamp(6px,1.15vh,14px)}
+ #pg-home .inner>*{min-width:0}
+ #pg-home .inner>.switchD,#pg-home .inner>.home-card{grid-column:1/-1}
+ #pg-home .inner>.switchD{margin:0!important}
+ #pg-home .inner>.home-card,#pg-home .inner>.pairD,#pg-home .inner>.top-cards,#pg-home #searchD,#pg-home #notesD{margin:0}
+ #pg-home .inner>.home-card{padding:clamp(8px,1.2vh,14px) 14px}
+ #pg-home .top-cards>*{min-height:clamp(76px,10vh,94px)}
+ #pg-home .hc-head{margin-bottom:6px;font-size:14px}
+ #pg-home #historyD .hc-head{margin-bottom:0}
+ #pg-home .year-scroll{gap:6px;scrollbar-width:thin;padding:1px 1px 4px}
+ #pg-home #year-grid .year-card{width:auto;min-width:68px;padding:7px 3px}
+ #pg-home .yc-year{font-size:17px}
+ #pg-home .yc-info{margin-top:2px;color:#60716d}
+ #pg-home .yc-stars{margin-top:4px;font-size:13px}
+ #pg-home #chipsD button{padding:8px}
+ #pg-home #groupD{margin-top:7px}
+ #pg-home #groupD .cat-card{padding:8px 10px}
+ #pg-home #notesD,#pg-home #searchD{justify-content:center;min-height:42px;padding:8px}
+ #pg-home .topbar{padding:4px 18px}
+ #pg-home .topbar .tb-btn{min-height:36px}
+ #bottom-nav{bottom:8px}
+}
+@media(min-width:900px) and (max-height:760px){
+ #pg-home .inner{gap:6px}
+ #pg-home .inner>.home-card,#pg-home #historyD{padding:6px 10px}
+ #pg-home .scroll-area{padding-top:3px;padding-bottom:61px}
+ #pg-home .switchD a{padding:4px 10px!important}
+ #pg-home .top-cards>*{min-height:68px;gap:1px;padding:4px 2px}
+ #pg-home .hc-head{font-size:13px;margin-bottom:4px}
+ #pg-home .yc-year{font-size:16px}
+ #pg-home #year-grid .year-card,#pg-home #groupD .cat-card{padding-block:5px}
+ #pg-home #chipsD button{padding:6px}
+ #pg-home #groupD{margin-top:5px}
+ #pg-home .year-scroll{padding-bottom:1px}
+ #pg-home #notesD,#pg-home #searchD{min-height:35px;padding:5px;font-size:13px}
+ #bottom-nav{bottom:5px;padding:4px}
+}
 </style>
 </head>
 <body>
@@ -798,7 +870,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span>旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=home3">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span>旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=nav4">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -818,20 +890,15 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
         <button id="newsD" onclick="$('newsDialogD').showModal()"><b>最新テーマ　›</b><span>改訂・新薬を確認</span></button>
       </div>
 <dialog id="newsDialogD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3>最新テーマ</h3><p>採用待ちの候補は「要確認」です。承認前は採点に含めません。</p><p>関連する過去問を探す</p><div id="tagsD"></div></dialog>
+<div id="historyD" class="home-card">
+ <div class="hc-head">中断した演習</div><div class="mode-grid" id="new-mode-grid"></div>
+</div>
 <div id="yearsD" class="home-card"><div class="hc-head">年度別</div><div class="year-scroll" id="year-grid"></div></div>
 <div class="home-card"><div class="hc-head">分野別</div><div id="chipsD"></div><div id="groupD" class="year-scroll" hidden></div></div>
 <button id="searchD" onclick="pickD()">⌕　年度・問題番号・キーワードで選ぶ</button>
 <button id="notesD" onclick="pickD(true)">画像付きマイノート　›</button>
 <dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off" autofocus><div id="listD"></div><button id="playD"></button></dialog>
-<details><summary>中断した演習・弱点を表示</summary>
-      <div id="historyD" class="home-card">
-       <div class="hc-head">中断した演習</div><div class="mode-grid" id="new-mode-grid"></div>
-      </div>
 
-      <div class="home-card">
-        <div class="hc-head"><span class="hc-icon">📉</span>弱点カテゴリ</div>
-        <div id="weak-cats"></div>
-      </div></details>
     </div>
   </div>
 </div>
@@ -961,6 +1028,13 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   </div>
 </div>
 
+<div id="pg-weak" class="page with-nav hidden">
+ <div class="topbar"><span class="topbar-title">弱点</span></div>
+ <div class="scroll-area"><div class="inner"><div class="home-card">
+ <h2 class="hc-head">重点的に復習したい分野</h2>
+ <p class="weak-intro">採点済みの問題が５問以上ある分野から、直近の正答率が低い順に最大４分野を表示します。各問の最後の解答で集計します。</p>
+ <div id="weak-cats"></div></div></div></div>
+</div>
 <div id="pg-search" class="page with-nav hidden">
   <div class="topbar">
     <span class="topbar-title">問題・メモ検索</span>
@@ -979,11 +1053,11 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   </div>
 </div>
 
-<nav id="bottom-nav" class="bottom-nav">
-  <button class="bn-btn active" id="bn-home"><span class="bn-icon">🏠</span><span>ホーム</span></button>
-  <button class="bn-btn" id="bn-stats"><span class="bn-icon">📋</span><span>学習記録</span></button>
-  <button class="bn-btn" id="bn-search"><span class="bn-icon">🔍</span><span>検索</span></button>
-<button class="bn-btn" onclick="pickD(true)"><span class="bn-icon">▤</span><span>ノート</span></button></nav>
+<nav id="bottom-nav" class="bottom-nav"><button class="bn-btn active" id="bn-home"><span class="bn-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg></span><span>ホーム</span></button>
+<button class="bn-btn" id="bn-stats"><span class="bn-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V11M12 20V4M20 20V8"/></svg></span><span>学習記録</span></button>
+<button class="bn-btn" id="bn-weak"><span class="bn-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12L21 3M16 8V4L20 1V5H23L20 8Z"/></svg></span><span>弱点</span></button>
+<button class="bn-btn" id="bn-notes" onclick="pickD(true)"><span class="bn-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3H20V21H6ZM3 7H8M3 12H8M3 17H8M11 8H16M11 12H16"/></svg></span><span>ノート</span></button>
+</nav>
 
 <div id="modal-bg" class="modal-bg hidden">
   <div class="modal">
@@ -1269,7 +1343,7 @@ function hydrateQuestionIds(ids) {
 }
 
 function showPage(id) {
-  ["pg-home", "pg-quiz", "pg-result", "pg-stats", "pg-search"].forEach((pageId) => {
+  ["pg-home", "pg-quiz", "pg-result", "pg-stats", "pg-weak", "pg-search"].forEach((pageId) => {
     const el = $(pageId);
     if (el) el.classList.add("hidden");
   });
@@ -1279,7 +1353,7 @@ function showPage(id) {
   window.scrollTo({ top: 0, left: 0, behavior: "auto" });
 }
 
-const NAV_PAGE_MAP = { "pg-home": "bn-home", "pg-stats": "bn-stats", "pg-search": "bn-search" };
+const NAV_PAGE_MAP = { "pg-home": "bn-home", "pg-stats": "bn-stats", "pg-weak": "bn-weak", "pg-search": "bn-home" };
 
 function updateBottomNav(pageId) {
   const nav = $("bottom-nav");
@@ -2029,7 +2103,7 @@ async function renderHome() {
 function renderResumeCards() {
   const modeGrid = $("new-mode-grid");
   if (!modeGrid) return;
-  $("historyD").hidden = progressState.savedSessions.length === 0;
+
   modeGrid.querySelectorAll(".resume-btn").forEach((el) => el.remove());
   progressState.savedSessions
     .slice()
@@ -2110,6 +2184,13 @@ function renderWeakCategories() {
       `<div class="yr-top"><span class="yr-name">${escapeHtml(item.category)}</span><span class="yr-pct">${item.pct}%</span></div>` +
       `<div class="yr-bar"><div class="yr-fill" style="width:${Math.max(item.pct, 8)}%;background:${accuracyColor(item.pct)}"></div></div>` +
       `<div class="yr-sub">${item.attempted}問挑戦 · ${item.correct}問正解 · ${item.wrong}問見直し候補</div>`;
+    if(item.wrong>0){
+      const action=document.createElement("button")
+      action.className="practice"
+      action.textContent="誤答を"+Math.min(5,item.wrong)+"問解き直す ›"
+      action.onclick=()=>startD(QUESTIONS.filter(q=>q.category===item.category&&recordForQuestion(q)?.correct===false).sort((a,b)=>recordForQuestion(a).updatedAt-recordForQuestion(b).updatedAt).slice(0,5),"弱点 ・ "+item.category)
+      row.appendChild(action)
+    }
     target.appendChild(row);
   });
 }
@@ -3142,10 +3223,9 @@ function wireEvents() {
     await renderStats();
     showPage("pg-stats");
   });
-  $("bn-search")?.addEventListener("click", () => {
-    $("search-input").value = "";
-    $("search-results").innerHTML = "";
-    showPage("pg-search");
+  $("bn-weak").addEventListener("click", () => {
+    renderWeakCategories();
+    showPage("pg-weak");
   });
 
   $("exam-card")?.addEventListener("click", () => {
@@ -3389,10 +3469,16 @@ async function homeD(){
  const extra=CATEGORIES.filter(x=>!groups.some(g=>g.cats.includes(x)))
  if(extra.length)groups.push({label:'その他',cats:extra})
  const chips=$('chipsD');chips.replaceChildren()
- for(const g of groups){
-  let b=document.createElement('button');b.textContent=g.label;b.onclick=()=>{const area=$('groupD');area.replaceChildren(...g.cats.map(buildCatCard));area.hidden=false;area.scrollLeft=0};chips.append(b)
+ const area=$('groupD')
+ function activateD(g){
+  for(const child of chips.children)child.setAttribute('aria-pressed',String(child.textContent===g.label))
+  area.replaceChildren(...g.cats.map(buildCatCard));area.hidden=false;area.scrollLeft=0
  }
- $('groupD').hidden=true
+ for(const g of groups){
+  const b=document.createElement('button');b.textContent=g.label;b.onclick=()=>activateD(g);chips.append(b)
+ }
+ const firstGroup=groups.find(g=>g.label==='基礎')||groups[0]
+ if(firstGroup)activateD(firstGroup);else area.hidden=true
  if(!localStorage.getItem(EXAM_DATE_STORAGE_KEY)){
  $('exam-date-main').textContent=OLD_D==='radQuizAppV4'?'2027.08':'未設定'
  $('exam-countdown').textContent=OLD_D==='radQuizAppV4'?'予定月（仮）':'タップして設定'
