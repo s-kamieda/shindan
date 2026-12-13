@@ -768,7 +768,7 @@ body{background:#f2f2f3;color:#454548;font-family:"Hiragino Maru Gothic ProN","H
 #year-grid .year-card{width:82px;padding:9px 4px}#year-grid .yc-bar{display:none}.yc-year{font-size:19px}.yc-info{font-size:11px;white-space:normal}
 .bn-btn.active{background:#dff6f2;color:#007972}.bn-btn{padding:8px 10px}.bottom-nav{gap:2px}.bn-icon{font-family:system-ui}
 summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);margin:auto;border:none;border-radius:18px;padding:18px;color:#374343}dialog::backdrop{background:#14323266}dialog p{margin:18px 0}dialog button{padding:12px;color:#006d66;border-radius:10px}.closeD{float:right}#listD{max-height:48vh;overflow:auto;padding:8px}#listD label{display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid #eee;font-size:14px}#termD,#playD{width:100%;padding:12px;margin-top:12px;border:1px solid #ddd;border-radius:10px;font-size:16px}#playD:disabled{opacity:.5}
-#reportD{font-size:13px;color:#09605a;overflow-wrap:anywhere}#backup-modal-bg>div{max-height:88vh;overflow:auto}
+#verifyD{font-size:14px;margin:10px 0}#backup-import-input{display:block;margin:10px 0;width:100%;color:#344946;font-size:14px}#backup-import-input::file-selector-button,#btn-import-data{color:white;background:#087d77;border:0;border-radius:9px;padding:12px;font-weight:bold}#btn-import-data{background:#e3f4f1;color:#08645f;margin-top:8px;width:100%}#btn-import-data:disabled{opacity:.55}#reportD{padding:12px;border-radius:10px;line-height:1.6;font-size:14px;color:#214e79;background:#edf5ff;overflow-wrap:anywhere;white-space:pre-line}#reportD[data-state="ok"]{color:#0b6240;background:#dbf7e6;border:1px solid #24ac78}#reportD[data-state="warn"]{color:#932d16;background:#fff0e8;border:1px solid coral}#backup-modal-bg>div{max-height:88vh;overflow:auto}
 @media(max-width:370px){#weekD,#newsD,#searchD{font-size:12px}#pg-home .topbar-title{font-size:14px}.tc-main{font-size:21px}}
 </style>
 </head>
@@ -1060,15 +1060,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 <div id="backup-modal-bg" class="modal-bg hidden">
   <div class="modal">
     <h2>バックアップ管理</h2>
-    <p class="modal-copy">旧版を使った端末・ブラウザごとに保存してください。ファイルは外部送信されません。</p><button class="modal-opt" onclick="backupD()"><strong>① 旧版を画像ごと保存</strong><span>この端末の旧版を読み取り専用で開きます</span></button><p id="reportD" role="status"></p>
-    <button class="modal-opt" id="btn-export-data">
-      <strong>試用版を別途保存</strong><span>現在の学習データを JSON で保存</span>
-    </button>
-    <button class="modal-opt" id="btn-import-data">
-      <strong>② 保存したファイルを照合</strong><span>旧版のメモ・画像と比較します。上書きなし</span>
-    </button>
-    <button class="modal-cancel" id="btn-backup-close">閉じる</button>
-    <input type="file" id="backup-import-input" class="hidden" accept="application/json">
+    <p class="modal-copy">旧版を使った端末・ブラウザごとに保存してください。ファイルは外部送信されません。</p><button class="modal-opt" id="saveOldD" onclick="backupD()"><strong>① 旧版を画像ごと保存</strong><span>この端末の旧版を読み取り専用で開きます</span></button><section id="verifyD"><label for="backup-import-input"><b>② 保存したファイルを照合</b></label><input type="file" id="backup-import-input" accept=".json,application/json"><p id="reportD" role="status" aria-live="polite">①で保存したJSONを選ぶと、自動で照合します。</p><button type="button" id="btn-import-data">選択したファイルを再照合</button></section><p class="modal-copy">照合だけでは試用版にメモや成績は移りません。旧版のデータは変更しません。</p><button class="modal-opt" id="btn-export-data"><strong>試用版を別途保存</strong><span>試用版で記録した分のみ</span></button><button class="modal-cancel" id="btn-backup-close">閉じる</button>
   </div>
 </div>
 
@@ -3218,7 +3210,7 @@ async function pauseSession() {
   );
 }
 
-async function handleImportSelection(e){const f=e.target.files[0];e.target.value="";if(f)await backupD(f)}
+async function handleImportSelection(){const file=$("backup-import-input").files[0];if(file)return backupD(file);reportStatusD("ファイルが選択されていません。上のファイル選択欄からJSONを選んでください。","warn")}
 async function registerServiceWorker() {
   if (FILE_PROTOCOL || !("serviceWorker" in navigator)) return;
   try {
@@ -3404,7 +3396,7 @@ function wireEvents() {
     void exportBackup();
   });
   $("btn-import-data")?.addEventListener("click", () => {
-    $("backup-import-input").click();
+    void handleImportSelection();
   });
   $("btn-backup-close")?.addEventListener("click", closeBackupModal);
   $("backup-modal-bg")?.addEventListener("click", (event) => {
@@ -3544,10 +3536,10 @@ async function pickD(notes=false){
  $('playD').onclick=()=>{dialog.close();startD([...chosen],'選択演習')}
  input.oninput=paint;paint();update();dialog.showModal()
 }
-async function snapshotD(){
+async function snapshotD(rawImages=false){
  const db=await new Promise((resolve,reject)=>{
  const req=indexedDB.open(OLD_D)
- req.onupgradeneeded=()=>req.transaction.abort()
+ req.onblocked=()=>reject(Error("旧版のタブを閉じてから再照合してください"));req.onupgradeneeded=()=>req.transaction.abort()
  req.onerror=()=>reject(Error('このブラウザに旧版の保存データが見つかりません'))
  req.onsuccess=()=>resolve(req.result)
  })
@@ -3557,38 +3549,73 @@ async function snapshotD(){
  const tx=db.transaction(names,'readonly'),reqs=names.map(n=>tx.objectStore(n).getAll())
  tx.oncomplete=()=>resolve(reqs.map(r=>r.result));tx.onabort=()=>reject(tx.error)
  })
- const assets=[]
- for(const a of images){const {blob,...meta}=a;assets.push({...meta,dataUrl:await blobToDataUrl(blob)})}
+ const assets=rawImages?images:[]
+ if(!rawImages)for(const a of images){const {blob,...meta}=a;assets.push({...meta,dataUrl:await blobToDataUrl(blob)})}
  if(!assets.length&&!memos.length&&!srs.length&&!kv.find(v=>v.key==='progress')?.value?.perQ)throw Error('保存データを確認できません')
  return {schema:'rad-quiz-backup-v1',source:OLD_D,exportedAt:Date.now(),examDate:localStorage.getItem('radQuizExamDate'),progress:kv.find(v=>v.key==='progress')?.value||blankProgress(),memos,assets,srs,kv}
  }finally{db.close()}
 }
-async function checkD(p){
+async function checkD(p,tick=()=>{}){
  if(!['rad-quiz-backup-v1',BACKUP_SCHEMA].includes(p.schema)||!p.progress||!Array.isArray(p.assets)||!Array.isArray(p.memos)||!Array.isArray(p.srs))throw Error('形式を確認できません')
  if(p.source&&p.source!==OLD_D&&p.source!==DB_NAME)throw Error('別の試験のファイルです')
  const ids=new Set(p.assets.map(a=>a.id))
  if(ids.size!==p.assets.length)throw Error('画像IDが重複しています')
  for(const m of p.memos)for(const key of m.imageIds||[])if(!ids.has(key))throw Error('画像が欠けています '+m.id)
- for(const a of p.assets){
+ let n=0;for(const a of p.assets){tick(++n,p.assets.length);
  if(!/^data:image\/(png|jpeg|webp|gif|avif|bmp|jpg);base64,/i.test(a.dataUrl))throw Error('画像形式を確認できません '+a.id)
- const im=new Image();im.src=a.dataUrl;await im.decode()
+ const im=new Image();im.src=a.dataUrl;try{await im.decode()}catch{throw Error(n+"枚目の画像が開けません。元のファイルは保管してください。")}finally{im.removeAttribute?.("src")}
  }
  return (p.source===OLD_D?'旧版':p.source===DB_NAME?'試用版':'試験種別不明')+'　メモ '+p.memos.length+'件・画像 '+ids.size+'枚・解答 '+Object.keys(p.progress.perQ||{}).length+'問'
 }
+let busyD=false
+function reportStatusD(msg,state='working'){
+ const box=$('reportD');box.dataset.state=state;box.textContent=msg
+ if(state!=='working')box.scrollIntoView?.({block:'nearest'})
+}
 async function backupD(file){
- const out=$('reportD');out.textContent='端末内で確認中…'
- try{
- const p=file?JSON.parse(await file.text()):await snapshotD()
- if(!file)downloadBlob(OLD_D+'-original-'+Date.now()+'.json',new Blob([JSON.stringify(p)],{type:'application/json'}))
- const info=await checkD(p)
- if(file&&p.source===OLD_D){
- const now=await snapshotD()
- const data=new Map(now.assets.map(a=>[a.id,a.dataUrl]))
- if(data.size!==p.assets.length||p.assets.some(a=>!data.has(a.id)||data.get(a.id)!==a.dataUrl)||JSON.stringify(now.memos)!==JSON.stringify(p.memos))throw Error('旧版のメモまたは画像と一致しません')
- out.textContent=info+'。旧版の全メモと画像データが一致しました。';return
+ if(busyD)return
+ busyD=true
+ const input=$('backup-import-input'),retry=$('btn-import-data'),save=$('saveOldD')
+ const title=file?'② '+file.name+'\n':'① 旧版の保存\n'
+ const status=(s,state)=>reportStatusD(title+s,state)
+ input.disabled=retry.disabled=save.disabled=true
+ retry.textContent=file?'照合中…':'保存処理中…'
+ let timeout
+ function bounded(p,desc){
+  clearTimeout(timeout)
+  return Promise.race([p,new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error(desc+'に時間がかかっています。再照合してください。')),90000)})]).finally(()=>clearTimeout(timeout))
  }
- out.textContent=info+(file?'。形式確認済み。旧版との照合なし。':'。保存したファイルを選択して照合してください。')
- }catch(e){out.textContent='要確認　'+e.message}
+ try{
+  status(file?'ファイルを読み込んでいます…':'旧版を読み込んでいます…')
+  await new Promise(r=>setTimeout(r,35))
+  let p
+  if(file){
+   const text=await bounded(file.text(),'ファイルの読み込み')
+   try{p=JSON.parse(text.replace(/^\uFEFF/,''))}catch{throw Error('JSONが読み取れません。①で保存したファイルを選んでください。')}
+  }else{
+   p=await bounded(snapshotD(),'旧版の読み込み')
+   downloadBlob(OLD_D+'-original-'+Date.now()+'.json',new Blob([JSON.stringify(p)],{type:'application/json'}))
+  }
+  const info=await checkD(p,(n,total)=>status('画像を確認中　'+n+' / '+total+' 枚'))
+  if(!file)return status(info+'\nダウンロードしたファイルを②で選択してください。')
+  if(p.source!==OLD_D)return status(info+'\n旧版と照合できません。①で保存した同じ試験のファイルを選んでください。','warn')
+  status(info+'\nこのブラウザの旧版と照合中…')
+  const now=await bounded(snapshotD(true),'旧版の読み込み')
+  if(now.assets.length!==p.assets.length)throw Error('画像の枚数が一致しません。旧版 '+now.assets.length+'枚、ファイル '+p.assets.length+'枚。')
+  const data=new Map(p.assets.map(a=>[a.id,a.dataUrl]))
+  let i=0
+  for(const a of now.assets){
+   status('画像を照合中　'+(++i)+' / '+now.assets.length+' 枚')
+   if(!data.has(a.id)||await bounded(blobToDataUrl(a.blob),'画像の読み込み')!==data.get(a.id))throw Error(i+'枚目の画像が旧版と一致しません。')
+  }
+  if(JSON.stringify(now.memos)!==JSON.stringify(p.memos))throw Error('メモまたは画像の紐付けが旧版と一致しません。')
+  if(!now.assets.length)return status('画像は０枚です。\n'+info+'\n画像を添付した端末・ブラウザか確認してください。','warn')
+  status('✓ 照合完了　メモと画像が一致しました\n'+info+'\nファイルを大切に保管してください。','ok')
+ }catch(e){status('要確認　'+(e?.message||'ファイルを読み込めませんでした。'),'warn')}
+ finally{
+  clearTimeout(timeout);busyD=false;input.disabled=retry.disabled=save.disabled=false
+  retry.textContent='選択したファイルを再照合'
+ }
 }
 
 for(const tag of ['TNM','PET','造影剤','ステージ']){
