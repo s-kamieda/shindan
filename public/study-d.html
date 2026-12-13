@@ -998,7 +998,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=themes10b">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=approved11">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1015,7 +1015,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
       </div>
       <div class="pairD">
         <button id="weekD"></button>
-        <button id="newsD" disabled onclick="open10()"><b>最新テーマ</b><span>改訂・新薬</span><strong>開く ›</strong></button>
+        <button id="newsD" disabled onclick="open10(&quot;例題&quot;)"><b>最新テーマ</b><span>改訂・新薬</span><strong>開く ›</strong></button>
       </div>
 <dialog id="dialog9"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><div class="week-summary9" id="recap9"></div><button class="btn btn-primary" id="again9">もう一度解く</button></dialog>
 <dialog id="newsDialogD" aria-labelledby="newsHead10"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="newsHead10">最新テーマ</h3><div id="nav10"></div><div id="body10"></div><div id="related10">関連する過去問を探す<div id="tagsD"></div></div></dialog>
@@ -2309,7 +2309,7 @@ function flags8(){
   if(!log.has(e.id))log.set(e.id,[])
   log.get(e.id).push(e)
  }
- for(const q of QUESTIONS){
+ for(const q of QUESTION_MAP.values()){
   const r=progressState.perQ[q.id]
   if(typeof r?.correct!=='boolean')continue
   const h=(log.get(q.id)||[]).sort((a,b)=>a.at-b.at)
@@ -2336,7 +2336,7 @@ function renderWeakCategories(){
   practice(btn,items,name);signals.appendChild(btn)
  }
  const cats=buildWeakCategoryStats().map(c=>{
-  const all=flags.filter(f=>(f.q.category||'未分類')===c.category)
+  const all=flags.filter(f=>!f.q.id.startsWith("topic-")&&(f.q.category||'未分類')===c.category)
   return {...c,all,risk:all.reduce((n,f)=>n+f.priority,0)/(5+c.attempted)}
  }).filter(c=>c.risk).sort((a,b)=>b.risk-a.risk).slice(0,4)
  if(!cats.length)box.innerHTML='<div class="empty">５問以上採点した分野で、誤答や迷いが残ると表示されます。</div>'
@@ -2845,12 +2845,12 @@ async function retryWrong() {
 
 async function renderStats() {
   const total = QUESTIONS.length;
-  const attempted = Object.keys(progressState.perQ).length;
-  const correct = Object.values(progressState.perQ).filter((record) => record.correct).length;
+  const attempted = QUESTIONS.filter(q=>progressState.perQ[q.id]).length;
+  const correct = QUESTIONS.filter(q=>progressState.perQ[q.id]?.correct).length;
   const pct = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
 
   $("ov-grid").innerHTML =
-    `<div class="ov-card"><div class="ov-label">総正解率</div><div class="ov-val">${pct}%</div><div class="ov-sub">${correct}/${attempted}問</div></div>` +
+    `<div class="ov-card"><div class="ov-label">過去問正解率</div><div class="ov-val">${pct}%</div><div class="ov-sub">${correct}/${attempted}問</div></div>` +
     `<div class="ov-card"><div class="ov-label">解答済み</div><div class="ov-val">${attempted}</div><div class="ov-sub">全${total}問中</div></div>` +
     `<div class="ov-card"><div class="ov-label">未解答</div><div class="ov-val">${total - attempted}</div><div class="ov-sub">問</div></div>` +
     `<div class="ov-card"><div class="ov-label">セッション数</div><div class="ov-val">${progressState.sessions.length}</div><div class="ov-sub">回</div></div>`;
@@ -3609,16 +3609,44 @@ function mondayD(now=new Date()){
  const d=new Date(now);d.setDate(d.getDate()-(d.getDay()+6)%7);return localDateKey(d)
 }
 // Only explicitly approved exercises may be listed here. Keep IDs stable across editions.
-const topics9=[]
+
 // Reviewed editorial updates only. Keyed by the original exam ID within each edition.
 // Fields: approved, status, version, current, reason, checked, source, optional topicId.
-const updates10={}
+
 const sources10=[
  ['肺癌のTNM分類','日本肺癌学会 ｜ 肺癌診療ガイドライン 2026年版','https://www.haigan.gr.jp/publication/guideline/examination/2026/1/0/260100000000.html'],
  ['肺癌のT分類の変遷','The Oncologist ｜ TNM第8版への変更点','https://pmc.ncbi.nlm.nih.gov/articles/PMC6058324/'],
  ['プルヴィクト静注','PMDA ｜ 電子添文・審査報告書','https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/4291481A1029_1'],
  ['レケンビの適正使用','PMDA ｜ 医療従事者向け資料（PDF）','https://www.pmda.go.jp/RMP/www/170033/4f6e6c58-f13c-47dc-a64d-2cec1f754a72/170033_11904A5A1025_01_006RMPm.pdf']
 ]
+const topics9=[
+ {num:'lung-n9',title:'肺癌TNM第9版｜リンパ節転移',category:'呼吸器・縦隔',
+ text:'右肺癌の患者。リンパ節転移を右下部気管傍（#4R）と気管分岐下（#7）に認め、ほかにリンパ節転移はない。肺癌取扱い規約第9版のN分類はどれか。1つ選べ。',
+ choices:{a:'N1',b:'N2a',c:'N2b',d:'N3'},answer:'c',
+ explanation:'N2b。右肺原発では、#4Rと#7は異なる2つのN2ステーションに当たる。第9版では、転移のあるN2ステーションが1つならN2a、複数ならN2b。同じステーション内に転移リンパ節が複数あっても、そのステーションだけならN2a。',ref:0},
+ {num:'pluvicto',title:'プルヴィクト｜患者選択と効能改訂',category:'核医学',
+ text:'遠隔転移を有する前立腺癌患者にプルヴィクト静注を検討している。投与前に承認された診断用医薬品を用いて、病変での陽性を確認する分子標的はどれか。1つ選べ。',
+ choices:{a:'SSTR',b:'PSMA',c:'HER2',d:'PD-L1'},answer:'b',
+ explanation:'PSMA（前立腺特異的膜抗原）。国内電子添文の2026年11月改訂では、効能はPSMA陽性の遠隔転移を有する前立腺癌。去勢抵抗性に限らず、去勢感受性ではアビラテロン酢酸エステル、エンザルタミド、アパルタミド、ダロルタミドのいずれかを併用する。適応の判断には治療歴など電子添文の条件も確認する。',ref:2},
+ {num:'lecanemab-aria',title:'レケンビ｜剤形別のARIAモニタリング',category:'核医学',
+ text:'レカネマブを開始する患者に、アミロイド関連画像異常（ARIA）を確認するためのMRI予定を説明する。国内の適正使用資料で、開始後約2か月までを目安とするMRIの時期はどの組合せか。各剤形を開始時から継続し、休薬や剤形変更はない。1つ選べ。',
+ choices:{a:'静注3回目前・皮下注5回目前',b:'静注7回目前・皮下注13回目前',c:'静注14回目前・皮下注27回目前',d:'静注5回目前・皮下注9回目前'},answer:'d',
+ explanation:'約2か月までの目安は静注5回目前・皮下注9回目前。約3か月では静注7回目前・皮下注13回目前、約6か月では静注14回目前・皮下注27回目前。これとは別に、約1か月までの静注3回目前・皮下注5回目前にもMRIを行うことが望ましい。投与前や症状出現時などの検査は別途必要となる。',ref:3}
+].map(q=>({...q,id:'topic-'+q.num,year:'topic',multi:false,approved:true,checked:'2026-12-13',source:sources10[q.ref][2]}))
+const updates10={}
+const resident11=OLD_D==='radQuizAppV4'
+if(resident11)updates10['2014-36']={
+ approved:true,status:'条件付きで正答なし',version:'肺癌取扱い規約 第9版',checked:'2026-12-13',
+ current:'8 cmの腫瘤全体が充実性ならT4。選択肢にT4がないため、この条件では正答なし。',
+ reason:'第7版では7 cm超はT3。第8版でT4に変更され、第9版の画像による判定では最大充実成分径が7 cmを超えるとT4となる。原問は全体径のみで充実成分径を明記していないため、現行のT分類は設問だけでは確定できない。下の従来の解説は出題当時の基準による。',
+ source:sources10[0][2],previous:sources10[1][2],topicId:'topic-lung-n9'
+}
+updates10[resident11?'2024-61':'2025-78']={
+ approved:true,status:'関連補足',version:'レケンビとARIA',checked:'2026-12-13',source:sources10[3][2],topicId:'topic-lecanemab-aria',
+ current:'治療前の評価と、治療中にARIAを確認するためのMRIを区別する。',
+ reason:'投与開始から約2・3・6か月までを目安とするMRIは、静注では5・7・14回目の各投与前、皮下注では9・13・27回目の各投与前。さらに約1か月までの静注3回目前・皮下注5回目前にも実施が望ましい。'
+}
+
 function group10(q){
  const t=q.text.normalize('NFKC').replace(/\s/g,'')
  if(/保険適[用応]|保険収載|診療報酬|薬価/.test(t))return '保険'
@@ -3629,18 +3657,18 @@ function group10(q){
 }
 function approved10(q){
  const u=updates10[q.id]
- return u?.approved===true&&['正答変更','正答なし','複数正答','変更なし','要確認'].includes(u.status)&&u.version&&u.current&&u.reason&&u.checked&&/^https:\/\//.test(u.source)?u:null
+ return u?.approved===true&&['条件付きで正答なし','関連補足','正答変更','正答なし','複数正答','変更なし','要確認'].includes(u.status)&&u.version&&u.current&&u.reason&&u.checked&&/^https:\/\//.test(u.source)?u:null
 }
 function link10(url,label){
  return /^https:\/\//.test(url||'')?'<a target="_blank" rel="noopener noreferrer" href="'+escapeHtml(url)+'">'+escapeHtml(label)+' ↗</a>':''
 }
 function compare10(q){
  const u=approved10(q)
- if(q.id.startsWith('topic-'))return '<b>最新テーマ</b>　'+link10(q.source,'出典を確認')
+ if(q.id.startsWith('topic-'))return '<b>'+escapeHtml(q.title)+'</b><br><small>確認日 '+escapeHtml(q.checked)+'　'+link10(q.source,'出典を確認')+'</small>'
  if(!u&&!group10(q))return ''
  const original=q.answer.split(',').map(k=>k+'　'+(q.choices[k]||'')).join(' ／ ')
  return '<b>出題時の登録正答</b><p>'+escapeHtml(original||'要確認')+'</p>'+(u?
- '<b>'+escapeHtml(u.version)+' ・ '+escapeHtml(u.status)+'</b><p>'+escapeHtml(u.current)+'</p><p>'+escapeHtml(u.reason)+'</p><small>確認日 '+escapeHtml(u.checked)+'　'+link10(u.source,'根拠を読む')+'</small>':
+ '<b>'+escapeHtml(u.version)+' ・ '+escapeHtml(u.status)+'</b><p>'+escapeHtml(u.current)+'</p><p>'+escapeHtml(u.reason)+'</p><small>確認日 '+escapeHtml(u.checked)+'　'+link10(u.source,'根拠を読む')+(u.previous?'　'+link10(u.previous,'旧版との比較'):'')+'</small>':
  '<b>現行基準　要確認</b><p>改訂の影響は未判定です。以下の解説は過去問に登録された内容です。</p>')+
  '<small>採点には出題時の登録正答を使用します。</small>'
 }
@@ -3677,7 +3705,7 @@ function open10(tab='改訂チェック',key='',preview=false){
  }
  function note(msg){const el=document.createElement('p');el.textContent=msg;body.append(el)}
  function go(el,q){
-  if(!preview)button(el,'この問題を解く ›',()=>{dlg.close();startD([q],q.id.startsWith('topic-')?'最新テーマ':'改訂チェック '+q.id)})
+  if(!preview)button(el,'この問題を解く ›',()=>{dlg.close();startD([q],q.id.startsWith('topic-')?'最新テーマ ・ '+q.title:'改訂チェック '+q.id)})
  }
  $('related10').hidden=preview||tab!=='改訂チェック'
  if(tab==='参考資料'){
@@ -3685,9 +3713,17 @@ function open10(tab='改訂チェック',key='',preview=false){
   for(const [title,name,url] of sources10)card('<b>'+escapeHtml(title)+'</b><p>'+link10(url,name)+'</p>')
  }else if(tab==='例題'){
   const list=topics9.filter(q=>q.approved===true&&QUESTION_MAP.get(q.id)===q&&(!key||q.id===key))
+  if(list.length&&!preview){
+   note('採用済みの例題です。出典と解説は解答後に表示します。')
+   if(list.length>1)button(nav,list.length+'問まとめて解く ›',()=>{dlg.close();startD(list,'最新テーマ ・ まとめて演習')})
+  }
   if(!list.length)note('採用済みの例題はまだありません。今週の５問では、この枠を過去問で補います。')
   for(const q of list){
    const el=card('<b>'+escapeHtml(q.title||q.category)+'</b><p>'+escapeHtml(q.text)+'</p>')
+   if(!preview){
+    const r=progressState.perQ[q.id]
+    const mark=document.createElement('small');mark.textContent=r?.correct===true?'前回正解':r?.correct===false?'前回不正解':'未学習';el.append(mark)
+   }
    if(preview)el.innerHTML+='<p>'+Object.entries(q.choices).map(([k,v])=>escapeHtml(k+'　'+v)).join('<br>')+'</p><details><summary>正答と解説</summary>'+escapeHtml(q.answer+'　'+q.explanation)+'</details>'+link10(q.source,'出典')
    go(el,q)
   }
@@ -3762,6 +3798,7 @@ function planD(week,history,stage){
   let available=rows.filter(a=>!picked.includes(a.q.id)&&(fallback?!a.topic:a.kind===kind))
   if(!available.length&&!fallback&&kind==='弱点補強')available=rows.filter(a=>!a.topic&&!picked.includes(a.q.id)&&weakCats.has(a.q.category)&&a.kind==='新規演習').map(a=>({...a,kind,categoryPractice:true}))
   function score(a){
+   if(a.topic&&recent.has(a.q.id))return -200+Math.round((Date.parse(week)-Date.parse(recent.get(a.q.id)))/604800000)
    const cat=a.q.category
    return (used.has(cat)?-80:0)+(recent.has(a.q.id)?-140:0)+(a.ago!==null&&a.ago<7?-55:0)
     +(cats.has(cat)?Math.min(30,(Date.parse(week)-Date.parse(cats.get(cat)))/604800000*4):34)
@@ -3811,7 +3848,7 @@ async function homeD(){
  const week=mondayD(),stage=stage9()
  let w=progressState.weekD
  const paused=progressState.savedSessions.find(s=>s.category==='週次 '+week)
- if(!w||w.date!==week||(!paused&&!w.done.length&&(!w.slots||w.stage!==stage))){
+ if(!w||w.date!==week||(!paused&&!w.done.length&&(!w.slots||w.stage!==stage||(!w.ids.some(id=>id.startsWith("topic-"))&&topics9.some(t=>QUESTION_MAP.has(t.id)))))){
   let history=w?.history||[]
   if(w&&w.date<week)history=[...history,{date:w.date,ids:w.ids}].slice(-6)
   w=progressState.weekD=planD(week,history,stage);await saveProgressState()
@@ -3883,18 +3920,18 @@ async function pickD(notes=false){
   box.hidden=!notes&&!term
   update()
   if(box.hidden)return
-  const rows=QUESTIONS.filter(q=>{
+  const rows=Array.from(QUESTION_MAP.values()).filter(q=>{
    const note=memos.get(q.id)
    if(notes&&!note)return false
-   if(number)return (!number[1]||+number[1]===q.year)&&number[2].split(/[,、]/).some(pair=>{let [a,b=a]=pair.split('-').map(Number);return q.num>=a&&q.num<=b})
-   return [q.year,q.category,q.text,...Object.values(q.choices),note?.text].join(' ').normalize('NFKC').toLowerCase().includes(term)
+   if(number)return !q.id.startsWith('topic-')&&(!number[1]||+number[1]===q.year)&&number[2].split(/[,、]/).some(pair=>{let [a,b=a]=pair.split('-').map(Number);return q.num>=a&&q.num<=b})
+   return [q.year,q.title,q.category,q.text,...Object.values(q.choices),note?.text].join(' ').normalize('NFKC').toLowerCase().includes(term)
   })
   let limit=0
   function more(){
    for(const q of rows.slice(limit,limit+60)){
     const line=document.createElement('label'),cb=document.createElement('input')
     cb.type='checkbox';cb.checked=chosen.has(q);cb.onchange=()=>{cb.checked?chosen.add(q):chosen.delete(q);update()}
-    line.append(cb,document.createTextNode(q.year+'年 第'+q.num+'問　'+q.category+'　'+(notes?(memos.get(q.id).text||'添付画像'):q.text).slice(0,42)));box.append(line)
+    line.append(cb,document.createTextNode((q.title?'例題 ・ '+q.title+'　':q.year+'年 第'+q.num+'問　')+q.category+'　'+(notes?(memos.get(q.id).text||'添付画像'):q.text).slice(0,42)));box.append(line)
     if(notes){const open=document.createElement('button');open.textContent='メモを開く ›';open.onclick=()=>{dialog.close();viewQuestion(q.year,q.num)};box.append(open)}
    }
    limit+=60;if(limit<rows.length){let btn=document.createElement('button');btn.textContent='さらに表示';btn.onclick=()=>{btn.remove();more()};box.append(btn)}
