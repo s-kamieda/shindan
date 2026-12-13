@@ -779,9 +779,6 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 .reviewD{background:#007d74;color:white;box-shadow:0 2px 3px #12665824}
 .reviewD b{font-size:14px}.reviewD strong{font-size:18px;line-height:24px}.reviewD small{color:#ebfffa}
 .pairD{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
-.pairD #weekD,.pairD #newsD{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:10px 12px;border-radius:12px;min-width:0;margin:0;border:0;box-shadow:0 2px 2px #0001}
-.pairD #weekD{background:#ffe29a;color:#644307}.pairD #newsD{background:#dff3ff;color:#15537c}
-.pairD #weekD b,.pairD #newsD b{padding:0;background:none;clip-path:none;color:inherit;font-size:15px}
 .pairD span{font-size:12px}
 #pickD{padding:16px}#pickD .closeD{padding:5px 8px;font-size:13px;margin-bottom:6px}#pickD #termD{margin:0}#pickD #listD{margin-top:10px}
 #pickD #listD label{overflow-wrap:anywhere}#listD input[type=checkbox]{min-width:18px;height:18px}
@@ -790,11 +787,40 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 #pg-home .reviewD b{color:#ab3c60;font-size:13px}
 .reviewD small{color:#686368}
 .reviewD strong{font-size:17px;line-height:24px}
-.pairD #weekD,.pairD #newsD{background:white;color:#454548;border:1px solid #79bfe4;padding:8px;display:flex;align-items:center;justify-content:center;gap:4px}
-.pairD #newsD{border-color:#69c5bc}
-.pairD #weekD b,.pairD #newsD b{border-radius:7px;padding:3px 9px;font-size:14px;background:#ffe3a0;color:#63471b}
-.pairD #newsD b{background:#ddf6f1;color:#006b64}
-.pairD span{color:#50565b}
+.pairD{container-type:inline-size;align-self:center}
+.pairD #weekD,.pairD #newsD{display:grid;grid-template-columns:auto 1fr auto;align-items:center;justify-content:stretch;gap:4px;min-width:0;min-height:48px;margin:0;padding:0;overflow:hidden;background:#fff;color:#41494d;border:1px solid #63b9e1;border-radius:10px;box-shadow:0 2px 3px #244a6210;white-space:nowrap;line-height:1.3}
+.pairD #newsD{border-color:#2aafa3}
+.pairD #weekD b,.pairD #newsD strong{align-self:stretch;display:flex;align-items:center;justify-content:center;border-radius:0}
+.pairD #weekD b{font-size:14px;padding:0 24px 0 10px;color:#493922;background:linear-gradient(115deg,#ffde83,#ffce68);clip-path:polygon(0 0,100% 0,calc(100% - 17px) 100%,0 100%);position:relative}
+.pairD #weekD b:after{position:absolute;content:"";top:0;bottom:0;right:11px;width:2px;transform:skewX(-20deg);background:white}
+.pairD #weekD strong{font-size:13px;padding-right:9px;color:#2784aa;font-variant-numeric:tabular-nums}
+.pairD #newsD b{font-size:14px;background:none;color:#007f75;padding:0 0 0 10px}
+.pairD #newsD strong{padding:0 10px;background:#119c90;color:#fff;font-size:13px}
+.pairD span{font-size:13px}
+.pairD button:hover{filter:brightness(.974)}
+@container (max-width:490px){
+ .pairD #weekD,.pairD #newsD{gap:2px}
+ .pairD #weekD b{font-size:13px;padding:0 21px 0 6px}
+ .pairD #weekD strong{font-size:12px;padding-right:6px}
+ .pairD #newsD b{font-size:13px;padding-left:6px}
+ .pairD #newsD strong{padding:0 6px;font-size:12px}
+ .pairD span{font-size:12px}
+}
+@container (max-width:425px){
+ .pairD #weekD,.pairD #newsD{grid-template-columns:auto 1fr;grid-template-rows:1fr 1fr;gap:0}
+ .pairD #weekD b{grid-row:1/3;font-size:12px;padding:0 21px 0 5px}
+ .pairD #weekD span{align-self:end;padding-right:4px}
+ .pairD #weekD strong{align-self:start;padding:1px 4px 0 0}
+ .pairD #newsD{grid-template-columns:1fr auto}
+ .pairD #newsD b{align-self:end;padding:0}
+ .pairD #newsD span{align-self:start;font-size:11px;padding-top:1px}
+ .pairD #newsD strong{grid-column:2;grid-row:1/3;padding:0 6px}
+}
+@container (max-width:320px){
+ .pairD #weekD b{font-size:11px;padding-left:3px}
+ .pairD #weekD span{font-size:11px}
+ .pairD #newsD strong{padding:0 3px;font-size:11px}
+}
 #chipsD button[aria-pressed="true"]{box-shadow:inset 0 0 0 1.6px #388e96;font-weight:700}
 #pg-home #historyD{display:flex;align-items:center;gap:10px;padding:9px 12px}
 #historyD .hc-head{margin:0;font-size:13px;flex:none}
@@ -870,7 +896,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span>旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=nav4">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span>旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=banner5">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -887,7 +913,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
       </div>
       <div class="pairD">
         <button id="weekD"></button>
-        <button id="newsD" onclick="$('newsDialogD').showModal()"><b>最新テーマ　›</b><span>改訂・新薬を確認</span></button>
+        <button id="newsD" onclick="$('newsDialogD').showModal()"><b>最新テーマ</b><span>改訂・新薬</span><strong>開く ›</strong></button>
       </div>
 <dialog id="newsDialogD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3>最新テーマ</h3><p>採用待ちの候補は「要確認」です。承認前は採点に含めません。</p><p>関連する過去問を探す</p><div id="tagsD"></div></dialog>
 <div id="historyD" class="home-card">
@@ -3459,7 +3485,7 @@ async function homeD(){
  }
  const w=progressState.weekD
  const left=w.ids.filter(id=>!w.done.includes(id)&&QUESTION_MAP.has(id))
- $('weekD').innerHTML='<b>今週の５問　›</b><span>'+w.done.length+' / '+w.ids.length+'　'+(left.length?(w.done.length?'続きから':'始める'):'振り返る')+'</span>'
+ $('weekD').innerHTML='<b>今週の５問</b><span>'+(left.length?(w.done.length?'続きから':'始める'):'振り返る')+'</span><strong>'+w.done.length+'/'+w.ids.length+' ›</strong>'
  $('weekD').onclick=()=>{if(mondayD()!==week)return homeD();return startD((left.length?left:w.ids).map(id=>QUESTION_MAP.get(id)).filter(Boolean),'週次 '+week)}
  const log=progressState.eventsD||[]
  const counts=Array.from({length:7},(_,i)=>log.filter(e=>mondayD(e.at)===addDaysToKey(week,(i-6)*7)).length)
