@@ -1026,7 +1026,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=notes14">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=label15">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1054,7 +1054,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 <div class="home-card"><div class="hc-head">分野別</div><div id="chipsD"></div><div id="groupD" class="year-scroll" hidden></div></div>
 <button id="searchD" onclick="pickD()">⌕　年度・問題番号・キーワードで選ぶ</button>
 <button id="notesD" onclick="pickD(true)">マイノート　›</button>
-<dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><div id="actions12" class="row12" hidden><button class="act12" onclick="openIdeas12()">候補メモ</button><button class="act12" onclick="openPersonal13()">Anki用の暗記項目</button></div><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off"><div id="listD"></div><button id="playD"></button></dialog>
+<dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><div id="actions12" class="row12" hidden><button class="act12" onclick="openIdeas12()">候補メモ</button><button class="act12" onclick="openPersonal13()">Anki</button></div><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off"><div id="listD"></div><button id="playD"></button></dialog>
 
     </div>
   </div>
@@ -1287,7 +1287,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 <p role="status" id="notice12"></p>
 </dialog>
 <dialog id="anki12" class="tools12" aria-labelledby="title13">
-<button class="closeD" id="close13">閉じる</button><h3 id="title13">Anki用の暗記項目</h3>
+<button class="closeD" id="close13">閉じる</button><h3 id="title13">Anki</h3>
 <p role="status" id="notice13"></p><div id="shelf13">
 <div class="row12"><button class="go12" id="add13">＋ 暗記項目を作る</button></div>
 <div class="row12"><select id="filter13" aria-label="書き出し状況"><option value="all">すべて</option><option value="new">未出力・更新あり</option><option value="done">出力済み</option></select><input type="search" id="search13" aria-label="暗記項目を検索" placeholder="半減期、用語など"></div>
@@ -4653,7 +4653,7 @@ function openPersonal13(){
  }
  async function list(){
   clearPhotos();dirty=false;picked.clear();form.hidden=true;shelf.hidden=false
-  $('title13').textContent='Anki用の暗記項目';$('filter13').value='all';$('search13').value=''
+  $('title13').textContent='Anki';$('filter13').value='all';$('search13').value=''
   items=await load13();paint();dialog.scrollTop=0
  }
  async function emit(rows){
