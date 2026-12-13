@@ -1012,6 +1012,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 #memo-area .row12 button,.act12{background:#e5f2fc;color:#23557b;font-size:13px;padding:9px 6px}
 #form12>label{display:block;margin:6px 0}
 @media(max-width:380px){.tools12{padding:12px}.tools12 .row12 button,.tools12 .btn12{font-size:12px;padding:10px 5px}}
+.top13{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;flex-wrap:wrap}.top13 #q-badges{margin:0}.top13 button{padding:7px 10px;font-size:12px;white-space:nowrap}#photos13{display:flex;gap:8px;overflow:auto}#photos13 img{display:block;height:105px;width:auto;margin-bottom:6px}#photos13 .big12{max-width:74vw;max-height:58vh;height:auto}#edit13 #swap13{font-size:12px;padding:6px 9px;color:#326184;background:#e2f1ff}#edit13 textarea{line-height:1.45}#notice13:not(:empty){background:#e5f5ef;padding:9px;border-radius:9px}#notice13[data-error=yes]{background:#ffedef}#q-text,#exp-text,#memo-rendered,.choice-txt{-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
@@ -1025,7 +1026,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=study12">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=memory13">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1053,7 +1054,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 <div class="home-card"><div class="hc-head">分野別</div><div id="chipsD"></div><div id="groupD" class="year-scroll" hidden></div></div>
 <button id="searchD" onclick="pickD()">⌕　年度・問題番号・キーワードで選ぶ</button>
 <button id="notesD" onclick="pickD(true)">画像付きマイノート　›</button>
-<dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off" autofocus><div id="actions12" class="row12" hidden><button class="act12" onclick="openIdeas12()">候補メモ</button><button class="act12" onclick="openAnki12()">Ankiに書き出す</button></div><div id="listD"></div><button id="playD"></button></dialog>
+<dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off" autofocus><div id="actions12" class="row12" hidden><button class="act12" onclick="openIdeas12()">候補メモ</button><button class="act12" onclick="openPersonal13()">Anki用の暗記項目</button></div><div id="listD"></div><button id="playD"></button></dialog>
 
     </div>
   </div>
@@ -1078,7 +1079,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
       </div>
 
       <div class="card">
-        <div class="q-badges" id="q-badges"></div>
+        <div class="top13"><div class="q-badges" id="q-badges"></div><button class="act12" title="選択した文字を裏面に入れます" onpointerdown="captureText13()" onclick="fromQuiz13()">＋ Anki用にメモ</button></div>
         <div class="q-text" id="q-text"></div>
         <div class="q-media hidden" id="q-media"></div>
         <div class="choices" id="choices"></div>
@@ -1112,7 +1113,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
           </div>
           <div id="memo-rendered" class="memo-rendered hidden" title="タップして編集"></div>
           <textarea id="memo-text" class="memo-textarea hidden" placeholder="学習メモを記入してください..."></textarea>
-          <div class="row12"><button class="act12" onclick="openIdeas12(true,sessionState.questions[sessionState.index].id)">＋ 候補をメモ</button><button class="act12" onclick="openAnki12(sessionState.questions[sessionState.index])">この問題をAnkiへ</button></div><div id="memo-imgs" class="memo-imgs"></div>
+          <div class="row12"><button class="act12" onclick="openIdeas12(true,sessionState.questions[sessionState.index].id)">＋ 候補をメモ</button><button class="act12" onpointerdown="captureText13()" onclick="fromQuiz13()">＋ Anki用にメモ</button></div><div id="memo-imgs" class="memo-imgs"></div>
           <div class="memo-actions">
             <label class="memo-add-btn">画像追加<input type="file" id="memo-file-input" accept="image/*" multiple></label>
             <span class="memo-hint">Ctrl+V / 貼り付けでも追加できます</span>
@@ -1285,23 +1286,35 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 </form>
 <p role="status" id="notice12"></p>
 </dialog>
-<dialog id="anki12" class="tools12" aria-labelledby="ankiHeading12">
-<button class="closeD" onclick="$('anki12').close()">閉じる</button><h3 id="ankiHeading12">Ankiに書き出す</h3>
-<p>表に問題文・問題図・選択肢、裏に登録正答・解説・改訂情報を入れます。学習履歴は移しません。</p>
-<div id="select12"><div class="row12"><select id="pool12" aria-label="出力範囲"><option value="memo">メモ・画像付き</option><option value="wrong">直近の誤答</option><option value="uncertain">迷い・勘で正解</option><option value="review">復習対象</option><option value="topics">最新テーマ</option><option value="all">すべて</option></select><input id="find12" type="search" aria-label="問題を検索" placeholder="2024-61、PET"></div>
-<div class="row12"><button id="all12">該当分を選択</button><button id="none12">選択解除</button></div>
-<div id="cards12" class="list12"></div></div>
-<div id="one12"></div>
-<label class="check12"><input type="checkbox" id="include12" checked> 学習メモと添付画像を裏に含める</label>
-<small>個人情報や共有できない画像に注意してください。作成はこのブラウザ内で行います。</small>
-<button class="go12" id="make12">.apkg を作成</button>
-<p id="ankiMsg12" role="status"></p>
-<details><summary>取り込み方法</summary><p>ダウンロードした .apkg をAnkiで開くか、PC版の「ファイル」からインポートしてください。試験別のデッキに追加されます。同じ問題は同じノートとして扱われます。再取り込み時は既存ノートの更新設定をご確認ください。</p></details>
+<dialog id="anki12" class="tools12" aria-labelledby="title13">
+<button class="closeD" id="close13">閉じる</button><h3 id="title13">Anki用の暗記項目</h3>
+<p role="status" id="notice13"></p><div id="shelf13">
+<div class="row12"><button class="go12" id="add13">＋ 暗記項目を作る</button></div>
+<div class="row12"><select id="filter13" aria-label="書き出し状況"><option value="all">すべて</option><option value="new">未出力・更新あり</option><option value="done">出力済み</option></select><input type="search" id="search13" aria-label="暗記項目を検索" placeholder="半減期、用語など"></div>
+<div class="row12"><button id="select13">表示分を選択</button><button id="clear13">選択解除</button></div>
+<div class="list12" id="items13"></div>
+<button id="batch13" class="go12">選択して書き出す</button>
+<details><summary>バックアップと復元</summary><p>暗記項目とここで添付した画像を保存します。同じ項目は重複を避け、内容が違う場合は別の項目として追加します。</p><button id="backup13">すべて保存</button> <label class="btn12">復元する<input type="file" accept=".json" hidden id="restore13"></label></details>
+<details><summary>Ankiへの取り込み方</summary><p>保存した .apkg ファイルをAnkiで開きます。再出力した場合はインポート時のノート更新設定をご確認ください。出力済みはファイルの作成履歴です。取り込み完了はAnkiで確認してください。</p></details>
+</div>
+<form id="edit13" hidden>
+<small id="context13"></small>
+<p>覚えたいことを１つずつ登録します。過去問や解説は自動で入りません。</p>
+<label>表　思い出すための問い<textarea rows="2" id="front13" required placeholder="例　○○の物理的半減期は？"></textarea></label>
+<button type="button" id="swap13">表と裏を入れ替える</button>
+<label style="display:block;margin-top:8px">裏　覚えたい答え<textarea rows="3" id="back13" placeholder="数値と単位、用語の定義など"></textarea></label>
+<label>タグ（任意）<input id="tags13" placeholder="核医学 半減期"></label>
+<div class="row12"><label class="btn12">裏に画像を追加<input id="file13" type="file" multiple hidden accept="image/png,image/jpeg,image/webp,image/gif"></label><small>貼り付けもできます</small></div>
+<div id="photos13"></div>
+<button class="go12" type="submit" id="now13">保存してすぐ出力（.apkg）</button>
+<div class="row12"><button type="button" id="later13">保存のみ</button><button type="button" id="next13">保存して次を作る</button></div>
+<button type="button" id="backList13">一覧へ</button>
+</form>
 </dialog>
 <div id="backup-modal-bg" class="modal-bg hidden">
   <div class="modal">
     <h2>バックアップ管理</h2>
-    <p class="modal-copy">旧版を使った端末・ブラウザごとに保存してください。ファイルは外部送信されません。</p><button class="modal-opt" id="saveOldD" onclick="backupD()"><strong>① 旧版を画像ごと保存</strong><span>この端末の旧版を読み取り専用で開きます</span></button><section id="verifyD"><label for="backup-import-input"><b>② 保存したファイルを照合</b></label><input type="file" id="backup-import-input" accept=".json,application/json"><p id="reportD" role="status" aria-live="polite">①で保存したJSONを選ぶと、自動で照合します。</p><button type="button" id="btn-import-data">選択したファイルを再照合</button></section><p class="modal-copy">①のファイルがある場合は②から開始できます。</p><button type="button" id="run7" disabled onclick="apply7()">③ 旧版の記録を試用版に取り込む</button><button id="switch7" hidden type="button" onclick="apply7(true)"></button><p class="modal-copy" id="summary7"></p><button class="modal-opt" id="btn-export-data"><strong>試用版を別途保存</strong><span>現在の記録・候補メモ・画像を保存</span></button><button class="modal-cancel" id="btn-backup-close">閉じる</button>
+    <p class="modal-copy">旧版を使った端末・ブラウザごとに保存してください。ファイルは外部送信されません。</p><button class="modal-opt" id="saveOldD" onclick="backupD()"><strong>① 旧版を画像ごと保存</strong><span>この端末の旧版を読み取り専用で開きます</span></button><section id="verifyD"><label for="backup-import-input"><b>② 保存したファイルを照合</b></label><input type="file" id="backup-import-input" accept=".json,application/json"><p id="reportD" role="status" aria-live="polite">①で保存したJSONを選ぶと、自動で照合します。</p><button type="button" id="btn-import-data">選択したファイルを再照合</button></section><p class="modal-copy">①のファイルがある場合は②から開始できます。</p><button type="button" id="run7" disabled onclick="apply7()">③ 旧版の記録を試用版に取り込む</button><button id="switch7" hidden type="button" onclick="apply7(true)"></button><p class="modal-copy" id="summary7"></p><button class="modal-opt" id="btn-export-data"><strong>試用版を別途保存</strong><span>現在の記録・候補メモ・暗記項目・画像を保存</span></button><button class="modal-cancel" id="btn-backup-close">閉じる</button>
   </div>
 </div>
 
@@ -1768,6 +1781,7 @@ async function exportBackup() {
     progress: progressState,
     memos,
     assets: serialisedAssets,
+    personal13:await archive13(await load13()),
     candidates12:await serializeIdeas12(await candidateStore12()),
     srs
   };
@@ -4356,18 +4370,20 @@ function zip12(files,type){
 }
 async function hash12(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',bytes)),b=>b.toString(16).padStart(2,'0')).join('')}
 async function package12(rows,media){
- const now=Math.floor(Date.now()/1000),mid=1795012010001,did=resident11?1795012010011:1795012010012
- const deckName=resident11?'放射線科専門医':'放射線診断専門医'
- const model={id:mid,name:'RadStudy 画像付き問題 v1',type:0,mod:now,usn:-1,sortf:0,did:null,latexPre:'',latexPost:'',latexsvg:false,tags:[],vers:[],req:[[0,'all',[1]]],
-  flds:['ID','Question','Answer'].map((name,ord)=>({name,ord,sticky:false,rtl:false,font:'Arial',size:18,media:[]})),
-  tmpls:[{name:'問題',ord:0,qfmt:'<small>{{ID}}</small>{{Question}}',afmt:'{{FrontSide}}<hr id=answer>{{Answer}}',did:null,bqfmt:'',bafmt:''}],
+ const now=Math.floor(Date.now()/1000),mid=1795012010031,did=resident11?1795012010032:1795012010033
+ const deckName=(resident11?'放射線科専門医':'放射線診断専門医')+'・暗記項目'
+ const model={id:mid,name:'RadStudy 自作暗記項目 v1',type:0,mod:now,usn:-1,sortf:0,did:null,latexPre:'',latexPost:'',latexsvg:false,tags:[],vers:[],req:[[0,'all',[0]]],
+  flds:['Front','Back'].map((name,ord)=>({name,ord,sticky:false,rtl:false,font:'Arial',size:18,media:[]})),
+  tmpls:[{name:'問題',ord:0,qfmt:'{{Front}}',afmt:'{{FrontSide}}<hr id=answer>{{Back}}',did:null,bqfmt:'',bafmt:''}],
   css:'.card{font:18px/1.65 sans-serif;text-align:left;overflow-wrap:anywhere}small{font-size:13px;opacity:.72}img{display:block;max-width:100%;height:auto;margin:10px auto}b{color:#148d83}.nightMode b{color:#70dace}hr{margin:16px 0}p{margin:10px 0}'}
  const deck={id:did,name:deckName,desc:'RadStudy',mod:now,usn:-1,dyn:0,conf:1,collapsed:false,browserCollapsed:false,extendNew:0,extendRev:0,newToday:[0,0],revToday:[0,0],lrnToday:[0,0],timeToday:[0,0]}
  const col=[1,now,now*1000,now*1000,11,0,0,0,'{}',JSON.stringify({[mid]:model}),JSON.stringify({[did]:deck}),'{}','{}']
  const notes=[],cards=[]
  for(const [i,r] of rows.entries()){
   const id=now*1000+i,key=deckName+' ・ '+r.key,hash=await hash12(utf12(key))
-  notes.push([id,hash.slice(0,16),mid,now,-1,' '+r.tags+' ',[key,r.front,r.back].map(x=>x.replace(/[\x00-\x1f]/g,' ')).join('\x1f'),key,parseInt(hash.slice(0,8),16),0,''])
+  const sort=r.front.replace(/<br>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&')
+  const checksum=await hash12(utf12(sort))
+  notes.push([id,hash.slice(0,16),mid,now,-1,' '+r.tags+' ',[r.front,r.back].map(x=>x.replace(/[\x00-\x1f]/g,' ')).join('\x1f'),sort,parseInt(checksum.slice(0,8),16),0,''])
   cards.push([id,id,did,0,now,-1,0,0,i+1,0,0,0,0,0,0,0,0,''])
  }
  const names={},files=[['collection.anki2',sqlite12([[col],notes,cards,[],[]])]]
@@ -4387,14 +4403,14 @@ function notice12(msg,error=false,id='notice12'){
 function button12(el,text,click){
  const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=click;el.append(b);return b
 }
-function candidateStore12(modify){
+function candidateStore12(modify,prefix=prefix12){
  return new Promise((resolve,reject)=>{
   const tx=base7.transaction('keyval',modify?'readwrite':'readonly'),os=tx.objectStore('keyval')
-  const req=os.getAll(IDBKeyRange.bound(prefix12,prefix12+'\uffff'))
+  const req=os.getAll(IDBKeyRange.bound(prefix,prefix+'\uffff'))
   let rows,reason
   req.onsuccess=()=>{
    rows=req.result.map(r=>r.value)
-   try{if(modify)for(const v of modify(rows))os.put({key:prefix12+v.id,value:v})}
+   try{if(modify)for(const v of modify(rows))os.put({key:prefix+v.id,value:v})}
    catch(e){reason=e;tx.abort()}
   }
   tx.oncomplete=()=>resolve(rows.sort((a,b)=>b.updated-a.updated))
@@ -4544,111 +4560,167 @@ function openIdeas12(add=false,related=''){
  dialog.showModal();notice12('')
  if(add)edit(null);else reload().catch(fail)
 }
-function label12(q){return q.id.startsWith('topic-')?'例題 ・ '+q.title:q.year+'年 第'+q.num+'問'}
-function html12(v){return escapeHtml(String(v||'')).replace(/\r?\n/g,'<br>')}
-async function cards12(questions,memos,include,tick){
- const rows=[],media=new Map()
- let total=0
- async function picture(blob){
-  if(!blob?.size)throw Error('画像が見つかりません')
-  let ext=suffix12[blob.type.split(';')[0]]
-  if(!ext){
-   const bmp=await createImageBitmap(blob),canvas=document.createElement('canvas')
-   canvas.width=bmp.width;canvas.height=bmp.height;canvas.getContext('2d').drawImage(bmp,0,0);bmp.close()
-   blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));ext='png'
-  }
-  await decode12(blob)
-  const bytes=new Uint8Array(await blob.arrayBuffer()),name='rad_'+await hash12(bytes)+'.'+ext
-  if(!media.has(name))total+=bytes.length
-  if(total>160*1024*1024)throw Error('画像が合計160MBを超えました。複数回に分けてください')
-  media.set(name,bytes);return '<img src="'+name+'">'
- }
- for(const [i,q] of questions.entries()){
-  tick(i+1,questions.length)
-  try{
-   let front='<p>'+html12(q.text)+'</p>'
-   for(const image of getQuestionImages(q)){
-    const url=new URL(image.src,location.href)
-    if(url.origin!==location.origin&&url.protocol!=='data:')throw Error('外部の問題画像は取得できません')
-    const res=await fetch(url);if(!res.ok)throw Error('問題画像を取得できません')
-    front+=await picture(await res.blob())
-    if(image.caption)front+='<small>'+html12(image.caption)+'</small>'
-   }
-   front+=Object.entries(q.choices).map(([k,v])=>'<p>'+html12(k)+'　'+html12(v)+'</p>').join('')
-   const keys=getCorrectChoices(q)
-   let back='<b>'+(keys.length?'登録正答　'+keys.map(k=>html12(k)+'　'+html12(q.choices[k])).join('<br>'):'正答未登録 ・ 要確認')+'</b>'
-   const u=approved10(q)
-   if(u)back+='<p><b>'+html12(u.version+' ・ '+u.status)+'</b><br>'+html12(u.current)+'<br>'+html12(u.reason)+'<br>'+link10(u.source,'根拠')+(u.previous?'　'+link10(u.previous,'旧版'):'')+'</p>'
-   else if(!q.title&&group10(q))back+='<p>現行基準は要確認</p>'
-   if(q.explanation)back+='<p>'+html12(q.explanation)+'</p>'
-   if(q.source)back+=link10(q.source,'出典')
-   const memo=memos.get(q.id)
-   if(include&&memo){
-    if(memo.text)back+='<hr><b>学習メモ</b><p>'+html12(memo.text)+'</p>'
-    for(const id of memo.imageIds||[])back+=await picture((await Database.getRecord('memoAssets',id))?.blob)
-   }
-   rows.push({key:q.id,front,back,tags:['RadStudy',q.title?'最新テーマ':String(q.year)+'年',q.category].map(v=>v.replace(/\s+/g,'_')).join(' ')})
-  }catch(e){throw Error(label12(q)+'　'+e.message)}
- }
- return {rows,media}
+const prefix13='anki-note-v1:'
+const load13=modify=>candidateStore12(modify,prefix13)
+async function archive13(rows){
+ const items=[]
+ for(const x of rows)items.push({...x,photos:await Promise.all(x.photos.map(blobToDataUrl))})
+ return {schema:'rad-personal-v1',source:OLD_D,items}
 }
-async function openAnki12(one=null,mode='memo'){
- const dlg=$('anki12'),make=$('make12'),list=$('cards12'),pool=$('pool12'),find=$('find12')
- const chosen=new Set(one?[one]:[]),msg=(t,e=false)=>notice12(t,e,'ankiMsg12')
- $('select12').hidden=!!one;$('one12').textContent=one?label12(one)+'　'+one.category:''
- $('include12').checked=true;pool.value=mode;find.value='';list.replaceChildren()
- dlg.showModal();msg('読み込み中…');make.disabled=true
- try{
-
-  const memos=new Map((await Database.getAll('memos')).map(m=>[m.id,m]))
-  if(one&&currentMemo.id===one.id&&memos.has(one.id))memos.get(one.id).text=$('memo-text').value
-  const review=new Set((await SRS.all()).filter(v=>v.inPool).map(v=>v.id))
-  let rows=[],busy=false
-  function update(){
-   make.textContent=chosen.size+'問を .apkg で保存';make.disabled=busy||!chosen.size
-   $('all12').textContent='該当 '+rows.length+'問を選択'
+async function recover13(input){
+ const p=input.personal13||input
+ if(p.schema!=='rad-personal-v1'||p.source!==OLD_D||!Array.isArray(p.items))throw Error('同じ試験の暗記項目のバックアップを選んでください。')
+ const sig=r=>JSON.stringify([r.front,r.back,r.tags,r.origin,r.photos])
+ const known=new Set((await archive13(await load13())).items.map(sig)),added=[]
+ for(const r of p.items){
+  if(!r||!['id','front','back','tags','origin'].every(k=>typeof r[k]==='string')||!/^[-a-z0-9]+$/i.test(r.id)||!r.front.trim()||!Array.isArray(r.photos)||(!r.back.trim()&&!r.photos.length))throw Error('復元ファイルの内容を確認してください。')
+  if(known.has(sig(r)))continue
+  const photos=[]
+  for(const data of r.photos){
+   if(typeof data!=='string'||!/^data:image\/(png|jpeg|webp|gif);base64,/.test(data))throw Error('画像形式を確認してください')
+   const blob=await dataUrlToBlob(data);await decode12(blob);photos.push(blob)
   }
-  function paint(){
-   list.replaceChildren()
-   const term=find.value.normalize('NFKC').trim().toLowerCase()
-   rows=Array.from(QUESTION_MAP.values()).filter(q=>{
-    const r=progressState.perQ[q.id]
-    const hit={memo:memos.has(q.id),wrong:r?.correct===false,uncertain:r?.correct===true&&['guess','maybe'].includes(r.confidence),review:review.has(q.id),topics:!!q.title,all:true}
-    return hit[pool.value]&&(!term||(/^\d{4}-\d+$/.test(term)?term===q.id:[q.id,q.text,q.title,q.category,...Object.values(q.choices),memos.get(q.id)?.text].join(' ').normalize('NFKC').toLowerCase().includes(term)))
+  known.add(sig(r));added.push({id:r.id,front:r.front,back:r.back,tags:r.tags,origin:r.origin,updated:Date.now(),photos,exported:0})
+ }
+ await load13(now=>{const ids=new Set(now.map(n=>n.id));for(const x of added){if(ids.has(x.id))x.id=id12();ids.add(x.id)}return added})
+ return added.length
+}
+function format13(text){
+ return escapeHtml(text).replace(/\r?\n/g,'<br>').replace(/\[sound:/gi,'&#91;sound:')
+}
+async function personalPackage13(items){
+ const rows=[],media=new Map()
+ let size=0
+ for(const x of items){
+  let back=format13(x.back)
+  for(const blob of x.photos){
+   if(!suffix12[blob.type])throw Error('画像形式を確認してください')
+   await decode12(blob)
+   const bytes=new Uint8Array(await blob.arrayBuffer()),name='rs_'+await hash12(bytes)+'.'+suffix12[blob.type]
+   if(!media.has(name))size+=bytes.length
+   if(size>160*1024*1024)throw Error('画像が多いため分けて書き出してください。')
+   media.set(name,bytes);back+='<img src="'+name+'">'
+  }
+  const tags=x.tags.split(/[\s,、]+/).filter(Boolean).map(v=>v.replace(/[^\p{L}\p{N}_-]/gu,'_'))
+  rows.push({key:x.id,front:format13(x.front),back,tags:tags.join(' ')})
+ }
+ if(!rows.length)throw Error('暗記項目を選択してください。')
+ return package12(rows,media)
+}
+let selection13=''
+function captureText13(){
+ const el=$('memo-text')
+ selection13=el&&document.activeElement===el?el.value.slice(el.selectionStart,el.selectionEnd).trim():String(window.getSelection()||'').trim()
+}
+function fromQuiz13(){
+ const text=selection13||String(window.getSelection()||'').trim()
+ selection13=''
+ openPersonal13(sessionState.questions[sessionState.index],text)
+}
+function openPersonal13(question=null,selected=''){
+ const dialog=$('anki12'),form=$('edit13'),shelf=$('shelf13'),picked=new Set(),urls=[]
+ let items=[],visible=[],photos=[],editing=null,busy=false,dirty=false,pending=0
+ const msg=(s,e=false)=>{notice12(s,e,'notice13');if(s&&(!form.hidden||e))$('notice13').scrollIntoView({block:'nearest'})}
+ const fail=e=>msg(e.name==='QuotaExceededError'?'空き容量が不足しています。':e.message||'処理できませんでした。',true)
+ const canLeave=()=>!busy&&!pending&&(!dirty||window.confirm('未保存の変更を破棄しますか？'))
+ function clearPhotos(){urls.splice(0).forEach(u=>URL.revokeObjectURL(u))}
+ function lock(v){busy=v;form.inert=v;shelf.inert=v;$('close13').disabled=v}
+ function draw(){
+  clearPhotos();const area=$('photos13');area.replaceChildren()
+  photos.forEach((pic,i)=>{
+   const wrap=document.createElement('div'),img=document.createElement('img')
+   img.src=URL.createObjectURL(pic);urls.push(img.src);img.alt='裏面の画像 '+(i+1);img.onclick=()=>img.classList.toggle('big12')
+   wrap.append(img);button12(wrap,'外す',()=>{dirty=true;photos.splice(i,1);draw()});area.append(wrap)
+  })
+ }
+ function edit(x=null,text='',tags=''){
+  editing=x;photos=x?x.photos.slice():[];dirty=!!text
+  form.hidden=false;shelf.hidden=true;msg('')
+  $('title13').textContent=x?'暗記項目を編集':'Anki用にメモ'
+  const origin=x?x.origin:question?.id||''
+  $('context13').textContent=origin?'参照元 '+origin+'（端末内のみ）':''
+  $('front13').value=x?.front||'';$('back13').value=x?.back||text;$('tags13').value=x?.tags||tags
+  draw();dialog.scrollTop=0;$('front13').focus()
+ }
+ function update(){
+  $('batch13').disabled=!picked.size;$('batch13').textContent=picked.size+'件をAnkiに書き出す'
+  $('select13').textContent='表示 '+visible.length+'件を選択'
+ }
+ function paint(){
+  const area=$('items13'),word=$('search13').value.trim().normalize('NFKC').toLowerCase(),mode=$('filter13').value
+  area.replaceChildren()
+  visible=items.filter(x=>(mode==='all'||(mode==='done')===(x.exported>=x.updated))&&[x.front,x.back,x.tags,x.origin].join(' ').normalize('NFKC').toLowerCase().includes(word))
+  for(const x of visible){
+   const row=document.createElement('div'),text=document.createElement('span'),sub=document.createElement('small'),box=document.createElement('input')
+   row.className='item12';box.type='checkbox';box.checked=picked.has(x.id);box.setAttribute('aria-label',x.front)
+   box.onchange=()=>{if(box.checked)picked.add(x.id);else picked.delete(x.id);update()}
+   text.textContent=x.front;sub.textContent=[x.exported>=x.updated?'出力済み':'未出力',x.tags,x.origin,x.photos.length?'画像 '+x.photos.length+'枚':''].filter(Boolean).join(' ・ ')
+   text.append(sub);text.onclick=()=>edit(x);row.append(box,text);button12(row,'編集',()=>edit(x));area.append(row)
+  }
+  if(!visible.length)area.textContent=items.length?'該当なし':'半減期や用語の定義など、覚えたい項目を作成してください。'
+  update()
+ }
+ async function list(){
+  clearPhotos();dirty=false;picked.clear();form.hidden=true;shelf.hidden=false
+  $('title13').textContent='Anki用の暗記項目';$('filter13').value='all';$('search13').value=''
+  items=await load13();paint();dialog.scrollTop=0
+ }
+ async function emit(rows){
+  msg('ファイルを作成中…')
+  const blob=await personalPackage13(rows)
+  downloadBlob(scope12+'-anki-'+localDateKey()+'-'+rows.length+'.apkg',blob)
+  await load13(now=>now.filter(x=>rows.some(r=>r.id===x.id&&r.updated===x.updated)).map(x=>({...x,exported:Date.now()})))
+  await list();msg(rows.length+'件の .apkg を作成しました。ダウンロード先を確認してください。')
+ }
+ async function save(action){
+  if(busy||pending||!form.reportValidity())return
+  const front=$('front13').value.trim(),back=$('back13').value.trim(),tags=$('tags13').value.trim()
+  if(!front||!back&&!photos.length)return msg('表の問いと、裏の答えまたは画像を入力してください。',true)
+  const x={id:editing?.id||id12(),origin:editing?editing.origin:question?.id||'',front,back,tags,photos:photos.slice(),updated:Date.now(),exported:0}
+  lock(true)
+  try{
+   await load13(now=>{
+    if(editing&&now.find(r=>r.id===x.id)?.updated!==editing.updated)throw Error('別の画面で変更されました。内容を控えてから開き直してください。')
+    return [x]
    })
-   let offset=0
-   function more(){
-    for(const q of rows.slice(offset,offset+50)){
-     const row=document.createElement('label'),box=document.createElement('input'),title=document.createElement('span'),sub=document.createElement('small')
-     row.className='item12';box.type='checkbox';box.checked=chosen.has(q)
-     box.onchange=()=>{if(box.checked)chosen.add(q);else chosen.delete(q);update()}
-     const n=(memos.get(q.id)?.imageIds||[]).length
-     title.textContent=label12(q)+(n?' ・ 添付 '+n+'枚':'');sub.textContent=q.text.slice(0,52);title.append(sub);row.append(box,title);list.append(row)
-    }
-    offset+=50;if(offset<rows.length){const b=button12(list,'さらに表示',()=>{b.remove();more()})}
+   dirty=false;editing=x
+   if(action==='now')await emit([x])
+   else if(action==='next'){edit(null,'',tags);msg('保存しました。続けて入力できます。')}
+   else{await list();msg('端末に保存しました。未出力の項目は後からまとめて書き出せます。')}
+  }catch(e){fail(e)}finally{lock(false);if(action==='next'&&!dirty)$('front13').focus()}
+ }
+ dialog.oncancel=e=>{if(!canLeave())e.preventDefault()}
+ dialog.onclose=clearPhotos
+ $('close13').onclick=()=>{if(canLeave())dialog.close()}
+ $('add13').onclick=()=>edit()
+ $('backList13').onclick=()=>{if(canLeave()){msg('');list().catch(fail)}}
+ form.oninput=()=>{dirty=true};form.onsubmit=e=>{e.preventDefault();save('now')}
+ $('later13').onclick=()=>save('later');$('next13').onclick=()=>save('next')
+ $('swap13').onclick=()=>{const a=$('front13'),b=$('back13');[a.value,b.value]=[b.value,a.value];dirty=true;if(!b.value)b.focus()}
+ async function attach(files){
+  pending++
+  try{
+   for(const file of files){
+    if(!suffix12[file.type])throw Error('PNG、JPEG、WebP、GIFを選択してください。')
+    await decode12(file);photos.push(file);dirty=true;draw()
    }
-   if(!rows.length)list.textContent='該当なし。出力範囲を変更してください。'
-   more();update()
-  }
-  pool.onchange=()=>{chosen.clear();find.value='';paint()}
-  find.oninput=()=>{paint();msg('')}
-  $('all12').onclick=()=>{for(const q of rows)chosen.add(q);paint()}
-  $('none12').onclick=()=>{chosen.clear();paint()}
-  if(!one)paint();update();msg('')
-  const close=dlg.querySelector('.closeD')
-  dlg.oncancel=e=>{if(busy)e.preventDefault()}
-  make.onclick=async()=>{
-   if(busy||!chosen.size)return
-   busy=true;close.disabled=true;$('select12').inert=true;$('include12').disabled=true;update()
-   try{
-    const {rows:cards,media}=await cards12([...chosen],memos,$('include12').checked,(i,n)=>msg('準備中　'+i+' / '+n))
-    const blob=await package12(cards,media)
-    downloadBlob(scope12+'-'+localDateKey()+'-'+cards.length+'.apkg',blob)
-    msg(cards.length+'問・画像'+media.size+'点のファイルを作成しました。ダウンロード先を確認してください。')
-   }catch(e){msg('書き出しを中止しました。'+e.message,true)}
-   finally{busy=false;close.disabled=false;$('select12').inert=false;$('include12').disabled=false;update()}
-  }
- }catch(e){msg('記録を読み込めませんでした。'+e.message,true)}
+   msg('')
+  }catch(e){fail(e)}finally{pending--}
+ }
+ $('file13').onchange=e=>{attach([...e.target.files]);e.target.value=''}
+ dialog.onpaste=e=>{if(!form.hidden&&!busy&&e.clipboardData?.files.length){e.preventDefault();attach([...e.clipboardData.files])}}
+ $('search13').oninput=$('filter13').onchange=()=>{picked.clear();paint();msg('')}
+ $('select13').onclick=()=>{visible.forEach(x=>picked.add(x.id));paint()}
+ $('clear13').onclick=()=>{picked.clear();paint()}
+ $('batch13').onclick=async()=>{if(busy)return;lock(true);try{await emit(visible.filter(x=>picked.has(x.id)))}catch(e){fail(e)}finally{lock(false)}}
+ $('backup13').onclick=async()=>{try{downloadBlob(scope12+'-anki-backup-'+localDateKey()+'.json',new Blob([JSON.stringify(await archive13(await load13()))],{type:'application/json'}))}catch(e){fail(e)}}
+ $('restore13').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return
+  lock(true)
+  try{const count=await recover13(JSON.parse(await file.text()));await list();msg(count+'件を追加しました。')}catch(e){fail(e)}finally{lock(false)}
+ }
+ dialog.showModal();msg('')
+ if(question)edit(null,selected);else list().catch(fail)
 }
 </script></body>
 </html>
