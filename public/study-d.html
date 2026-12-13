@@ -960,6 +960,15 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 #confidence8 button[aria-pressed=true]{border-color:#138579;color:#08665e;background:#d5f5eb}
 #due8{color:#236660;font-size:13px;margin:8px 0}
 @media(max-width:520px){#confidence8 span{width:100%}#signals8 button{font-size:12px}}
+#why9,.week-summary9{margin:12px 0 16px;border-radius:14px;background:#e7f6f3;padding:14px 16px;font-size:14px;line-height:1.7;color:#245d58}
+#why9[data-kind="弱点補強"]{color:#893c55;background:#ffedf1}
+#why9[data-kind="新規演習"]{color:#2b5579;background:#eaf4ff}
+#why9[data-kind="定着確認"]{color:#735725;background:#fff4d2}
+#why9 small,.week-summary9 small{font-size:12px}
+.week-summary9 h3{font-size:16px;margin:0 0 5px}
+.week-summary9 div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #cee9e3}
+.week-summary9 small{display:block;margin-top:8px}
+#dialog9 .week-summary9{margin-top:38px}
 </style>
 </head>
 <body>
@@ -973,7 +982,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=review8">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=weekly9">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -992,6 +1001,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
         <button id="weekD"></button>
         <button id="newsD" onclick="$('newsDialogD').showModal()"><b>最新テーマ</b><span>改訂・新薬</span><strong>開く ›</strong></button>
       </div>
+<dialog id="dialog9"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><div class="week-summary9" id="recap9"></div><button class="btn btn-primary" id="again9">もう一度解く</button></dialog>
 <dialog id="newsDialogD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3>最新テーマ</h3><p>採用待ちの候補は「要確認」です。承認前は採点に含めません。</p><p>関連する過去問を探す</p><div id="tagsD"></div></dialog>
 <div id="historyD" class="home-card">
  <div class="hc-head">中断した演習</div><div class="mode-grid" id="new-mode-grid"></div>
@@ -1031,7 +1041,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
         <div class="choices" id="choices"></div>
         <div id="confidence8" hidden><span>自信度（任意）</span><button type="button" value="sure">自信あり</button><button type="button" value="maybe">迷った</button><button type="button" value="guess">勘で回答</button></div><div id="due8" hidden></div>
         <div id="feedback" class="feedback hidden"></div>
-        <div id="exp-area" class="exp-box hidden">
+        <div id="why9" hidden></div><div id="exp-area" class="exp-box hidden">
           <div class="exp-label">解説</div>
           <div id="exp-text"></div>
         </div>
@@ -1102,7 +1112,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
         <div class="stat-cell"><div class="stat-val" id="res-total">0</div><div class="stat-lbl">問題数</div></div>
         <div class="stat-cell"><div class="stat-val" id="res-time">0:00</div><div class="stat-lbl">所要時間</div></div>
       </div>
-      <div class="result-actions">
+      <div id="summary9" class="week-summary9" hidden></div><div class="result-actions">
         <button class="btn btn-ghost" id="btn-result-home2">ホームへ</button>
         <button class="btn btn-primary" id="btn-retry">不正解を再挑戦</button>
       </div>
@@ -1824,7 +1834,7 @@ function buildWeakCategoryStats() {
   Object.keys(progressState.perQ).forEach((qid) => {
     const question = QUESTION_MAP.get(qid);
     if (!question) return;
-    const entry = stats.get(question.category);
+    const entry = stats.get(question.category);if(!entry||qid.startsWith("topic-"))return;
     const result = progressState.perQ[qid];
     if(typeof result?.correct!=="boolean")return;entry.attempted += 1;
     if (result && result.correct) {
@@ -2211,6 +2221,7 @@ function renderResumeCards() {
 
   modeGrid.querySelectorAll(".resume-btn").forEach((el) => el.remove());
   progressState.savedSessions
+    .filter(e=>!/^週次 \d{4}-/.test(e.category||'')||e.category==='週次 '+mondayD())
     .slice()
     .sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0))
     .forEach((entry) => modeGrid.appendChild(buildResumeCard(entry)));
@@ -2357,6 +2368,7 @@ async function addReview8(){
  const s=sessionState,i=s.index,q=s.questions[i]
  try{
   (s.notes8||={})[i]=await schedule8(q,true,null,false,true)
+  const item=weekly9(s)?.results?.[q.id];if(item)item.scheduled=true
   await saveProgressState()
   if(sessionState===s&&s.index===i){showConfidence8(q,i,true);$('btn-mark-wrong').hidden=true}
  }catch{showToast('復習日を保存できませんでした。','error')}
@@ -2531,7 +2543,8 @@ async function renderQuestion() {
   $("prog-fill").style.width = `${((index + 1) / total) * 100}%`;
   $("q-score-live").textContent = `✓ ${sessionState.correct}`;
 
-  let badges = `<span class="badge badge-year">${question.year}年 Q${question.num}</span>`;
+  if(question.id.startsWith('topic-'))$("quiz-title").textContent='週次演習'
+  let badges = `<span class="badge badge-year">${question.id.startsWith('topic-')?'例題':question.year+'年 Q'+question.num}</span>`;
   if (question.category) badges += `<span class="badge badge-cat">${escapeHtml(question.category)}</span>`;
   if (isMulti) badges += `<span class="badge badge-multi">${need}つ選べ</span>`;
   $("q-badges").innerHTML = badges;
@@ -2568,7 +2581,7 @@ async function renderQuestion() {
     choices.appendChild(button);
   });
 
-  showConfidence8(question,index,done);
+  showConfidence8(question,index,done);reason9(question,done);
   const feedback = $("feedback");
   const expArea = $("exp-area");
   if (done) {
@@ -2655,9 +2668,9 @@ async function submitAnswer() {
 
   if(sessionState.submitted[index])return;sessionState.submitted[index] = true;
   const result = isCorrect(question, userSelection);
-  const wd=progressState.weekD;
-  if(wd&&wd.date===mondayD()&&wd.ids.includes(question.id)&&!wd.done.includes(question.id))wd.done.push(question.id);
+  const wd=weekly9();
   const s8=sessionState,confidence=s8.conf8?.[index]||null,at=Date.now();
+  record9(wd,question,result,confidence,at,userSelection);
   (progressState.eventsD ||= []).push({id:question.id,at,correct:result,confidence});
   if (result === true) {
     sessionState.correct += 1;
@@ -2671,6 +2684,8 @@ async function submitAnswer() {
 
   try{(s8.notes8||={})[index]=await schedule8(question,result,confidence,s8.srsMode==='review')}
   catch{showToast('復習日を保存できませんでした。','error')}
+  const entry9=wd?.results?.[question.id]
+  if(entry9?.at===at)entry9.scheduled=!!s8.notes8[index]&&s8.notes8[index]!=='復習完了'
   if(s8!==sessionState)return
   await saveProgressState();
   await renderQuestion();
@@ -2778,6 +2793,9 @@ async function finishSession() {
     }
   }
 
+  const week9=weekly9()
+  $('summary9').hidden=!week9
+  $('summary9').innerHTML=week9?summary9(week9):''
   showPage("pg-result");
 }
 
@@ -3372,7 +3390,7 @@ function wireEvents() {
   $("exam-save")?.addEventListener("click", () => {
     const input = $("exam-date-input");
     if (input && /^\d{4}-\d{2}-\d{2}$/.test(input.value)) {
-      setExamDate(input.value);
+      setExamDate(input.value);void homeD();
       renderExamCard();
       showToast("受験日を更新しました", "success");
     }
@@ -3549,7 +3567,7 @@ async function init() {
     await loadProgressState();
     const legacyImportResult = null;
     QUESTIONS = await loadQuestions();
-    QUESTION_MAP = new Map(QUESTIONS.map((question) => [question.id, question]));
+    QUESTION_MAP = new Map(QUESTIONS.map((question) => [question.id, question]));installTopics9();
     YEARS = Array.from(new Set(QUESTIONS.map((question) => question.year))).sort((a, b) => a - b);
     CATEGORIES = getCategoryOrder(Array.from(new Set(QUESTIONS.map((question) => question.category))));
     
@@ -3574,29 +3592,129 @@ document.addEventListener("DOMContentLoaded", () => {
 function mondayD(now=new Date()){
  const d=new Date(now);d.setDate(d.getDate()-(d.getDay()+6)%7);return localDateKey(d)
 }
-function planD(week){
- const seed=Math.floor(Date.parse(week)/604800000), rows=QUESTIONS.filter(q=>q.answer && q.text), selected=[]
- const add=q=>{if(q&&!selected.includes(q)&&selected.length<5)selected.push(q)}
- const old=rows.filter(q=>progressState.perQ[q.id]?.correct===false).sort((a,b)=>progressState.perQ[a.id].updatedAt-progressState.perQ[b.id].updatedAt)
- add(old[0])
- const cats=[...new Set(rows.map(q=>q.category))]
- for(let j=0;j<cats.length && selected.length<5;j++){
-  let pool=rows.filter(q=>q.category===cats[(seed*3+j)%cats.length]&&!selected.includes(q))
-  const fresh=pool.filter(q=>!progressState.perQ[q.id]);if(fresh.length)pool=fresh
-  add(pool[(seed*17+j)%pool.length])
+// Only explicitly approved exercises may be listed here. Keep IDs stable across editions.
+const topics9=[]
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden&&progressState?.weekD&&QUESTION_MAP.size&&progressState.weekD.date!==mondayD()&&!sessionState)void renderHome()
+})
+function installTopics9(){
+ for(const q of topics9)if(q.approved===true&&q.id?.startsWith('topic-')&&q.answer&&q.text&&q.choices&&q.source&&q.explanation&&!QUESTION_MAP.has(q.id))QUESTION_MAP.set(q.id,q)
+}
+function stage9(today=localDateKey()){
+ const date=localStorage.getItem(EXAM_DATE_STORAGE_KEY)||(OLD_D==='radQuizAppV4'?DEFAULT_EXAM_DATE:null)
+ if(!date||date<today)return 0
+ function before(n){
+  const d=parseDateKey(date),day=d.getDate()
+  d.setDate(1);d.setMonth(d.getMonth()-n)
+  d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))
+  return localDateKey(d)
  }
- for(const q of rows){if(selected.length===5)break;add(q)}
- return selected.map(q=>q.id)
+ return today>=before(3)?2:today>=before(6)?1:0
+}
+function slots9(stage){
+ return [['新規演習','新規演習','弱点補強','定着確認'],['新規演習','弱点補強','弱点補強','定着確認'],['弱点補強','弱点補強','定着確認','定着確認']][stage].concat('最新テーマ')
+}
+function planD(week,history,stage){
+ const recent=new Map(),cats=new Map(),used=new Set(),picked=[],slots={},today=localDateKey()
+ for(const h of history)for(const id of h.ids){
+  recent.set(id,h.date);cats.set(QUESTION_MAP.get(id)?.category,h.date)
+ }
+ const risk=new Map(flags8().map(f=>[f.q.id,f])),weakCats=new Map(buildWeakCategoryStats().filter(c=>c.pct<70).map(c=>[c.category,c.pct]))
+ const seed=Math.floor(Date.parse(week)/604800000)
+ const rows=Array.from(QUESTION_MAP.values()).filter(q=>q.text&&q.answer&&(!q.id.startsWith('topic-')||q.approved===true)).map(q=>{
+  const f=risk.get(q.id),r=progressState.perQ[q.id],topic=q.id.startsWith('topic-')
+  const ago=r?.updatedAt?Math.floor((Date.parse(today)-Date.parse(localDateKey(new Date(r.updatedAt))))/86400000):null
+  const priority=f?.priority||0
+  const kind=topic?'最新テーマ':priority?'弱点補強':!r?'新規演習':r.correct&&ago>=7?'定着確認':weakCats.has(q.category)?'弱点補強':'過去問'
+  let hash=seed
+  for(const ch of q.id)hash=Math.imul(hash^ch.charCodeAt(0),16777619)
+  return {q,f,r,kind,priority,ago,topic,rand:Math.imul(hash^(hash>>>16),2654435761)>>>0}
+ })
+ const order=slots9(stage),chosen=[]
+ // Reserve scarce slots before filling the remaining places with past questions.
+ function pick(kind,i,fallback){
+  let available=rows.filter(a=>!picked.includes(a.q.id)&&(fallback?!a.topic:a.kind===kind))
+  if(!available.length&&!fallback&&kind==='弱点補強')available=rows.filter(a=>!a.topic&&!picked.includes(a.q.id)&&weakCats.has(a.q.category)&&a.kind==='新規演習').map(a=>({...a,kind,categoryPractice:true}))
+  function score(a){
+   const cat=a.q.category
+   return (used.has(cat)?-80:0)+(recent.has(a.q.id)?-140:0)+(a.ago!==null&&a.ago<7?-55:0)
+    +(cats.has(cat)?Math.min(30,(Date.parse(week)-Date.parse(cats.get(cat)))/604800000*4):34)
+    +(a.kind==='弱点補強'?a.priority*5+(weakCats.has(cat)?6:0):a.kind==='定着確認'?Math.min(25,a.ago/3):!a.r?22:0)
+  }
+  for(const a of available)a.score=score(a)
+  available.sort((a,b)=>b.score-a.score||a.rand-b.rand)
+  const a=available[0];if(!a)return
+  const {q,r,f,ago}=a,cat=q.category
+  picked.push(q.id);used.add(cat);chosen[i]=q.id
+  const reason=a.categoryPractice?'苦手分野の未学習問題':a.topic?'採用済みのテーマ':f?.repeated?'通算２回以上の誤答':f?.forgotten?'前回の正解から７日以上あけて誤答':f?.mistaken?'自信ありで誤答':f?.uncertain?'迷い・勘で正解':r?.correct===false?'前回は不正解':!r?'まだ解いていない問題':a.kind==='定着確認'?'時間をあけて定着を確認':a.kind==='弱点補強'?'苦手分野から選出':'過去問で補充'
+  const prev=(progressState.eventsD||[]).filter(e=>e.id===q.id&&typeof e.correct==='boolean').sort((a,b)=>a.at-b.at).slice(-4).map(e=>e.correct?'○':'×')
+  slots[q.id]={kind:a.kind,reason,detail:[cat,weakCats.has(cat)?'分野正答率 '+weakCats.get(cat)+'%':'',ago!==null?'前回 '+localDateKey(new Date(r.updatedAt))+'（'+ago+'日前）':'',prev.length?'過去 '+prev.join(' → '):''].filter(Boolean).join(' ・ ')}
+ }
+ for(const kind of ['最新テーマ','弱点補強','定着確認','新規演習'])order.forEach((k,i)=>{if(kind===k)pick(k,i,false)})
+ order.forEach((k,i)=>{if(!chosen[i])pick(k,i,true)})
+ return {date:week,ids:chosen.filter(Boolean),done:[],stage,slots,history,results:{}}
+}
+function weekly9(s=sessionState){
+ const w=progressState.weekD
+ return w&&s?.category==='週次 '+w.date?w:null
+}
+function reason9(q,done){
+ const slot=weekly9()?.slots?.[q.id],el=$('why9')
+ el.hidden=!done||!slot
+ if(el.hidden)return
+ el.dataset.kind=slot.kind
+ el.innerHTML='<b>'+escapeHtml(slot.kind)+'</b>　'+escapeHtml(slot.reason)+'<br><small>'+escapeHtml(slot.detail)+'</small>'
+}
+function record9(w,q,result,confidence,at,answer){
+ if(!w||!w.ids.includes(q.id)||w.done.includes(q.id))return
+ w.done.push(q.id)
+ w.results[q.id]={result,confidence,at,answer:[...answer]}
+}
+function streak9(){
+ const weeks=new Set(progressState.eventsD.filter(e=>e.at&&!e.legacy&&typeof e.correct==='boolean').map(e=>mondayD(e.at)))
+ let d=mondayD(),n=0
+ while(weeks.has(d)){n++;d=addDaysToKey(d,-7)}
+ return n
+}
+function summary9(w){
+ const entries=w.ids.map(id=>w.results[id]||{}),right=entries.filter(e=>e.result===true)
+ const items=[['今週の正解',right.length+' / '+w.ids.length+' 問'],['自信ありで正解',right.filter(e=>e.confidence==='sure').length+'問'],['迷い・勘で正解',right.filter(e=>['maybe','guess'].includes(e.confidence)).length+'問'],['復習に登録',(entries.some(e=>e.legacy)?'更新後 ':'')+entries.filter(e=>e.scheduled).length+'問'],['連続学習',streak9()+'週間']]
+ return '<h3>今週の５問</h3>'+items.map(([l,v])=>'<div><span>'+l+'</span><b>'+v+'</b></div>').join('')+'<small>初回の解答で集計。連続学習は過去問を含め、採点記録のある週を数えます。</small>'
 }
 async function homeD(){
- const week=mondayD()
- if(!progressState.weekD||progressState.weekD.date!==week){
-  progressState.weekD={date:week,ids:planD(week),done:[]};await saveProgressState()
+ const week=mondayD(),stage=stage9()
+ let w=progressState.weekD
+ const paused=progressState.savedSessions.find(s=>s.category==='週次 '+week)
+ if(!w||w.date!==week||(!paused&&!w.done.length&&(!w.slots||w.stage!==stage))){
+  let history=w?.history||[]
+  if(w&&w.date<week)history=[...history,{date:w.date,ids:w.ids}].slice(-6)
+  w=progressState.weekD=planD(week,history,stage);await saveProgressState()
+ }else if(!w.slots){
+  w.slots={};w.results={};w.history=[]
+  for(const id of w.ids){
+   w.slots[id]={kind:'週次演習',reason:'更新前のセットを継続',detail:QUESTION_MAP.get(id)?.category||''}
+   if(w.done.includes(id)){
+    const e=progressState.eventsD.find(x=>x.id===id&&mondayD(x.at)===week)||progressState.perQ[id]
+    w.results[id]={result:e?.correct,confidence:e?.confidence,at:e?.at,legacy:true}
+   }
+  }
+  await saveProgressState()
  }
- const w=progressState.weekD
  const left=w.ids.filter(id=>!w.done.includes(id)&&QUESTION_MAP.has(id))
  $('weekD').innerHTML='<b>今週の５問</b><span>'+(left.length?(w.done.length?'続きから':'始める'):'振り返る')+'</span><strong>'+w.done.length+'/'+w.ids.length+' ›</strong>'
- $('weekD').onclick=()=>{if(mondayD()!==week)return homeD();return startD((left.length?left:w.ids).map(id=>QUESTION_MAP.get(id)).filter(Boolean),'週次 '+week)}
+ $('weekD').onclick=async()=>{
+  if(mondayD()!==week){await homeD();return $('weekD').onclick()}
+  if(!left.length){
+   $('recap9').innerHTML=summary9(w)
+   $('again9').onclick=()=>{$('dialog9').close();startD(hydrateQuestionIds(w.ids),'週次の解き直し')}
+   return $('dialog9').showModal()
+  }
+  if(paused&&paused.questionIds.filter((id,i)=>!paused.submitted?.[i]).join()===left.join()){
+   const index=paused.questionIds.indexOf(left[0])
+   return resumeSession({...paused,index})
+  }
+  return startD(hydrateQuestionIds(left),'週次 '+week)
+ }
  const log=progressState.eventsD||[]
  const counts=Array.from({length:7},(_,i)=>log.filter(e=>mondayD(e.at)===addDaysToKey(week,(i-6)*7)).length)
  $('chartD').innerHTML=counts.map((n,i)=>'<span title="'+n+'問" style="height:'+(3+17*n/Math.max(1,...counts))+'px"></span>').join('')
