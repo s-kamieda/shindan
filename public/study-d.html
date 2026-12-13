@@ -883,6 +883,74 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
  #pg-home #notesD,#pg-home #searchD{min-height:35px;padding:5px;font-size:13px}
  #bottom-nav{bottom:5px;padding:4px}
 }
+
+/* D palette for practice, progress and results */
+:root{--d-ink:#41434a;--d-sub:#626674;--d-line:#dce0e6;--d-mint:#00756c;--d-sky:#216990;--d-rose:#a53255;--d-gold:#78520e;--d-shadow:0 2px 3px #2228340c}
+.page:not(#pg-home) .topbar{background:#fff;color:var(--d-ink);box-shadow:0 1px 3px #22283412;padding-block:calc(7px + env(safe-area-inset-top)) 7px}
+.page:not(#pg-home) .topbar-title{font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.page:not(#pg-home) .tb-btn{background:white;color:var(--d-mint);border:1px solid #aadad5;min-height:38px;padding:7px 13px;font-size:14px;font-weight:600}
+#pg-quiz .topbar-actions{flex-wrap:nowrap;white-space:nowrap}
+#pg-quiz #btn-pause{border-color:#f1d18e;color:var(--d-gold);background:#fff9ed}
+.page:not(#pg-home) .tb-btn:hover{background:#e6f6f4}
+.page:not(#pg-home) :is(.card,.stat-cell,.ov-card,.yr-row,.hist-item,.wrong-item,.search-result-item){background:white;color:var(--d-ink);border:1px solid #ececf0;box-shadow:var(--d-shadow);border-radius:13px}
+.page:not(#pg-home) .section-label{display:flex;align-items:center;gap:7px;font-size:14px;letter-spacing:normal;color:var(--d-ink)}
+.page:not(#pg-home) .section-label:before{content:"";width:5px;height:15px;border-radius:6px;background:#72cfc3}
+#pg-stats .section-label:nth-of-type(4):before{background:#78c4e9}
+#pg-stats .section-label:nth-of-type(6):before{background:#f3a2ba}
+#pg-stats .ov-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
+#pg-stats .ov-card,.stat-cell{text-align:center;padding:13px 5px;position:relative}
+.ov-card .ov-label,.stat-cell .stat-lbl{font-size:12px;display:inline-block;border-radius:6px;padding:3px 8px;background:#def6ef;color:var(--d-mint)}
+.ov-card:nth-child(2) .ov-label,.stat-cell:nth-child(2) .stat-lbl{background:#e1f3ff;color:var(--d-sky)}
+.ov-card:nth-child(3) .ov-label,.stat-cell:nth-child(3) .stat-lbl{background:#fff1cf;color:var(--d-gold)}
+.ov-card:nth-child(4) .ov-label{background:#ffe8f0;color:var(--d-rose)}
+.ov-val,.stat-val,.score-pct,.hi-score{color:var(--d-ink);font-variant-numeric:tabular-nums}
+.ov-val{margin:8px 0 3px;font-size:23px}
+.stat-val{margin-bottom:6px}
+.ov-sub,.yr-sub,.hi-meta,.score-sub,.wi-head,.wi-exp,.wi-memo-text,.memo-hint,.memo-rendered-empty,.srs-rating-q,.srs-pool-note,.q-counter,.q-score,.modal-opt span,.modal-copy{color:var(--d-sub)}
+#pg-stats .yr-bar,#pg-weak .yr-bar,.prog-bar{background:#edf0f3;border-radius:6px}
+#pg-stats .yr-fill,#pg-weak .yr-fill{opacity:.72}
+.yr-pct{color:var(--d-mint)}
+.prog-fill{background:#6dbddf}
+.q-score{color:var(--d-mint);background:#def6ef;border-radius:8px;padding:3px 9px}
+.q-counter{font-weight:700}
+.badge-year{background:#e2f4ff;color:var(--d-sky)}
+.badge-cat{background:#ffe8f0;color:var(--d-rose)}
+.badge-multi,.fb-warn,.rate-hard{background:#fff1cc;color:var(--d-gold)}
+.q-text,.choice{color:#34363d}
+.choice{border:1px solid var(--d-line);border-radius:11px}
+.choice .choice-lbl{color:#515660;background:#f0f2f6;min-width:26px;line-height:26px;text-align:center;border-radius:8px}
+.choice:hover:not(:disabled),.choice.selected{background:#eff8ff;border-color:#67b6dc}
+.choice.selected{box-shadow:inset 0 0 0 1px #67b6dc}
+.choice.selected .choice-lbl{background:#cdeaff;color:#145f8b}
+.choice.is-correct,.choice.is-wrong{box-shadow:none}
+.choice.is-correct{background:#effbf8!important;border-color:#51b7a9!important}
+.choice.is-wrong{background:#fff4f7!important;border-color:#e78daa!important}
+.choice.is-correct .choice-lbl,.fb-ok,.tag-ok,.rate-easy{background:#d9f5ee;color:#00675e}
+.choice.is-wrong .choice-lbl,.fb-ng,.tag-ng,.rate-forgot{background:#ffe2eb;color:#9c2447}
+.btn-mark-wrong{background:white;border:1px solid #b7ddd6}
+.exp-box{background:#f3faff;border:1px solid #cae8fa;color:var(--d-ink)}
+.exp-label{color:var(--d-sky);font-size:13px}
+.memo-box,.wi-memo{background:#fffbf2;border:1px solid #f3dfb0}
+.memo-label,.wi-memo-label,.memo-status{color:var(--d-gold)}
+.template-chip,.memo-add-btn{color:var(--d-gold);background:#fff0ca;border:1px solid #f1d896}
+.memo-rendered,.memo-textarea{border-color:#e7dfca;color:var(--d-ink)}
+.memo-img-del{background:#ae3153}
+.btn-primary,#playD{background:#ffda7b;color:#483315;border:1px solid #f3c15a}
+.btn-primary:hover:not(:disabled),#playD:hover:not(:disabled){background:#ffce5d}
+.btn-primary:disabled,#playD:disabled{background:#edeff2;border-color:#e2e4e8;color:#686e78;opacity:1}
+.btn-ghost,.modal-cancel{background:white;color:var(--d-mint);border:1px solid #9fd9d1}
+.btn-ghost:hover:not(:disabled),.modal-cancel:hover,.modal-opt:hover{background:#ecfaf7}
+.modal-opt{border:1px solid var(--d-line);color:var(--d-ink)}
+.modal-opt:hover{border-color:#62c4b6}
+.sc-track{stroke:#e8edf1}
+@media(max-width:580px){
+ #pg-stats .ov-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #pg-stats .ov-card{padding:10px 5px}
+ #pg-quiz .topbar{gap:6px;padding-inline:12px}
+ #pg-quiz .topbar-title{font-size:14px}
+ #pg-quiz .tb-btn{padding-inline:9px;font-size:13px}
+ .stat-val{font-size:20px}
+}
 </style>
 </head>
 <body>
@@ -896,7 +964,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span>旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=banner5">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span>旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=study6">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1036,7 +1104,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 
 <div id="pg-stats" class="page with-nav hidden">
   <div class="topbar">
-    <span class="topbar-title">学習統計</span>
+    <span class="topbar-title">学習記録</span>
     <div class="topbar-actions">
       <button class="tb-btn" id="btn-stats-home">ホーム</button>
     </div>
@@ -1046,7 +1114,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
       <div class="ov-grid" id="ov-grid"></div>
       <div class="section-label">年度別正解率</div>
       <div id="yr-breakdown"></div>
-      <div class="section-label">カテゴリ別正解率</div>
+      <div class="section-label">分野別正解率</div>
       <div id="cat-breakdown"></div>
       <div class="section-label">最近のセッション</div>
       <div id="hist-list"></div>
@@ -2072,7 +2140,7 @@ function starMarkup(stars) {
 
 /* 正答率の信号色（弱点カテゴリと共通） */
 function accuracyColor(pct) {
-  return pct >= 80 ? "#16a34a" : pct >= 60 ? "#d97706" : "#dc2626";
+  return pct >= 80 ? "#087c73" : pct >= 60 ? "#986508" : "#b53960";
 }
 
 function buildCatCard(category) {
@@ -2604,7 +2672,7 @@ async function finishSession() {
   const ring = $("sc-fill");
   setTimeout(() => {
     ring.style.strokeDashoffset = String(circumference * (1 - pct / 100));
-    ring.style.stroke = pct >= 80 ? "#16a34a" : pct >= 60 ? "#d97706" : "#dc2626";
+    ring.style.stroke = pct >= 80 ? "#087c73" : pct >= 60 ? "#986508" : "#b53960";
   }, 60);
 
   const wrongQuestions = [];
@@ -2700,7 +2768,7 @@ async function renderStats() {
       return record && record.correct;
     }).length;
     const yearPct = answered > 0 ? Math.round((correctCount / answered) * 100) : 0;
-    const color = yearPct >= 80 ? "#16a34a" : yearPct >= 60 ? "#d97706" : "#1d4ed8";
+    const color = yearPct >= 80 ? "#087c73" : yearPct >= 60 ? "#986508" : "#266d96";
     yearBreakdown.innerHTML +=
       `<div class="yr-row"><div class="yr-top"><span class="yr-name">${year}年</span><span class="yr-pct" style="color:${color}">${answered > 0 ? `${yearPct}%` : "未挑戦"}</span></div><div class="yr-bar"><div class="yr-fill" style="width:${Math.round((answered / questions.length) * 100)}%;background:${color}"></div></div><div class="yr-sub">${answered}/${questions.length}問解答 · 正解 ${correctCount}問</div></div>`;
   });
@@ -2715,7 +2783,7 @@ async function renderStats() {
       return record && record.correct;
     }).length;
     const catPct = answered > 0 ? Math.round((correctCount / answered) * 100) : 0;
-    const color = catPct >= 80 ? "#16a34a" : catPct >= 60 ? "#d97706" : "#7c3aed";
+    const color = catPct >= 80 ? "#087c73" : catPct >= 60 ? "#986508" : "#266d96";
     catBreakdown.innerHTML +=
       `<div class="yr-row"><div class="yr-top"><span class="yr-name">${escapeHtml(category)}</span><span class="yr-pct" style="color:${color}">${answered > 0 ? `${catPct}%` : "未挑戦"}</span></div><div class="yr-bar"><div class="yr-fill" style="width:${Math.round((answered / questions.length) * 100)}%;background:${color}"></div></div><div class="yr-sub">${answered}/${questions.length}問解答 · 正解 ${correctCount}問</div></div>`;
   });
