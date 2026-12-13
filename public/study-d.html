@@ -985,6 +985,33 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 #body10 a,#compare10 a{color:#006e68;text-decoration:underline}
 #compare10{background:#fff9e9;border-color:#f4e6bd;color:#78510c}
 #related10{margin-top:14px;font-size:13px}
+.tools12{max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:#f8fafb;color:#344054;font:inherit;font-size:14px;line-height:1.55;padding:16px}
+.tools12 h3{font-size:18px;padding:4px 0 10px;margin:0}
+.tools12 p{font-size:13px;margin:8px 0 12px;white-space:pre-line;overflow-wrap:anywhere}
+.tools12 button,.tools12 .btn12,.act12{cursor:pointer;display:inline-block;border:0;border-radius:10px;padding:10px 12px;color:#146761;background:#def4ef;font:inherit;font-size:13px;font-weight:650;text-align:center}
+.tools12 button:disabled{opacity:.55;cursor:default}
+.tools12 button.go12{background:#087d77;color:white;width:100%;margin:6px 0}
+.tools12 .closeD{float:right;color:#516475;background:#edf1f6}
+.tools12 small{display:block;color:#576677;font-size:12px}
+.tools12 input:not([type=checkbox]),.tools12 select,.tools12 textarea{width:100%;min-width:0;background:white;color:#344054;border:1px solid #d7e1e7;font:inherit;font-size:16px;border-radius:9px;padding:9px;margin:4px 0 8px}
+.row12{display:flex;align-items:center;gap:7px;margin:7px 0;flex-wrap:wrap}
+.row12>*{flex:1;min-width:0}
+.tools12 .row12 select{flex:1.15}
+.tools12 .list12{max-height:34dvh;overflow:auto;background:white;border-radius:12px;margin-bottom:10px;overflow-wrap:anywhere}
+.tools12 .item12,.tools12 .check12{display:flex;align-items:center;gap:10px;border-bottom:1px solid #edf0f3;padding:12px 9px;cursor:pointer}
+.tools12 .item12 span{flex:1;min-width:0}
+.tools12 input[type=checkbox]{accent-color:#087d77;width:18px;height:18px;flex:none}
+.tools12 .item12 button{font-size:12px;padding:8px}
+.tools12 [role=status]{color:#096b62;font-weight:600}
+.tools12 [role=status][data-error=yes]{color:#a53149}
+.tools12 summary{color:#24658b;font-size:13px;padding:12px 0}
+#photos12{display:flex;gap:8px;overflow-x:auto}
+#photos12 img{height:100px;width:auto;display:block;border-radius:9px;margin-bottom:6px}
+#photos12 img.big12{height:auto;max-width:76vw;max-height:62vh}
+#newsDialogD .row12,#pickD .row12{margin:10px 0}
+#memo-area .row12 button,.act12{background:#e5f2fc;color:#23557b;font-size:13px;padding:9px 6px}
+#form12>label{display:block;margin:6px 0}
+@media(max-width:380px){.tools12{padding:12px}.tools12 .row12 button,.tools12 .btn12{font-size:12px;padding:10px 5px}}
 </style>
 </head>
 <body>
@@ -998,7 +1025,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=approved11">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=study12">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1018,7 +1045,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
         <button id="newsD" disabled onclick="open10(&quot;例題&quot;)"><b>最新テーマ</b><span>改訂・新薬</span><strong>開く ›</strong></button>
       </div>
 <dialog id="dialog9"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><div class="week-summary9" id="recap9"></div><button class="btn btn-primary" id="again9">もう一度解く</button></dialog>
-<dialog id="newsDialogD" aria-labelledby="newsHead10"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="newsHead10">最新テーマ</h3><div id="nav10"></div><div id="body10"></div><div id="related10">関連する過去問を探す<div id="tagsD"></div></div></dialog>
+<dialog id="newsDialogD" aria-labelledby="newsHead10"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="newsHead10">最新テーマ</h3><div class="row12" id="toolbar12"><button class="act12" onclick="openIdeas12()">候補メモ</button><button class="act12" onclick="openIdeas12(true)">＋ 候補をメモ</button></div><div id="nav10"></div><div id="body10"></div><div id="related10">関連する過去問を探す<div id="tagsD"></div></div></dialog>
 <div id="historyD" class="home-card">
  <div class="hc-head">中断した演習</div><div class="mode-grid" id="new-mode-grid"></div>
 </div>
@@ -1026,7 +1053,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 <div class="home-card"><div class="hc-head">分野別</div><div id="chipsD"></div><div id="groupD" class="year-scroll" hidden></div></div>
 <button id="searchD" onclick="pickD()">⌕　年度・問題番号・キーワードで選ぶ</button>
 <button id="notesD" onclick="pickD(true)">画像付きマイノート　›</button>
-<dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off" autofocus><div id="listD"></div><button id="playD"></button></dialog>
+<dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off" autofocus><div id="actions12" class="row12" hidden><button class="act12" onclick="openIdeas12()">候補メモ</button><button class="act12" onclick="openAnki12()">Ankiに書き出す</button></div><div id="listD"></div><button id="playD"></button></dialog>
 
     </div>
   </div>
@@ -1085,7 +1112,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
           </div>
           <div id="memo-rendered" class="memo-rendered hidden" title="タップして編集"></div>
           <textarea id="memo-text" class="memo-textarea hidden" placeholder="学習メモを記入してください..."></textarea>
-          <div id="memo-imgs" class="memo-imgs"></div>
+          <div class="row12"><button class="act12" onclick="openIdeas12(true,sessionState.questions[sessionState.index].id)">＋ 候補をメモ</button><button class="act12" onclick="openAnki12(sessionState.questions[sessionState.index])">この問題をAnkiへ</button></div><div id="memo-imgs" class="memo-imgs"></div>
           <div class="memo-actions">
             <label class="memo-add-btn">画像追加<input type="file" id="memo-file-input" accept="image/*" multiple></label>
             <span class="memo-hint">Ctrl+V / 貼り付けでも追加できます</span>
@@ -1234,10 +1261,47 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   </div>
 </div>
 
+<dialog id="ideas12" class="tools12" aria-labelledby="ideaHeading12">
+<button class="closeD" id="closeIdea12">閉じる</button><h3 id="ideaHeading12">候補メモ</h3>
+<div id="inbox12">
+<p>この端末のブラウザに保存します。調査したい候補を選び、ChatGPTに貼り付けるか、画像付きファイルを添付してください。</p>
+<button class="go12" id="addIdea12">＋ 候補をメモ</button>
+<div class="row12"><input id="ideaSearch12" type="search" placeholder="候補を検索" aria-label="候補を検索"><select id="stateFilter12" aria-label="進捗で絞り込み"></select></div>
+<div id="ideaList12" class="list12"></div>
+<div class="row12"><button id="copy12">調査依頼をコピー</button><button id="share12">画像付きZIP</button></div>
+<details><summary>候補メモのバックアップ・復元</summary>
+<p>全候補を画像ごと保存します。復元時は既存の候補を上書きせず、内容が異なるものは別の候補として追加します。</p>
+<button id="saveIdeas12">全候補を保存</button> <label class="btn12">復元ファイルを選ぶ<input type="file" id="restoreIdeas12" accept=".json" hidden></label></details>
+</div>
+<form hidden id="form12">
+<label>テーマ名・キーワード（必須）<input id="subject12" required maxlength="240" placeholder="例　肺癌の放射線治療計画"></label>
+<label>メモ<textarea id="detail12" rows="4" placeholder="気になった変更点、講習会名など"></textarea></label>
+<label>参考URL<input id="link12" type="url" placeholder="https://…"></label>
+<label>関連する過去問<input id="related12" placeholder="例　2024-61、2025-78"></label>
+<label>進捗<select id="status12"></select></label>
+<div class="row12"><label class="btn12">＋ 画像を追加<input hidden id="attach12" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif"></label><small>スクショの貼り付けも可</small></div>
+<div id="photos12"></div>
+<div class="row12"><button type="button" id="cancelIdea12">戻る</button><button class="go12" id="submitIdea12">保存する</button></div>
+</form>
+<p role="status" id="notice12"></p>
+</dialog>
+<dialog id="anki12" class="tools12" aria-labelledby="ankiHeading12">
+<button class="closeD" onclick="$('anki12').close()">閉じる</button><h3 id="ankiHeading12">Ankiに書き出す</h3>
+<p>表に問題文・問題図・選択肢、裏に登録正答・解説・改訂情報を入れます。学習履歴は移しません。</p>
+<div id="select12"><div class="row12"><select id="pool12" aria-label="出力範囲"><option value="memo">メモ・画像付き</option><option value="wrong">直近の誤答</option><option value="uncertain">迷い・勘で正解</option><option value="review">復習対象</option><option value="topics">最新テーマ</option><option value="all">すべて</option></select><input id="find12" type="search" aria-label="問題を検索" placeholder="2024-61、PET"></div>
+<div class="row12"><button id="all12">該当分を選択</button><button id="none12">選択解除</button></div>
+<div id="cards12" class="list12"></div></div>
+<div id="one12"></div>
+<label class="check12"><input type="checkbox" id="include12" checked> 学習メモと添付画像を裏に含める</label>
+<small>個人情報や共有できない画像に注意してください。作成はこのブラウザ内で行います。</small>
+<button class="go12" id="make12">.apkg を作成</button>
+<p id="ankiMsg12" role="status"></p>
+<details><summary>取り込み方法</summary><p>ダウンロードした .apkg をAnkiで開くか、PC版の「ファイル」からインポートしてください。試験別のデッキに追加されます。同じ問題は同じノートとして扱われます。再取り込み時は既存ノートの更新設定をご確認ください。</p></details>
+</dialog>
 <div id="backup-modal-bg" class="modal-bg hidden">
   <div class="modal">
     <h2>バックアップ管理</h2>
-    <p class="modal-copy">旧版を使った端末・ブラウザごとに保存してください。ファイルは外部送信されません。</p><button class="modal-opt" id="saveOldD" onclick="backupD()"><strong>① 旧版を画像ごと保存</strong><span>この端末の旧版を読み取り専用で開きます</span></button><section id="verifyD"><label for="backup-import-input"><b>② 保存したファイルを照合</b></label><input type="file" id="backup-import-input" accept=".json,application/json"><p id="reportD" role="status" aria-live="polite">①で保存したJSONを選ぶと、自動で照合します。</p><button type="button" id="btn-import-data">選択したファイルを再照合</button></section><p class="modal-copy">①のファイルがある場合は②から開始できます。</p><button type="button" id="run7" disabled onclick="apply7()">③ 旧版の記録を試用版に取り込む</button><button id="switch7" hidden type="button" onclick="apply7(true)"></button><p class="modal-copy" id="summary7"></p><button class="modal-opt" id="btn-export-data"><strong>試用版を別途保存</strong><span>現在表示中の記録を画像ごと保存</span></button><button class="modal-cancel" id="btn-backup-close">閉じる</button>
+    <p class="modal-copy">旧版を使った端末・ブラウザごとに保存してください。ファイルは外部送信されません。</p><button class="modal-opt" id="saveOldD" onclick="backupD()"><strong>① 旧版を画像ごと保存</strong><span>この端末の旧版を読み取り専用で開きます</span></button><section id="verifyD"><label for="backup-import-input"><b>② 保存したファイルを照合</b></label><input type="file" id="backup-import-input" accept=".json,application/json"><p id="reportD" role="status" aria-live="polite">①で保存したJSONを選ぶと、自動で照合します。</p><button type="button" id="btn-import-data">選択したファイルを再照合</button></section><p class="modal-copy">①のファイルがある場合は②から開始できます。</p><button type="button" id="run7" disabled onclick="apply7()">③ 旧版の記録を試用版に取り込む</button><button id="switch7" hidden type="button" onclick="apply7(true)"></button><p class="modal-copy" id="summary7"></p><button class="modal-opt" id="btn-export-data"><strong>試用版を別途保存</strong><span>現在の記録・候補メモ・画像を保存</span></button><button class="modal-cancel" id="btn-backup-close">閉じる</button>
   </div>
 </div>
 
@@ -1681,7 +1745,7 @@ function downloadBlob(filename, blob) {
   document.body.appendChild(link);
   link.click();
   link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
 async function exportBackup() {
@@ -1704,6 +1768,7 @@ async function exportBackup() {
     progress: progressState,
     memos,
     assets: serialisedAssets,
+    candidates12:await serializeIdeas12(await candidateStore12()),
     srs
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
@@ -3692,6 +3757,7 @@ function after10(q,done){
 }
 function open10(tab='改訂チェック',key='',preview=false){
  const dlg=$('newsDialogD'),body=$('body10'),nav=$('nav10')
+ $('toolbar12').hidden=preview
  if(!dlg.open)dlg.showModal()
  dlg.scrollTop=0;nav.replaceChildren();body.replaceChildren()
  function button(parent,label,fn,active=false){
@@ -3909,6 +3975,7 @@ async function startD(pool,name){
 async function pickD(notes=false){
  const dialog=$('pickD'),box=$('listD'),input=$('termD')
  const memos=new Map((await Database.getAll('memos')).map(m=>[m.id,m]))
+ $('actions12').hidden=!notes
  const chosen=new Set()
  input.value=''
  $('pickTitleD').hidden=!notes
@@ -4207,6 +4274,381 @@ async function apply7(revert=false){
 
 for(const tag of ['TNM','PET','造影剤','ステージ']){
  let btn=document.createElement('button');btn.textContent=tag;btn.onclick=async()=>{$('newsDialogD').close();await pickD();$('termD').value=tag;$('termD').oninput()};$('tagsD').append(btn)
+}
+// Anki legacy deck package. SQLite format 3, fixed schema (col, notes, cards, revlog, graves).
+const utf12=s=>new TextEncoder().encode(String(s))
+function join12(...parts){
+ const data=new Uint8Array(parts.reduce((n,p)=>n+p.length,0))
+ let offset=0;for(const p of parts){data.set(p,offset);offset+=p.length}return data
+}
+function num12(n,width){
+ const a=new Uint8Array(width)
+ for(let i=width-1;i>=0;i--){a[i]=n&255;n=Math.floor(n/256)}return a
+}
+function var12(n){
+ const a=[n&127]
+ while((n=Math.floor(n/128)))a.unshift((n&127)|128)
+ return Uint8Array.from(a)
+}
+function sqlite12(tables){
+ const size=16384,pages=[]
+ function alloc(){const p=new Uint8Array(size);pages.push(p);return p}
+ const schema=Uint8Array.from(atob('U1FMaXRlIGZvcm1hdCAzAEAAAQEAQCAgAAAAAAAAAAYAAAAAAAAAAAAAAAUAAAAEAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0AAAAFOpgAPsw9uTwCOwg6mAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbgUHFxkZAYE3dGFibGVncmF2ZXNncmF2ZXMGQ1JFQVRFIFRBQkxFIGdyYXZlcyAodXNuIGludGVnZXIgbm90IG51bGwsb2lkIGludGVnZXIgbm90IG51bGwsdHlwZSBpbnRlZ2VyIG5vdCBudWxsKYF3BAcXGRkBg0l0YWJsZXJldmxvZ3JldmxvZwVDUkVBVEUgVEFCTEUgcmV2bG9nIChpZCBpbnRlZ2VyIHByaW1hcnkga2V5LGNpZCBpbnRlZ2VyIG5vdCBudWxsLHVzbiBpbnRlZ2VyIG5vdCBudWxsLGVhc2UgaW50ZWdlciBub3QgbnVsbCxpdmwgaW50ZWdlciBub3QgbnVsbCxsYXN0SXZsIGludGVnZXIgbm90IG51bGwsZmFjdG9yIGludGVnZXIgbm90IG51bGwsdGltZSBpbnRlZ2VyIG5vdCBudWxsLHR5cGUgaW50ZWdlciBub3QgbnVsbCmDNAMHFxcXAYZHdGFibGVjYXJkc2NhcmRzBENSRUFURSBUQUJMRSBjYXJkcyAoaWQgaW50ZWdlciBwcmltYXJ5IGtleSxuaWQgaW50ZWdlciBub3QgbnVsbCxkaWQgaW50ZWdlciBub3QgbnVsbCxvcmQgaW50ZWdlciBub3QgbnVsbCxtb2QgaW50ZWdlciBub3QgbnVsbCx1c24gaW50ZWdlciBub3QgbnVsbCx0eXBlIGludGVnZXIgbm90IG51bGwscXVldWUgaW50ZWdlciBub3QgbnVsbCxkdWUgaW50ZWdlciBub3QgbnVsbCxpdmwgaW50ZWdlciBub3QgbnVsbCxmYWN0b3IgaW50ZWdlciBub3QgbnVsbCxyZXBzIGludGVnZXIgbm90IG51bGwsbGFwc2VzIGludGVnZXIgbm90IG51bGwsbGVmdCBpbnRlZ2VyIG5vdCBudWxsLG9kdWUgaW50ZWdlciBub3QgbnVsbCxvZGlkIGludGVnZXIgbm90IG51bGwsZmxhZ3MgaW50ZWdlciBub3QgbnVsbCxkYXRhIHRleHQgbm90IG51bGwpghACBxcXFwGDf3RhYmxlbm90ZXNub3RlcwNDUkVBVEUgVEFCTEUgbm90ZXMgKGlkIGludGVnZXIgcHJpbWFyeSBrZXksZ3VpZCB0ZXh0IG5vdCBudWxsLG1pZCBpbnRlZ2VyIG5vdCBudWxsLG1vZCBpbnRlZ2VyIG5vdCBudWxsLHVzbiBpbnRlZ2VyIG5vdCBudWxsLHRhZ3MgdGV4dCBub3QgbnVsbCxmbGRzIHRleHQgbm90IG51bGwsc2ZsZCBpbnRlZ2VyIG5vdCBudWxsLGNzdW0gaW50ZWdlciBub3QgbnVsbCxmbGFncyBpbnRlZ2VyIG5vdCBudWxsLGRhdGEgdGV4dCBub3QgbnVsbCmCMQEHFxMTAYRJdGFibGVjb2xjb2wCQ1JFQVRFIFRBQkxFIGNvbCAoaWQgaW50ZWdlciBwcmltYXJ5IGtleSxjcnQgaW50ZWdlciBub3QgbnVsbCxtb2QgaW50ZWdlciBub3QgbnVsbCxzY20gaW50ZWdlciBub3QgbnVsbCx2ZXIgaW50ZWdlciBub3QgbnVsbCxkdHkgaW50ZWdlciBub3QgbnVsbCx1c24gaW50ZWdlciBub3QgbnVsbCxscyBpbnRlZ2VyIG5vdCBudWxsLGNvbmYgdGV4dCBub3QgbnVsbCxtb2RlbHMgdGV4dCBub3QgbnVsbCxkZWNrcyB0ZXh0IG5vdCBudWxsLGRjb25mIHRleHQgbm90IG51bGwsdGFncyB0ZXh0IG5vdCBudWxsKQ=='),c=>c.charCodeAt(0))
+ const header=alloc();header.set(schema.slice(0,128));header.set(schema.slice(128),size-2048)
+ for(let i=0;i<5;i++)alloc()
+ function cell(row){
+  const types=[0],body=[]
+  for(const x of row.slice(1)){
+   if(typeof x==='number'){types.push(6);body.push(num12(x,8))}
+   else{const bytes=utf12(x);types.push(...var12(13+bytes.length*2));body.push(bytes)}
+  }
+  const payload=join12([1+types.length],types,...body),n=payload.length
+  const prefix=join12(var12(n),var12(row[0]))
+  if(n<=size-35)return join12(prefix,payload)
+  const min=Math.floor((size-12)*32/255)-23,k=min+(n-min)%(size-4),local=k<=size-35?k:min
+  const start=pages.length+1
+  for(let i=local;i<n;i+=size-4){
+   const page=alloc();page.set(payload.subarray(i,i+size-4),4)
+   if(i+size-4<n)page.set(num12(pages.length+1,4))
+  }
+  return join12(prefix,payload.subarray(0,local),num12(start,4))
+ }
+ function fill(page,items,last){
+  page[0]=last?5:13
+  page.set(num12(items.length,2),3)
+  let offset=size,pos=last?12:8
+  if(last)page.set(num12(last,4),8)
+  for(const c of items){
+   offset-=c.length
+   if(offset<pos+2)throw Error('一度に選択する問題を減らしてください')
+   page.set(c,offset);page.set(num12(offset,2),pos);pos+=2
+  }
+  page.set(num12(offset,2),5)
+ }
+ tables.forEach((rows,i)=>{
+  const groups=[];let items=[],used=8,last
+  for(const row of rows){
+   const c=cell(row)
+   if(used+c.length+2>size){groups.push({items,last});items=[];used=8}
+   items.push(c);used+=c.length+2;last=row[0]
+  }
+  if(!groups.length)return fill(pages[i+1],items)
+  groups.push({items,last});const cells=[]
+  for(const g of groups){fill(alloc(),g.items);cells.push(join12(num12(pages.length,4),var12(g.last)))}
+  cells.pop();fill(pages[i+1],cells,pages.length)
+ })
+ header.set(num12(pages.length,4),28)
+ return join12(...pages)
+}
+function zip12(files,type){
+ const table=Uint32Array.from({length:256},(_,x)=>{for(let i=0;i<8;i++)x=x&1?(x>>>1)^0xedb88320:x>>>1;return x>>>0})
+ const parts=[],dir=[],le=(n,w=4)=>num12(n,w).reverse()
+ let start=0,length=0
+ for(const [name,data] of files){
+  let crc=0xffffffff
+  for(const x of data)crc=table[(crc^x)&255]^(crc>>>8)
+  const key=utf12(name),info=join12(le(20,2),le(2048,2),le(0,2),le(0,2),le(33,2),le(~crc>>>0),le(data.length),le(data.length),le(key.length,2),[0,0])
+  const local=join12(le(0x04034b50),info,key),central=join12(le(0x02014b50),le(20,2),info,new Uint8Array(10),le(start),key)
+  parts.push(local,data);dir.push(central);length+=central.length;start+=local.length+data.length
+  if(start>1900000000||dir.length>65000)throw Error('容量が大きいため選択を分けてください')
+ }
+ return new Blob([...parts,...dir,join12(le(0x06054b50),le(0),le(dir.length,2),le(dir.length,2),le(length),le(start),[0,0])],{type:type||'application/zip'})
+}
+async function hash12(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',bytes)),b=>b.toString(16).padStart(2,'0')).join('')}
+async function package12(rows,media){
+ const now=Math.floor(Date.now()/1000),mid=1795012010001,did=resident11?1795012010011:1795012010012
+ const deckName=resident11?'放射線科専門医':'放射線診断専門医'
+ const model={id:mid,name:'RadStudy 画像付き問題 v1',type:0,mod:now,usn:-1,sortf:0,did:null,latexPre:'',latexPost:'',latexsvg:false,tags:[],vers:[],req:[[0,'all',[1]]],
+  flds:['ID','Question','Answer'].map((name,ord)=>({name,ord,sticky:false,rtl:false,font:'Arial',size:18,media:[]})),
+  tmpls:[{name:'問題',ord:0,qfmt:'<small>{{ID}}</small>{{Question}}',afmt:'{{FrontSide}}<hr id=answer>{{Answer}}',did:null,bqfmt:'',bafmt:''}],
+  css:'.card{font:18px/1.65 sans-serif;text-align:left;overflow-wrap:anywhere}small{font-size:13px;opacity:.72}img{display:block;max-width:100%;height:auto;margin:10px auto}b{color:#148d83}.nightMode b{color:#70dace}hr{margin:16px 0}p{margin:10px 0}'}
+ const deck={id:did,name:deckName,desc:'RadStudy',mod:now,usn:-1,dyn:0,conf:1,collapsed:false,browserCollapsed:false,extendNew:0,extendRev:0,newToday:[0,0],revToday:[0,0],lrnToday:[0,0],timeToday:[0,0]}
+ const col=[1,now,now*1000,now*1000,11,0,0,0,'{}',JSON.stringify({[mid]:model}),JSON.stringify({[did]:deck}),'{}','{}']
+ const notes=[],cards=[]
+ for(const [i,r] of rows.entries()){
+  const id=now*1000+i,key=deckName+' ・ '+r.key,hash=await hash12(utf12(key))
+  notes.push([id,hash.slice(0,16),mid,now,-1,' '+r.tags+' ',[key,r.front,r.back].map(x=>x.replace(/[\x00-\x1f]/g,' ')).join('\x1f'),key,parseInt(hash.slice(0,8),16),0,''])
+  cards.push([id,id,did,0,now,-1,0,0,i+1,0,0,0,0,0,0,0,0,''])
+ }
+ const names={},files=[['collection.anki2',sqlite12([[col],notes,cards,[],[]])]]
+ for(const [name,bytes] of media){const key=String(files.length-1);names[key]=name;files.push([key,bytes])}
+ files.push(['media',utf12(JSON.stringify(names))])
+ return zip12(files,'application/octet-stream')
+}
+const statuses12=['未調査','調査済み','採用','保留','収載済み']
+const exam12=resident11?'放射線科専門医':'放射線診断専門医'
+const scope12=resident11?'resident':'shindan'
+const prefix12='candidate-v1:'
+const suffix12={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif'}
+const id12=()=>crypto.randomUUID()
+function notice12(msg,error=false,id='notice12'){
+ const el=$(id);el.textContent=msg;el.dataset.error=error?'yes':'no'
+}
+function button12(el,text,click){
+ const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=click;el.append(b);return b
+}
+function candidateStore12(modify){
+ return new Promise((resolve,reject)=>{
+  const tx=base7.transaction('keyval',modify?'readwrite':'readonly'),os=tx.objectStore('keyval')
+  const req=os.getAll(IDBKeyRange.bound(prefix12,prefix12+'\uffff'))
+  let rows,reason
+  req.onsuccess=()=>{
+   rows=req.result.map(r=>r.value)
+   try{if(modify)for(const v of modify(rows))os.put({key:prefix12+v.id,value:v})}
+   catch(e){reason=e;tx.abort()}
+  }
+  tx.oncomplete=()=>resolve(rows.sort((a,b)=>b.updated-a.updated))
+  tx.onabort=()=>reject(reason||tx.error||Error('候補メモの保存に失敗しました'))
+ })
+}
+function ideaText12(items){
+ return exam12+'の最新テーマ候補です。一次資料と改訂点を調べ、関連過去問と例題案を提示してください。採用判断は後で行います。\n\n'+items.map((item,i)=>[(i+1)+'. '+item.subject,item.detail,item.url,item.related&&'関連問題 '+item.related,item.photos.length?'添付画像 '+item.photos.length+'枚':''].filter(Boolean).join('\n')).join('\n\n')
+}
+async function serializeIdeas12(items){
+ const out=[]
+ for(const item of items)out.push({...item,photos:await Promise.all(item.photos.map(blobToDataUrl))})
+ return {schema:'rad-candidates-v1',source:OLD_D,items:out}
+}
+async function restoreIdeas12(p){
+ const payload=p.candidates12||p
+ if(payload.source!==OLD_D||payload.schema!=='rad-candidates-v1'||!Array.isArray(payload.items))throw Error('同じ試験の候補メモ保存ファイルを選択してください')
+ const incoming=[]
+ for(const r of payload.items){
+  if(!r||!['id','subject','detail','url','related','state'].every(k=>typeof r[k]==='string')||!r.subject.trim()||!statuses12.includes(r.state)||!Number.isFinite(r.updated)||!Array.isArray(r.photos)||!/^[-a-z0-9]+$/i.test(r.id))throw Error('候補メモの形式を確認してください')
+  const photos=[]
+  for(const data of r.photos){
+   if(typeof data!=='string'||!/^data:image\/(jpeg|png|webp|gif);base64,/.test(data))throw Error('画像形式を確認してください')
+   const blob=await dataUrlToBlob(data);await decode12(blob);photos.push(blob)
+  }
+  incoming.push({...r,photos})
+ }
+ const existing=await candidateStore12(),known=new Set((await serializeIdeas12(existing)).items.map(r=>JSON.stringify({...r,id:''})))
+ let count=0
+ await candidateStore12(now=>{
+  const ids=new Set(now.map(r=>r.id)),out=[]
+  incoming.forEach((item,i)=>{
+   const sig=JSON.stringify({...payload.items[i],id:''})
+   if(known.has(sig))return
+   if(ids.has(item.id))item.id=id12()
+   ids.add(item.id);known.add(sig);out.push(item)
+  })
+  count=out.length;return out
+ })
+ return count
+}
+async function decode12(blob){
+ const src=URL.createObjectURL(blob)
+ try{const img=new Image();img.src=src;await img.decode()}finally{URL.revokeObjectURL(src)}
+}
+function openIdeas12(add=false,related=''){
+ const dialog=$('ideas12'),form=$('form12'),inbox=$('inbox12'),chosen=new Set()
+ let items=[],editing=null,photos=[],urls=[],dirty=false,pending=0,busy=false
+ const revoke=()=>{urls.forEach(u=>URL.revokeObjectURL(u));urls=[]}
+ const chosenRows=()=>items.filter(x=>chosen.has(x.id))
+ function statusOptions(id,all){
+  const el=$(id);el.replaceChildren()
+  if(all)el.add(new Option('全状態',''))
+  for(const s of statuses12)el.add(new Option(s,s))
+ }
+ statusOptions('stateFilter12',true);statusOptions('status12',false)
+ function update(){
+  $('copy12').disabled=$('share12').disabled=!chosen.size
+  $('copy12').textContent='調査依頼をコピー（'+chosen.size+'）'
+  $('saveIdeas12').disabled=!items.length
+ }
+ function list(){
+  const el=$('ideaList12'),word=$('ideaSearch12').value.trim().normalize('NFKC').toLowerCase(),filter=$('stateFilter12').value
+  el.replaceChildren()
+  for(const item of items){
+   if(filter&&filter!==item.state||![item.subject,item.related,item.detail,item.url].join(' ').normalize('NFKC').toLowerCase().includes(word))continue
+   const row=document.createElement('div'),box=document.createElement('input'),title=document.createElement('span'),sub=document.createElement('small')
+   row.className='item12';box.type='checkbox';box.checked=chosen.has(item.id);box.setAttribute('aria-label',item.subject)
+   box.onchange=()=>{if(box.checked)chosen.add(item.id);else chosen.delete(item.id);update()}
+   title.textContent=item.subject;sub.textContent=[item.state,item.related,item.photos.length?'画像 '+item.photos.length+'枚':'',localDateKey(new Date(item.updated))].filter(Boolean).join(' ・ ')
+   title.append(sub);title.onclick=()=>edit(item);row.append(box,title);button12(row,'編集',()=>edit(item));el.append(row)
+  }
+  if(!el.children.length)el.textContent=items.length?'該当する候補はありません':'候補メモはまだありません'
+  update()
+ }
+ async function reload(){
+  revoke();dirty=false;form.hidden=true;inbox.hidden=false;$('ideaHeading12').textContent='候補メモ'
+  $('ideaSearch12').value='';$('stateFilter12').value='';items=await candidateStore12();list();dialog.scrollTop=0
+ }
+ function paintPhotos(){
+  revoke()
+  const box=$('photos12');box.replaceChildren()
+  photos.forEach((blob,i)=>{
+   const tile=document.createElement('div'),img=document.createElement('img')
+   img.src=URL.createObjectURL(blob);urls.push(img.src);img.alt='画像 '+(i+1);img.onclick=()=>img.classList.toggle('big12')
+   tile.append(img);button12(tile,'外す',()=>{photos.splice(i,1);dirty=true;paintPhotos()});box.append(tile)
+  })
+ }
+ function edit(item){
+  editing=item;dirty=false;notice12('');form.hidden=false;inbox.hidden=true
+  $('ideaHeading12').textContent=item?'候補を編集':'候補をメモ'
+  $('subject12').value=item?.subject||'';$('detail12').value=item?.detail||'';$('link12').value=item?.url||''
+  $('related12').value=item?.related??related;$('status12').value=item?.state||statuses12[0]
+  photos=(item?.photos||[]).slice();paintPhotos();dialog.scrollTop=0;$('subject12').focus()
+ }
+ const cancel=()=>!busy&&!pending&&(!dirty||window.confirm('保存していない変更を破棄しますか？'))
+ dialog.oncancel=e=>{if(!cancel())e.preventDefault()}
+ dialog.onclose=revoke
+ $('closeIdea12').onclick=()=>{if(cancel())dialog.close()}
+ $('cancelIdea12').onclick=()=>{if(cancel()){notice12('');reload().catch(fail)}}
+ $('addIdea12').onclick=()=>edit(null)
+ $('ideaSearch12').oninput=$('stateFilter12').onchange=()=>{chosen.clear();list();notice12('')}
+ form.oninput=()=>{dirty=true}
+ function fail(e){notice12(e.name==='QuotaExceededError'?'保存容量が足りません。画像を減らしてください。':e.message||'処理できませんでした。',true)}
+ async function attach(files){
+  pending++;$('submitIdea12').disabled=true
+  try{
+   for(const file of files){
+    if(!suffix12[file.type])throw Error('PNG、JPEG、WebP、GIFを選択してください')
+    await decode12(file);photos.push(file);dirty=true;paintPhotos()
+   }
+   notice12('')
+  }catch(e){fail(e)}finally{pending--;$('submitIdea12').disabled=!!pending}
+ }
+ $('attach12').onchange=e=>{attach([...e.target.files]);e.target.value=''}
+ dialog.onpaste=e=>{if(form.hidden)return;const files=[...(e.clipboardData?.files||[])];if(files.length){e.preventDefault();attach(files)}}
+ form.onsubmit=async e=>{
+  e.preventDefault();if(busy||pending)return
+  const subject=$('subject12').value.trim(),url=$('link12').value.trim()
+  if(!subject||url&&!/^https?:\/\//i.test(url))return notice12('テーマ名と参考URLの形式を確認してください',true)
+  const item={id:editing?.id||id12(),subject,detail:$('detail12').value,url,related:$('related12').value.trim(),state:$('status12').value,photos:photos.slice(),updated:Date.now()}
+  busy=true;$('submitIdea12').disabled=true
+  try{
+   await candidateStore12(rows=>{
+    if(editing&&rows.find(r=>r.id===item.id)?.updated!==editing.updated)throw Error('別の画面で更新されました。内容を控えて開き直してください。')
+    return [item]
+   })
+   chosen.clear();chosen.add(item.id);await reload();notice12('このブラウザに保存しました')
+  }catch(e){fail(e)}finally{busy=false;$('submitIdea12').disabled=false}
+ }
+ $('saveIdeas12').onclick=async()=>{try{downloadBlob(scope12+'-ideas-'+localDateKey()+'.json',new Blob([JSON.stringify(await serializeIdeas12(await candidateStore12()))],{type:'application/json'}))}catch(e){fail(e)}}
+ $('restoreIdeas12').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return
+  try{const n=await restoreIdeas12(JSON.parse(await file.text()));await reload();notice12(n+'件を追加しました。重複分は除外しました。')}catch(e){fail(e)}
+ }
+ $('copy12').onclick=async()=>{
+  const text=ideaText12(chosenRows())
+  try{await navigator.clipboard.writeText(text);notice12('依頼文をコピーしました。画像はZIPで添付できます。')}catch{notice12(text)}
+ }
+ $('share12').onclick=async()=>{
+  const rows=chosenRows(),files=[['request.txt',utf12(ideaText12(rows))]]
+  try{
+   for(const [i,item] of rows.entries())for(const [j,blob] of item.photos.entries())files.push([(i+1)+'-'+(j+1)+'.'+suffix12[blob.type],new Uint8Array(await blob.arrayBuffer())])
+   downloadBlob(scope12+'-ideas-'+localDateKey()+'.zip',zip12(files));notice12('選択した候補と画像を保存しました。内容を確認してから添付してください。')
+  }catch(e){fail(e)}
+ }
+ dialog.showModal();notice12('')
+ if(add)edit(null);else reload().catch(fail)
+}
+function label12(q){return q.id.startsWith('topic-')?'例題 ・ '+q.title:q.year+'年 第'+q.num+'問'}
+function html12(v){return escapeHtml(String(v||'')).replace(/\r?\n/g,'<br>')}
+async function cards12(questions,memos,include,tick){
+ const rows=[],media=new Map()
+ let total=0
+ async function picture(blob){
+  if(!blob?.size)throw Error('画像が見つかりません')
+  let ext=suffix12[blob.type.split(';')[0]]
+  if(!ext){
+   const bmp=await createImageBitmap(blob),canvas=document.createElement('canvas')
+   canvas.width=bmp.width;canvas.height=bmp.height;canvas.getContext('2d').drawImage(bmp,0,0);bmp.close()
+   blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));ext='png'
+  }
+  await decode12(blob)
+  const bytes=new Uint8Array(await blob.arrayBuffer()),name='rad_'+await hash12(bytes)+'.'+ext
+  if(!media.has(name))total+=bytes.length
+  if(total>160*1024*1024)throw Error('画像が合計160MBを超えました。複数回に分けてください')
+  media.set(name,bytes);return '<img src="'+name+'">'
+ }
+ for(const [i,q] of questions.entries()){
+  tick(i+1,questions.length)
+  try{
+   let front='<p>'+html12(q.text)+'</p>'
+   for(const image of getQuestionImages(q)){
+    const url=new URL(image.src,location.href)
+    if(url.origin!==location.origin&&url.protocol!=='data:')throw Error('外部の問題画像は取得できません')
+    const res=await fetch(url);if(!res.ok)throw Error('問題画像を取得できません')
+    front+=await picture(await res.blob())
+    if(image.caption)front+='<small>'+html12(image.caption)+'</small>'
+   }
+   front+=Object.entries(q.choices).map(([k,v])=>'<p>'+html12(k)+'　'+html12(v)+'</p>').join('')
+   const keys=getCorrectChoices(q)
+   let back='<b>'+(keys.length?'登録正答　'+keys.map(k=>html12(k)+'　'+html12(q.choices[k])).join('<br>'):'正答未登録 ・ 要確認')+'</b>'
+   const u=approved10(q)
+   if(u)back+='<p><b>'+html12(u.version+' ・ '+u.status)+'</b><br>'+html12(u.current)+'<br>'+html12(u.reason)+'<br>'+link10(u.source,'根拠')+(u.previous?'　'+link10(u.previous,'旧版'):'')+'</p>'
+   else if(!q.title&&group10(q))back+='<p>現行基準は要確認</p>'
+   if(q.explanation)back+='<p>'+html12(q.explanation)+'</p>'
+   if(q.source)back+=link10(q.source,'出典')
+   const memo=memos.get(q.id)
+   if(include&&memo){
+    if(memo.text)back+='<hr><b>学習メモ</b><p>'+html12(memo.text)+'</p>'
+    for(const id of memo.imageIds||[])back+=await picture((await Database.getRecord('memoAssets',id))?.blob)
+   }
+   rows.push({key:q.id,front,back,tags:['RadStudy',q.title?'最新テーマ':String(q.year)+'年',q.category].map(v=>v.replace(/\s+/g,'_')).join(' ')})
+  }catch(e){throw Error(label12(q)+'　'+e.message)}
+ }
+ return {rows,media}
+}
+async function openAnki12(one=null,mode='memo'){
+ const dlg=$('anki12'),make=$('make12'),list=$('cards12'),pool=$('pool12'),find=$('find12')
+ const chosen=new Set(one?[one]:[]),msg=(t,e=false)=>notice12(t,e,'ankiMsg12')
+ $('select12').hidden=!!one;$('one12').textContent=one?label12(one)+'　'+one.category:''
+ $('include12').checked=true;pool.value=mode;find.value='';list.replaceChildren()
+ dlg.showModal();msg('読み込み中…');make.disabled=true
+ try{
+
+  const memos=new Map((await Database.getAll('memos')).map(m=>[m.id,m]))
+  if(one&&currentMemo.id===one.id&&memos.has(one.id))memos.get(one.id).text=$('memo-text').value
+  const review=new Set((await SRS.all()).filter(v=>v.inPool).map(v=>v.id))
+  let rows=[],busy=false
+  function update(){
+   make.textContent=chosen.size+'問を .apkg で保存';make.disabled=busy||!chosen.size
+   $('all12').textContent='該当 '+rows.length+'問を選択'
+  }
+  function paint(){
+   list.replaceChildren()
+   const term=find.value.normalize('NFKC').trim().toLowerCase()
+   rows=Array.from(QUESTION_MAP.values()).filter(q=>{
+    const r=progressState.perQ[q.id]
+    const hit={memo:memos.has(q.id),wrong:r?.correct===false,uncertain:r?.correct===true&&['guess','maybe'].includes(r.confidence),review:review.has(q.id),topics:!!q.title,all:true}
+    return hit[pool.value]&&(!term||(/^\d{4}-\d+$/.test(term)?term===q.id:[q.id,q.text,q.title,q.category,...Object.values(q.choices),memos.get(q.id)?.text].join(' ').normalize('NFKC').toLowerCase().includes(term)))
+   })
+   let offset=0
+   function more(){
+    for(const q of rows.slice(offset,offset+50)){
+     const row=document.createElement('label'),box=document.createElement('input'),title=document.createElement('span'),sub=document.createElement('small')
+     row.className='item12';box.type='checkbox';box.checked=chosen.has(q)
+     box.onchange=()=>{if(box.checked)chosen.add(q);else chosen.delete(q);update()}
+     const n=(memos.get(q.id)?.imageIds||[]).length
+     title.textContent=label12(q)+(n?' ・ 添付 '+n+'枚':'');sub.textContent=q.text.slice(0,52);title.append(sub);row.append(box,title);list.append(row)
+    }
+    offset+=50;if(offset<rows.length){const b=button12(list,'さらに表示',()=>{b.remove();more()})}
+   }
+   if(!rows.length)list.textContent='該当なし。出力範囲を変更してください。'
+   more();update()
+  }
+  pool.onchange=()=>{chosen.clear();find.value='';paint()}
+  find.oninput=()=>{paint();msg('')}
+  $('all12').onclick=()=>{for(const q of rows)chosen.add(q);paint()}
+  $('none12').onclick=()=>{chosen.clear();paint()}
+  if(!one)paint();update();msg('')
+  const close=dlg.querySelector('.closeD')
+  dlg.oncancel=e=>{if(busy)e.preventDefault()}
+  make.onclick=async()=>{
+   if(busy||!chosen.size)return
+   busy=true;close.disabled=true;$('select12').inert=true;$('include12').disabled=true;update()
+   try{
+    const {rows:cards,media}=await cards12([...chosen],memos,$('include12').checked,(i,n)=>msg('準備中　'+i+' / '+n))
+    const blob=await package12(cards,media)
+    downloadBlob(scope12+'-'+localDateKey()+'-'+cards.length+'.apkg',blob)
+    msg(cards.length+'問・画像'+media.size+'点のファイルを作成しました。ダウンロード先を確認してください。')
+   }catch(e){msg('書き出しを中止しました。'+e.message,true)}
+   finally{busy=false;close.disabled=false;$('select12').inert=false;$('include12').disabled=false;update()}
+  }
+ }catch(e){msg('記録を読み込めませんでした。'+e.message,true)}
 }
 </script></body>
 </html>
