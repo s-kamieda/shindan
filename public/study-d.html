@@ -1032,7 +1032,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><button disabled id="open16">オフライン</button><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=offline16">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><button disabled id="open16">オフライン</button><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=offline17">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1272,7 +1272,9 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 <button class="closeD" onclick="this.parentNode.close()">閉じる</button>
 <h3 id="title16">オフライン学習</h3>
 <p id="edition16"></p>
-<section id="panel16">
+<label>保存する問題図<select id="range17" aria-label="保存する問題図"><option value="">全年度</option></select></label>
+<small>問題文・解説は全年度分を保存します。問題図は年度を選んで追加できます。未保存の図を見るには通信が必要です。</small>
+<section id="panel16" style="margin-top:10px">
 <b id="state16" role="status">保存状況を確認中</b>
 <progress id="bar16" max="1" value="0"></progress>
 <small id="count16"></small>
@@ -1281,6 +1283,9 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 <button class="go12" id="start16">この端末に保存</button>
 <button hidden id="pause16">一時停止</button>
 <button id="inspect16">保存状態を確認</button>
+<details><summary>保存した教材を整理</summary>
+<p>この試験のオフライン用教材だけを削除します。解答履歴・メモ・添付画像は残ります。削除後に教材を再取得するには通信が必要です。</p>
+<button id="remove17" style="color:#a33b4e;background:#ffe9ed">この試験のオフライン教材を削除</button></details>
 <details><summary>出発前の確認と使い方</summary>
 <p>使う端末・ブラウザごとに、Wi-Fiでこの画面を開いたまま保存してください。ホーム画面から使う場合は先にホーム画面に追加し、そこから開いて保存してください。</p>
 <p>保存後は機内モードで試用版を開き直し、問題図を確認してください。通信がなくても演習・復習・ノートが使えます。外部サイトや参考資料リンクはオンラインで開いてください。</p>
@@ -2059,6 +2064,7 @@ function renderQuestionImages(question) {
     figure.className = "q-media-figure";
 
     const img = document.createElement("img");
+    img.addEventListener('error',()=>{img.alt='問題図を表示できません。オンラインで開くか、該当年度の問題図を保存してください。'})
     img.src = image.src;
     img.alt = image.alt || `${question.year}年 Q${question.num} 図${images.length > 1 ? ` ${index + 1}` : ""}`;
     img.loading = index === 0 ? "eager" : "lazy";
@@ -4733,7 +4739,23 @@ const worker16=new URL('./study-offline.js',location.href).href
 const page16=new URL('./study-d.html',location.href).href
 const db16Name='RadStudy-offline-v1:'+new URL('./',location.href).pathname
 const key16=name=>new URL(name,location.href).pathname
-const version16='offline16'
+const version16='offline17'
+function range17(qs){
+ const year=$('range17').value
+ return pictures16(year?qs.filter(q=>String(q.year)===year):qs)
+}
+function choices17(keys){
+ const menu=$('range17'),value=menu.value
+ if(!menu.add)return
+ menu.replaceChildren(new Option('全年度',''))
+ for(const year of YEARS){
+  const paths=pictures16(QUESTIONS.filter(q=>q.year===year))
+  if(!paths.length)continue
+  const count=paths.filter(p=>keys.has(p)).length
+  menu.add(new Option(year+'年　'+count+' / '+paths.length+'枚'+(count===paths.length?' ✓':''),year))
+ }
+ menu.value=value||''
+}
 let promise16=null,running16=false,stop16=false,complete16=false
 function db16(){
  if(!promise16)promise16=new Promise((resolve,reject)=>{
@@ -4762,7 +4784,7 @@ function pictures16(questions){
 const size16=n=>(n/1048576).toFixed(1)+' MB'
 function progress16(n,total,bytes){
  $('bar16').max=total||1;$('bar16').value=n
- $('count16').textContent='問題図 '+n+' / '+total+'枚　'+size16(bytes)
+ $('count16').textContent='問題図 '+n+' / '+total+'枚　教材合計 '+size16(bytes)
 }
 function supported16(){return 'serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'}
 async function check16(){
@@ -4770,19 +4792,23 @@ async function check16(){
  $('start16').disabled=true
  try{
   if(!supported16())throw Error('対応ブラウザでHTTPSの試用版を開いてください。')
-  const pics=pictures16(QUESTIONS),reg=await navigator.serviceWorker.getRegistration(page16)
+  const pics=range17(QUESTIONS),all=pictures16(QUESTIONS),reg=await navigator.serviceWorker.getRegistration(page16)
   const keys=new Set(await files16(s=>s.getAllKeys())),meta=await files16(s=>s.get('status'))
+  choices17(keys)
+  $('remove17').disabled=!keys.size
   const ok=reg?.active?.scriptURL===worker16&&reg.scope===page16
   const n=pics.filter(k=>keys.has(k)).length
   const ready=ok&&keys.has(key16('study-d.html'))&&keys.has(key16('questions.json'))&&meta?.count===QUESTIONS.length
-  complete16=ready&&n===pics.length&&meta?.finished&&meta.version===version16
-  $('open16').textContent=complete16?'保存済み ✓':ready?'保存途中':'オフライン'
+  const current=ready&&meta.version===version16
+  complete16=current&&n===pics.length&&!pics.some(p=>meta.remaining?.includes(p))
+  const full=current&&all.every(k=>keys.has(k)&&!meta.remaining?.includes(k))
+  $('open16').textContent=full?'保存済み ✓':ready?'一部保存済み':'オフライン'
   $('edition16').textContent=exam12+' ・ '+QUESTIONS.length+'問'
-  $('state16').textContent=complete16?'オフラインで利用できます':ready?'問題文を保存済み':n?'一部保存済み':'未保存'
+  $('state16').textContent=complete16?($('range17').value?$('range17').value+'年の問題図は保存済み':'オフラインで利用できます'):ready?'問題文を保存済み':n?'一部保存済み':'未保存'
   $('start16').textContent=complete16?'教材を更新する':n?'続きから保存':'この端末に保存'
   progress16(n,pics.length,meta?.bytes||0)
-  const space=await navigator.storage?.estimate?.().catch(()=>null)
-  $('message16').textContent=(complete16?'最終保存 '+formatTimestamp(meta.saved)+ '。更新時は問題図も再取得します。':'Wi-Fiで画面を開いたまま保存してください。中断しても再開できます。')+(space?.quota?'\nブラウザの空き容量（目安） '+size16(Math.max(0,space.quota-space.usage)):'')
+  const scope=$('range17').value?'選択した年度の':'全年度の'
+  $('message16').textContent=complete16?'教材の最終保存 '+formatTimestamp(meta.saved||Date.now())+'。更新時は'+scope+'問題図を再取得します。':'Wi-Fiで画面を開いたまま保存してください。容量に不安がある場合は年度を選択してください。'
   $('start16').disabled=false
  }catch(e){$('state16').textContent='保存状態を確認できません';$('message16').textContent=e.message}
 }
@@ -4811,7 +4837,7 @@ async function fetch16(path){
 async function download16(){
  if(running16)return
  const refresh=complete16
- running16=true;stop16=false
+ running16=true;stop16=false;$('range17').disabled=$('remove17').disabled=true
  $('pause16').hidden=false;$('start16').disabled=$('inspect16').disabled=true
  $('state16').textContent='教材を準備中…';$('message16').textContent='保存が終わるまで、このページを開いたままにしてください。'
  let outcome=''
@@ -4824,12 +4850,12 @@ async function download16(){
   const qs=JSON.parse(new TextDecoder().decode(bank.bytes)).map(normalizeQuestion)
   if(!qs.length||qs.length!==QUESTIONS.length||qs.some((q,i)=>q.id!==QUESTIONS[i].id))throw Error('問題集が更新されました。オンラインでページを再読み込みしてください。')
   page.type='text/html; charset=utf-8';bank.type='application/json; charset=utf-8'
-  const pics=pictures16(qs),prev=await files16(s=>s.get('status')),keys=new Set(await files16(s=>s.getAllKeys()))
-  const sizes=Object.fromEntries(pics.filter(k=>keys.has(k)&&prev?.sizes?.[k]).map(k=>[k,prev.sizes[k]]))
-  const reuse=!refresh&&prev?.version===version16
-  const done=new Set(reuse?Object.keys(sizes).filter(k=>!prev?.remaining?.includes(k)):[])
+  const pics=range17(qs),all=pictures16(qs),prev=await files16(s=>s.get('status')),keys=new Set(await files16(s=>s.getAllKeys()))
+  const sizes=Object.fromEntries(all.filter(k=>keys.has(k)&&prev?.sizes?.[k]).map(k=>[k,prev.sizes[k]]))
+  const reuse=!refresh&&['offline16',version16].includes(prev?.version)
+  const done=new Set(reuse?Object.keys(sizes).filter(k=>pics.includes(k)&&!prev?.remaining?.includes(k)):[])
   const queue=pics.filter(k=>!done.has(k))
-  const meta={version:version16,count:qs.length,finished:false,sizes,remaining:queue.slice(),bytes:page.bytes.byteLength+bank.bytes.byteLength+Object.values(sizes).reduce((a,b)=>a+b,0)}
+  const meta={version:version16,count:qs.length,finished:false,sizes,remaining:[...queue,...(prev?.remaining||[]).filter(k=>!pics.includes(k)&&keys.has(k))],bytes:page.bytes.byteLength+bank.bytes.byteLength+Object.values(sizes).reduce((a,b)=>a+b,0)}
   await files16(s=>{s.put(page,key16('study-d.html'));s.put(bank,key16('questions.json'));s.put(meta,'status')},true)
   for(const name of ['study.webmanifest','icon-192.png','icon-512.png','apple-touch-icon-180.png','icon.svg']){
    if(stop16)break
@@ -4862,12 +4888,18 @@ async function download16(){
  }catch(e){
   outcome=e.name==='QuotaExceededError'?'空き容量が不足しています。学習データを削除せず、端末の空き容量を確保してください。':'保存を完了できませんでした。通信を確認して再開してください。 '+e.message
  }finally{
-  running16=false;$('pause16').hidden=true;$('inspect16').disabled=false
+  running16=false;$('range17').disabled=false;$('pause16').hidden=true;$('inspect16').disabled=false
   await check16();if(outcome)$('message16').textContent=outcome
  }
 }
 function setup16(){
  $('open16').disabled=false
+ $('range17').onchange=()=>void check16()
+ $('remove17').onclick=async()=>{
+  if(running16||!window.confirm(exam12+'のオフライン教材を削除しますか？ 学習記録・添付画像は残ります。'))return
+  try{await files16(s=>s.clear(),true);await check16();$('message16').textContent='この試験のオフライン教材を削除しました。'}
+  catch(e){$('message16').textContent='削除できませんでした。'+e.message}
+ }
  $('open16').onclick=()=>{$('offline16').showModal();void check16()}
  $('inspect16').onclick=()=>void check16()
  $('pause16').onclick=()=>{stop16=true;$('message16').textContent='取得中のファイルを保存して停止します。'}
