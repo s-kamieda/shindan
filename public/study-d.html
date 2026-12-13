@@ -10,6 +10,7 @@
 <meta name="app-build" content="2026-07-08 診断専門医2025">
 <title>D試用版・放射線診断専門医試験 問題集</title>
 
+<link rel="manifest" href="./study.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png" sizes="180x180">
@@ -1013,6 +1014,11 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 #form12>label{display:block;margin:6px 0}
 @media(max-width:380px){.tools12{padding:12px}.tools12 .row12 button,.tools12 .btn12{font-size:12px;padding:10px 5px}}
 #photos13{display:flex;gap:8px;overflow:auto}#photos13 img{display:block;height:105px;width:auto;margin-bottom:6px}#photos13 .big12{max-width:74vw;max-height:58vh;height:auto}#edit13 #swap13{font-size:12px;padding:6px 9px;color:#326184;background:#e2f1ff}#edit13 textarea{line-height:1.45}#notice13:not(:empty){background:#e5f5ef;padding:9px;border-radius:9px}#notice13[data-error=yes]{background:#ffedef}#q-text,#exp-text,#memo-rendered,.choice-txt{-webkit-user-select:text;user-select:text}
+#open16{flex:none;border:none;cursor:pointer;font:inherit;font-size:11px;border-radius:12px;background:#e1f1fc;padding:6px 9px;color:#235c80;font-weight:650}
+#panel16{padding:14px;background:#e7f5f1;color:#14675c;border-radius:12px}
+#bar16{display:block;width:100%;height:9px;accent-color:#138679;margin:10px 0}
+#pg-home .switchD{flex-wrap:wrap;gap:4px}
+@media(max-width:430px){#pg-home .switchD{font-size:10px!important}#pg-home .switchD a,#open16{font-size:10px!important;padding:7px 6px!important}}
 </style>
 </head>
 <body>
@@ -1026,7 +1032,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=label15">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><button disabled id="open16">オフライン</button><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=offline16">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1046,7 +1052,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
         <button id="newsD" disabled onclick="open10(&quot;例題&quot;)"><b>最新テーマ</b><span>改訂・新薬</span><strong>開く ›</strong></button>
       </div>
 <dialog id="dialog9"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><div class="week-summary9" id="recap9"></div><button class="btn btn-primary" id="again9">もう一度解く</button></dialog>
-<dialog id="newsDialogD" aria-labelledby="newsHead10"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="newsHead10">最新テーマ</h3><div class="row12" id="toolbar12"><button class="act12" onclick="openIdeas12()">候補メモ</button></div><div id="nav10"></div><div id="body10"></div><div id="related10">関連する過去問を探す<div id="tagsD"></div></div></dialog>
+<dialog id="newsDialogD" aria-labelledby="newsHead10"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="newsHead10">最新テーマ</h3><div class="row12" id="toolbar12"><button class="act12" onclick="openIdeas12()">あとで調べる</button></div><div id="nav10"></div><div id="body10"></div><div id="related10">関連する過去問を探す<div id="tagsD"></div></div></dialog>
 <div id="historyD" class="home-card">
  <div class="hc-head">中断した演習</div><div class="mode-grid" id="new-mode-grid"></div>
 </div>
@@ -1054,7 +1060,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 <div class="home-card"><div class="hc-head">分野別</div><div id="chipsD"></div><div id="groupD" class="year-scroll" hidden></div></div>
 <button id="searchD" onclick="pickD()">⌕　年度・問題番号・キーワードで選ぶ</button>
 <button id="notesD" onclick="pickD(true)">マイノート　›</button>
-<dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><div id="actions12" class="row12" hidden><button class="act12" onclick="openIdeas12()">候補メモ</button><button class="act12" onclick="openPersonal13()">Anki</button></div><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off"><div id="listD"></div><button id="playD"></button></dialog>
+<dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><div id="actions12" class="row12" hidden><button class="act12" onclick="openIdeas12()">あとで調べる</button><button class="act12" onclick="openPersonal13()">Anki</button></div><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off"><div id="listD"></div><button id="playD"></button></dialog>
 
     </div>
   </div>
@@ -1113,7 +1119,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
           </div>
           <div id="memo-rendered" class="memo-rendered hidden" title="タップして編集"></div>
           <textarea id="memo-text" class="memo-textarea hidden" placeholder="学習メモを記入してください..."></textarea>
-          <div class="row12"><button class="act12" onclick="openIdeas12(sessionState.questions[sessionState.index].id)">候補メモ</button></div><div id="memo-imgs" class="memo-imgs"></div>
+          <div class="row12"><button class="act12" onclick="openIdeas12(sessionState.questions[sessionState.index].id)">あとで調べる</button></div><div id="memo-imgs" class="memo-imgs"></div>
           <div class="memo-actions">
             <label class="memo-add-btn">画像追加<input type="file" id="memo-file-input" accept="image/*" multiple></label>
             <span class="memo-hint">Ctrl+V / 貼り付けでも追加できます</span>
@@ -1262,17 +1268,36 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   </div>
 </div>
 
+<dialog id="offline16" class="tools12" aria-labelledby="title16">
+<button class="closeD" onclick="this.parentNode.close()">閉じる</button>
+<h3 id="title16">オフライン学習</h3>
+<p id="edition16"></p>
+<section id="panel16">
+<b id="state16" role="status">保存状況を確認中</b>
+<progress id="bar16" max="1" value="0"></progress>
+<small id="count16"></small>
+</section>
+<p id="message16" role="status"></p>
+<button class="go12" id="start16">この端末に保存</button>
+<button hidden id="pause16">一時停止</button>
+<button id="inspect16">保存状態を確認</button>
+<details><summary>出発前の確認と使い方</summary>
+<p>使う端末・ブラウザごとに、Wi-Fiでこの画面を開いたまま保存してください。ホーム画面から使う場合は先にホーム画面に追加し、そこから開いて保存してください。</p>
+<p>保存後は機内モードで試用版を開き直し、問題図を確認してください。通信がなくても演習・復習・ノートが使えます。外部サイトや参考資料リンクはオンラインで開いてください。</p>
+<p>ブラウザのデータ削除や容量不足で保存内容が消えることがあります。学習記録と添付画像は「バックアップ」から別途保存してください。端末間の同期はありません。</p>
+</details>
+</dialog>
 <dialog id="ideas12" class="tools12" aria-labelledby="ideaHeading12">
-<button class="closeD" id="closeIdea12">閉じる</button><h3 id="ideaHeading12">候補メモ</h3>
+<button class="closeD" id="closeIdea12">閉じる</button><h3 id="ideaHeading12">あとで調べる</h3>
 <div id="inbox12">
-<p>調べたいテーマをこの端末に保存できます。一覧で候補を選ぶと、調査依頼のコピーや画像付きZIPの保存ができます。</p>
+<p>調べたいテーマをこの端末に保存できます。一覧で項目を選ぶと、調査依頼のコピーや画像付きZIPの保存ができます。</p>
 <button class="go12" id="addIdea12">＋ 新規作成</button>
-<div class="row12"><input id="ideaSearch12" type="search" placeholder="候補を検索" aria-label="候補を検索"><select id="stateFilter12" aria-label="進捗で絞り込み"></select></div>
+<div class="row12"><input id="ideaSearch12" type="search" placeholder="項目を検索" aria-label="項目を検索"><select id="stateFilter12" aria-label="進捗で絞り込み"></select></div>
 <div id="ideaList12" class="list12"></div>
 <div class="row12"><button id="copy12">調査依頼をコピー</button><button id="share12">画像付きZIP</button></div>
-<details><summary>候補メモのバックアップ・復元</summary>
-<p>全候補を画像ごと保存します。復元時は既存の候補を上書きせず、内容が異なるものは別の候補として追加します。</p>
-<button id="saveIdeas12">全候補を保存</button> <label class="btn12">復元ファイルを選ぶ<input type="file" id="restoreIdeas12" accept=".json" hidden></label></details>
+<details><summary>「あとで調べる」のバックアップ・復元</summary>
+<p>全項目を画像ごと保存します。復元時は既存の候補を上書きせず、内容が異なるものは別の項目として追加します。</p>
+<button id="saveIdeas12">全項目を保存</button> <label class="btn12">復元ファイルを選ぶ<input type="file" id="restoreIdeas12" accept=".json" hidden></label></details>
 </div>
 <form hidden id="form12">
 <label>テーマ名・キーワード（必須）<input id="subject12" required maxlength="240" placeholder="例　肺癌の放射線治療計画"></label>
@@ -1314,7 +1339,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 <div id="backup-modal-bg" class="modal-bg hidden">
   <div class="modal">
     <h2>バックアップ管理</h2>
-    <p class="modal-copy">旧版を使った端末・ブラウザごとに保存してください。ファイルは外部送信されません。</p><button class="modal-opt" id="saveOldD" onclick="backupD()"><strong>① 旧版を画像ごと保存</strong><span>この端末の旧版を読み取り専用で開きます</span></button><section id="verifyD"><label for="backup-import-input"><b>② 保存したファイルを照合</b></label><input type="file" id="backup-import-input" accept=".json,application/json"><p id="reportD" role="status" aria-live="polite">①で保存したJSONを選ぶと、自動で照合します。</p><button type="button" id="btn-import-data">選択したファイルを再照合</button></section><p class="modal-copy">①のファイルがある場合は②から開始できます。</p><button type="button" id="run7" disabled onclick="apply7()">③ 旧版の記録を試用版に取り込む</button><button id="switch7" hidden type="button" onclick="apply7(true)"></button><p class="modal-copy" id="summary7"></p><button class="modal-opt" id="btn-export-data"><strong>試用版を別途保存</strong><span>現在の記録・候補メモ・暗記項目・画像を保存</span></button><button class="modal-cancel" id="btn-backup-close">閉じる</button>
+    <p class="modal-copy">旧版を使った端末・ブラウザごとに保存してください。ファイルは外部送信されません。</p><button class="modal-opt" id="saveOldD" onclick="backupD()"><strong>① 旧版を画像ごと保存</strong><span>この端末の旧版を読み取り専用で開きます</span></button><section id="verifyD"><label for="backup-import-input"><b>② 保存したファイルを照合</b></label><input type="file" id="backup-import-input" accept=".json,application/json"><p id="reportD" role="status" aria-live="polite">①で保存したJSONを選ぶと、自動で照合します。</p><button type="button" id="btn-import-data">選択したファイルを再照合</button></section><p class="modal-copy">①のファイルがある場合は②から開始できます。</p><button type="button" id="run7" disabled onclick="apply7()">③ 旧版の記録を試用版に取り込む</button><button id="switch7" hidden type="button" onclick="apply7(true)"></button><p class="modal-copy" id="summary7"></p><button class="modal-opt" id="btn-export-data"><strong>試用版を別途保存</strong><span>現在の記録・あとで調べる・暗記項目・画像を保存</span></button><button class="modal-cancel" id="btn-backup-close">閉じる</button>
   </div>
 </div>
 
@@ -3444,15 +3469,6 @@ async function pauseSession() {
 }
 
 async function handleImportSelection(){const file=$("backup-import-input").files[0];if(file)return backupD(file);reportStatusD("ファイルが選択されていません。上のファイル選択欄からJSONを選んでください。","warn")}
-async function registerServiceWorker() {
-  if (FILE_PROTOCOL || !("serviceWorker" in navigator)) return;
-  try {
-    await navigator.serviceWorker.register("./service-worker.js");
-  } catch (error) {
-    console.warn("service worker registration failed", error);
-  }
-}
-
 async function requestPersistentStorage() {
   if (navigator.storage && navigator.storage.persist) {
     try {
@@ -3666,7 +3682,7 @@ async function init() {
     YEARS = Array.from(new Set(QUESTIONS.map((question) => question.year))).sort((a, b) => a - b);
     CATEGORIES = getCategoryOrder(Array.from(new Set(QUESTIONS.map((question) => question.category))));
     
-    wireEvents();$("newsD").disabled=false;
+    wireEvents();$("newsD").disabled=false;setup16();
     
     await renderHome();
     
@@ -4415,7 +4431,7 @@ function candidateStore12(modify,prefix=prefix12){
    catch(e){reason=e;tx.abort()}
   }
   tx.oncomplete=()=>resolve(rows.sort((a,b)=>b.updated-a.updated))
-  tx.onabort=()=>reject(reason||tx.error||Error('候補メモの保存に失敗しました'))
+  tx.onabort=()=>reject(reason||tx.error||Error('「あとで調べる」の保存に失敗しました'))
  })
 }
 function ideaText12(items){
@@ -4428,10 +4444,10 @@ async function serializeIdeas12(items){
 }
 async function restoreIdeas12(p){
  const payload=p.candidates12||p
- if(payload.source!==OLD_D||payload.schema!=='rad-candidates-v1'||!Array.isArray(payload.items))throw Error('同じ試験の候補メモ保存ファイルを選択してください')
+ if(payload.source!==OLD_D||payload.schema!=='rad-candidates-v1'||!Array.isArray(payload.items))throw Error('同じ試験のあとで調べる保存ファイルを選択してください')
  const incoming=[]
  for(const r of payload.items){
-  if(!r||!['id','subject','detail','url','related','state'].every(k=>typeof r[k]==='string')||!r.subject.trim()||!statuses12.includes(r.state)||!Number.isFinite(r.updated)||!Array.isArray(r.photos)||!/^[-a-z0-9]+$/i.test(r.id))throw Error('候補メモの形式を確認してください')
+  if(!r||!['id','subject','detail','url','related','state'].every(k=>typeof r[k]==='string')||!r.subject.trim()||!statuses12.includes(r.state)||!Number.isFinite(r.updated)||!Array.isArray(r.photos)||!/^[-a-z0-9]+$/i.test(r.id))throw Error('「あとで調べる」の形式を確認してください')
   const photos=[]
   for(const data of r.photos){
    if(typeof data!=='string'||!/^data:image\/(jpeg|png|webp|gif);base64,/.test(data))throw Error('画像形式を確認してください')
@@ -4484,11 +4500,11 @@ function openIdeas12(related=''){
    title.textContent=item.subject;sub.textContent=[item.state,item.related,item.photos.length?'画像 '+item.photos.length+'枚':'',localDateKey(new Date(item.updated))].filter(Boolean).join(' ・ ')
    title.append(sub);title.onclick=()=>edit(item);row.append(box,title);button12(row,'編集',()=>edit(item));el.append(row)
   }
-  if(!el.children.length)el.textContent=items.length?'該当する候補はありません':'候補メモはまだありません'
+  if(!el.children.length)el.textContent=items.length?'該当する項目はありません':'調べたいテーマはまだありません'
   update()
  }
  async function reload(){
-  revoke();dirty=false;form.hidden=true;inbox.hidden=false;$('ideaHeading12').textContent='候補メモ'
+  revoke();dirty=false;form.hidden=true;inbox.hidden=false;$('ideaHeading12').textContent='あとで調べる'
   $('ideaSearch12').value='';$('stateFilter12').value='';items=await candidateStore12();list();dialog.scrollTop=0
  }
  function paintPhotos(){
@@ -4502,7 +4518,7 @@ function openIdeas12(related=''){
  }
  function edit(item){
   editing=item;dirty=false;notice12('');form.hidden=false;inbox.hidden=true
-  $('ideaHeading12').textContent=item?'候補メモを編集':'候補メモを新規作成'
+  $('ideaHeading12').textContent=item?'「あとで調べる」を編集':'「あとで調べる」に追加'
   $('subject12').value=item?.subject||'';$('detail12').value=item?.detail||'';$('link12').value=item?.url||''
   $('related12').value=item?.related??related;$('status12').value=item?.state||statuses12[0]
   photos=(item?.photos||[]).slice();paintPhotos();dialog.scrollTop=0;$('subject12').focus()
@@ -4712,6 +4728,151 @@ function openPersonal13(){
  }
  dialog.showModal();msg('')
  list().catch(fail)
+}
+const worker16=new URL('./study-offline.js',location.href).href
+const page16=new URL('./study-d.html',location.href).href
+const db16Name='RadStudy-offline-v1:'+new URL('./',location.href).pathname
+const key16=name=>new URL(name,location.href).pathname
+const version16='offline16'
+let promise16=null,running16=false,stop16=false,complete16=false
+function db16(){
+ if(!promise16)promise16=new Promise((resolve,reject)=>{
+  const req=indexedDB.open(db16Name,1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('files')
+  req.onsuccess=()=>{req.result.onversionchange=()=>{req.result.close();promise16=null};resolve(req.result)}
+  req.onerror=()=>{promise16=null;reject(req.error)}
+ })
+ return promise16
+}
+async function files16(fn,write=false){
+ const db=await db16()
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('files',write?'readwrite':'readonly'),result=fn(tx.objectStore('files'))
+  tx.oncomplete=()=>resolve(result?.result);tx.onabort=()=>reject(tx.error||Error('保存処理が中断されました'))
+ })
+}
+function pictures16(questions){
+ const names=questions.flatMap(q=>getQuestionImages(q).map(im=>im.src))
+ return [...new Set(names.filter(s=>!s.startsWith('data:')).map(s=>{
+  const u=new URL(s,location.href)
+  if(u.origin!==location.origin||!u.pathname.startsWith(key16('assets/questions/')))throw Error('保存対象外の問題図があります')
+  return u.pathname
+ }))]
+}
+const size16=n=>(n/1048576).toFixed(1)+' MB'
+function progress16(n,total,bytes){
+ $('bar16').max=total||1;$('bar16').value=n
+ $('count16').textContent='問題図 '+n+' / '+total+'枚　'+size16(bytes)
+}
+function supported16(){return 'serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'}
+async function check16(){
+ if(running16)return
+ $('start16').disabled=true
+ try{
+  if(!supported16())throw Error('対応ブラウザでHTTPSの試用版を開いてください。')
+  const pics=pictures16(QUESTIONS),reg=await navigator.serviceWorker.getRegistration(page16)
+  const keys=new Set(await files16(s=>s.getAllKeys())),meta=await files16(s=>s.get('status'))
+  const ok=reg?.active?.scriptURL===worker16&&reg.scope===page16
+  const n=pics.filter(k=>keys.has(k)).length
+  const ready=ok&&keys.has(key16('study-d.html'))&&keys.has(key16('questions.json'))&&meta?.count===QUESTIONS.length
+  complete16=ready&&n===pics.length&&meta?.finished&&meta.version===version16
+  $('open16').textContent=complete16?'保存済み ✓':ready?'保存途中':'オフライン'
+  $('edition16').textContent=exam12+' ・ '+QUESTIONS.length+'問'
+  $('state16').textContent=complete16?'オフラインで利用できます':ready?'問題文を保存済み':n?'一部保存済み':'未保存'
+  $('start16').textContent=complete16?'教材を更新する':n?'続きから保存':'この端末に保存'
+  progress16(n,pics.length,meta?.bytes||0)
+  const space=await navigator.storage?.estimate?.().catch(()=>null)
+  $('message16').textContent=(complete16?'最終保存 '+formatTimestamp(meta.saved)+ '。更新時は問題図も再取得します。':'Wi-Fiで画面を開いたまま保存してください。中断しても再開できます。')+(space?.quota?'\nブラウザの空き容量（目安） '+size16(Math.max(0,space.quota-space.usage)):'')
+  $('start16').disabled=false
+ }catch(e){$('state16').textContent='保存状態を確認できません';$('message16').textContent=e.message}
+}
+async function register16(){
+ const reg=await navigator.serviceWorker.register(worker16,{scope:page16,updateViaCache:'none'})
+ const worker=reg.installing||reg.waiting||reg.active
+ if(!worker)throw Error('オフライン機能を開始できません')
+ if(worker.state!=='activated')await new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>reject(Error('準備中です。もう一度保存してください。')),20000)
+  const change=()=>{if(['activated','redundant'].includes(worker.state)){clearTimeout(timer);worker.state==='activated'?resolve():reject(Error('登録できませんでした'))}}
+  worker.addEventListener('statechange',change);change()
+ })
+ if(reg.scope!==page16||worker.scriptURL!==worker16)throw Error('保存先を確認できません。')
+}
+async function fetch16(path){
+ const url=new URL(path,location.href);url.searchParams.set('radDownload16',version16)
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),30000)
+ try{
+  const res=await fetch(url,{cache:'no-store',signal:ctl.signal})
+  if(!res.ok||res.redirected)throw Error(path+' を取得できません（'+res.status+'）')
+  const bytes=await res.arrayBuffer()
+  if(!bytes.byteLength)throw Error('空のファイルです')
+  return {bytes,type:res.headers.get('content-type')||'application/octet-stream'}
+ }finally{clearTimeout(timer)}
+}
+async function download16(){
+ if(running16)return
+ const refresh=complete16
+ running16=true;stop16=false
+ $('pause16').hidden=false;$('start16').disabled=$('inspect16').disabled=true
+ $('state16').textContent='教材を準備中…';$('message16').textContent='保存が終わるまで、このページを開いたままにしてください。'
+ let outcome=''
+ try{
+  await register16()
+  await requestPersistentStorage().catch(()=>{})
+  const [page,bank]=await Promise.all(['study-d.html','questions.json'].map(fetch16))
+  const html=new TextDecoder().decode(page.bytes)
+  if(!html.includes('id="offline16"')||!html.includes(OLD_D))throw Error('ページを再読み込みしてからお試しください。')
+  const qs=JSON.parse(new TextDecoder().decode(bank.bytes)).map(normalizeQuestion)
+  if(!qs.length||qs.length!==QUESTIONS.length||qs.some((q,i)=>q.id!==QUESTIONS[i].id))throw Error('問題集が更新されました。オンラインでページを再読み込みしてください。')
+  page.type='text/html; charset=utf-8';bank.type='application/json; charset=utf-8'
+  const pics=pictures16(qs),prev=await files16(s=>s.get('status')),keys=new Set(await files16(s=>s.getAllKeys()))
+  const sizes=Object.fromEntries(pics.filter(k=>keys.has(k)&&prev?.sizes?.[k]).map(k=>[k,prev.sizes[k]]))
+  const reuse=!refresh&&prev?.version===version16
+  const done=new Set(reuse?Object.keys(sizes).filter(k=>!prev?.remaining?.includes(k)):[])
+  const queue=pics.filter(k=>!done.has(k))
+  const meta={version:version16,count:qs.length,finished:false,sizes,remaining:queue.slice(),bytes:page.bytes.byteLength+bank.bytes.byteLength+Object.values(sizes).reduce((a,b)=>a+b,0)}
+  await files16(s=>{s.put(page,key16('study-d.html'));s.put(bank,key16('questions.json'));s.put(meta,'status')},true)
+  for(const name of ['study.webmanifest','icon-192.png','icon-512.png','apple-touch-icon-180.png','icon.svg']){
+   if(stop16)break
+   try{const f=await fetch16(name);await files16(s=>s.put(f,key16(name)),true)}catch{}
+  }
+  const draw=()=>{progress16(done.size,pics.length,meta.bytes);$('state16').textContent='問題図を保存中…';$('open16').textContent='保存中 '+Math.round(100*done.size/(pics.length||1))+'%'}
+  draw()
+  let at=0,failed=null
+  async function next(){
+   while(!stop16&&!failed&&at<queue.length){
+    const path=queue[at++]
+    try{
+     const img=await fetch16(path)
+     await decode12(new Blob([img.bytes],{type:img.type}))
+     const size=img.bytes.byteLength
+     meta.bytes+=size-(sizes[path]||0);sizes[path]=size
+     meta.remaining=meta.remaining.filter(p=>p!==path)
+     await files16(s=>{s.put(img,path);s.put(meta,'status')},true)
+     done.add(path);draw()
+    }catch(e){failed=e}
+   }
+  }
+  await Promise.all([next(),next(),next(),next()])
+  if(failed)throw failed
+  if(done.size===pics.length){
+   const saved=new Set(await files16(s=>s.getAllKeys()))
+   if(pics.some(k=>!saved.has(k)))throw Error('一部の画像が未保存です。')
+   meta.finished=true;meta.saved=Date.now();await files16(s=>s.put(meta,'status'),true)
+  }else outcome='一時停止しました。続きから保存できます。'
+ }catch(e){
+  outcome=e.name==='QuotaExceededError'?'空き容量が不足しています。学習データを削除せず、端末の空き容量を確保してください。':'保存を完了できませんでした。通信を確認して再開してください。 '+e.message
+ }finally{
+  running16=false;$('pause16').hidden=true;$('inspect16').disabled=false
+  await check16();if(outcome)$('message16').textContent=outcome
+ }
+}
+function setup16(){
+ $('open16').disabled=false
+ $('open16').onclick=()=>{$('offline16').showModal();void check16()}
+ $('inspect16').onclick=()=>void check16()
+ $('pause16').onclick=()=>{stop16=true;$('message16').textContent='取得中のファイルを保存して停止します。'}
+ $('start16').onclick=()=>void download16()
+ if(supported16())navigator.serviceWorker.getRegistration(page16).then(r=>{if(r?.active?.scriptURL===worker16)void check16()}).catch(()=>{})
 }
 </script></body>
 </html>
