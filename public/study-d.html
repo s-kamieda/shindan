@@ -998,7 +998,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=themes10">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=themes10b">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1015,7 +1015,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
       </div>
       <div class="pairD">
         <button id="weekD"></button>
-        <button id="newsD" onclick="open10()"><b>最新テーマ</b><span>改訂・新薬</span><strong>開く ›</strong></button>
+        <button id="newsD" disabled onclick="open10()"><b>最新テーマ</b><span>改訂・新薬</span><strong>開く ›</strong></button>
       </div>
 <dialog id="dialog9"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><div class="week-summary9" id="recap9"></div><button class="btn btn-primary" id="again9">もう一度解く</button></dialog>
 <dialog id="newsDialogD" aria-labelledby="newsHead10"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="newsHead10">最新テーマ</h3><div id="nav10"></div><div id="body10"></div><div id="related10">関連する過去問を探す<div id="tagsD"></div></div></dialog>
@@ -3587,7 +3587,7 @@ async function init() {
     YEARS = Array.from(new Set(QUESTIONS.map((question) => question.year))).sort((a, b) => a - b);
     CATEGORIES = getCategoryOrder(Array.from(new Set(QUESTIONS.map((question) => question.category))));
     
-    wireEvents();
+    wireEvents();$("newsD").disabled=false;
     
     await renderHome();
     
