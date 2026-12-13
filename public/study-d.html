@@ -1012,7 +1012,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 #memo-area .row12 button,.act12{background:#e5f2fc;color:#23557b;font-size:13px;padding:9px 6px}
 #form12>label{display:block;margin:6px 0}
 @media(max-width:380px){.tools12{padding:12px}.tools12 .row12 button,.tools12 .btn12{font-size:12px;padding:10px 5px}}
-.top13{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;flex-wrap:wrap}.top13 #q-badges{margin:0}.top13 button{padding:7px 10px;font-size:12px;white-space:nowrap}#photos13{display:flex;gap:8px;overflow:auto}#photos13 img{display:block;height:105px;width:auto;margin-bottom:6px}#photos13 .big12{max-width:74vw;max-height:58vh;height:auto}#edit13 #swap13{font-size:12px;padding:6px 9px;color:#326184;background:#e2f1ff}#edit13 textarea{line-height:1.45}#notice13:not(:empty){background:#e5f5ef;padding:9px;border-radius:9px}#notice13[data-error=yes]{background:#ffedef}#q-text,#exp-text,#memo-rendered,.choice-txt{-webkit-user-select:text;user-select:text}
+#photos13{display:flex;gap:8px;overflow:auto}#photos13 img{display:block;height:105px;width:auto;margin-bottom:6px}#photos13 .big12{max-width:74vw;max-height:58vh;height:auto}#edit13 #swap13{font-size:12px;padding:6px 9px;color:#326184;background:#e2f1ff}#edit13 textarea{line-height:1.45}#notice13:not(:empty){background:#e5f5ef;padding:9px;border-radius:9px}#notice13[data-error=yes]{background:#ffedef}#q-text,#exp-text,#memo-rendered,.choice-txt{-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
@@ -1026,7 +1026,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=memory13">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=notes14">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1046,15 +1046,15 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
         <button id="newsD" disabled onclick="open10(&quot;例題&quot;)"><b>最新テーマ</b><span>改訂・新薬</span><strong>開く ›</strong></button>
       </div>
 <dialog id="dialog9"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><div class="week-summary9" id="recap9"></div><button class="btn btn-primary" id="again9">もう一度解く</button></dialog>
-<dialog id="newsDialogD" aria-labelledby="newsHead10"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="newsHead10">最新テーマ</h3><div class="row12" id="toolbar12"><button class="act12" onclick="openIdeas12()">候補メモ</button><button class="act12" onclick="openIdeas12(true)">＋ 候補をメモ</button></div><div id="nav10"></div><div id="body10"></div><div id="related10">関連する過去問を探す<div id="tagsD"></div></div></dialog>
+<dialog id="newsDialogD" aria-labelledby="newsHead10"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="newsHead10">最新テーマ</h3><div class="row12" id="toolbar12"><button class="act12" onclick="openIdeas12()">候補メモ</button></div><div id="nav10"></div><div id="body10"></div><div id="related10">関連する過去問を探す<div id="tagsD"></div></div></dialog>
 <div id="historyD" class="home-card">
  <div class="hc-head">中断した演習</div><div class="mode-grid" id="new-mode-grid"></div>
 </div>
 <div id="yearsD" class="home-card"><div class="hc-head">年度別</div><div class="year-scroll" id="year-grid"></div></div>
 <div class="home-card"><div class="hc-head">分野別</div><div id="chipsD"></div><div id="groupD" class="year-scroll" hidden></div></div>
 <button id="searchD" onclick="pickD()">⌕　年度・問題番号・キーワードで選ぶ</button>
-<button id="notesD" onclick="pickD(true)">画像付きマイノート　›</button>
-<dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off" autofocus><div id="actions12" class="row12" hidden><button class="act12" onclick="openIdeas12()">候補メモ</button><button class="act12" onclick="openPersonal13()">Anki用の暗記項目</button></div><div id="listD"></div><button id="playD"></button></dialog>
+<button id="notesD" onclick="pickD(true)">マイノート　›</button>
+<dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><div id="actions12" class="row12" hidden><button class="act12" onclick="openIdeas12()">候補メモ</button><button class="act12" onclick="openPersonal13()">Anki用の暗記項目</button></div><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off"><div id="listD"></div><button id="playD"></button></dialog>
 
     </div>
   </div>
@@ -1079,7 +1079,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
       </div>
 
       <div class="card">
-        <div class="top13"><div class="q-badges" id="q-badges"></div><button class="act12" title="選択した文字を裏面に入れます" onpointerdown="captureText13()" onclick="fromQuiz13()">＋ Anki用にメモ</button></div>
+        <div class="q-badges" id="q-badges"></div>
         <div class="q-text" id="q-text"></div>
         <div class="q-media hidden" id="q-media"></div>
         <div class="choices" id="choices"></div>
@@ -1113,7 +1113,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
           </div>
           <div id="memo-rendered" class="memo-rendered hidden" title="タップして編集"></div>
           <textarea id="memo-text" class="memo-textarea hidden" placeholder="学習メモを記入してください..."></textarea>
-          <div class="row12"><button class="act12" onclick="openIdeas12(true,sessionState.questions[sessionState.index].id)">＋ 候補をメモ</button><button class="act12" onpointerdown="captureText13()" onclick="fromQuiz13()">＋ Anki用にメモ</button></div><div id="memo-imgs" class="memo-imgs"></div>
+          <div class="row12"><button class="act12" onclick="openIdeas12(sessionState.questions[sessionState.index].id)">候補メモ</button></div><div id="memo-imgs" class="memo-imgs"></div>
           <div class="memo-actions">
             <label class="memo-add-btn">画像追加<input type="file" id="memo-file-input" accept="image/*" multiple></label>
             <span class="memo-hint">Ctrl+V / 貼り付けでも追加できます</span>
@@ -1265,8 +1265,8 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 <dialog id="ideas12" class="tools12" aria-labelledby="ideaHeading12">
 <button class="closeD" id="closeIdea12">閉じる</button><h3 id="ideaHeading12">候補メモ</h3>
 <div id="inbox12">
-<p>この端末のブラウザに保存します。調査したい候補を選び、ChatGPTに貼り付けるか、画像付きファイルを添付してください。</p>
-<button class="go12" id="addIdea12">＋ 候補をメモ</button>
+<p>調べたいテーマをこの端末に保存できます。一覧で候補を選ぶと、調査依頼のコピーや画像付きZIPの保存ができます。</p>
+<button class="go12" id="addIdea12">＋ 新規作成</button>
 <div class="row12"><input id="ideaSearch12" type="search" placeholder="候補を検索" aria-label="候補を検索"><select id="stateFilter12" aria-label="進捗で絞り込み"></select></div>
 <div id="ideaList12" class="list12"></div>
 <div class="row12"><button id="copy12">調査依頼をコピー</button><button id="share12">画像付きZIP</button></div>
@@ -3990,10 +3990,11 @@ async function pickD(notes=false){
  const dialog=$('pickD'),box=$('listD'),input=$('termD')
  const memos=new Map((await Database.getAll('memos')).map(m=>[m.id,m]))
  $('actions12').hidden=!notes
+ input.placeholder=notes?'学習メモ・問題を検索':'例　2024-61、MRI など'
  const chosen=new Set()
  input.value=''
  $('pickTitleD').hidden=!notes
- $('pickTitleD').textContent=notes?'画像・メモ付き問題':''
+ $('pickTitleD').textContent=notes?'ノート':''
  function paint(){
   const term=input.value.trim().normalize('NFKC').toLowerCase()
   const number=/^(?:(\d{4})[-年 ]+)?(\d{1,3}(?:[-,、]\d{1,3})*)$/.exec(term)
@@ -4456,7 +4457,7 @@ async function decode12(blob){
  const src=URL.createObjectURL(blob)
  try{const img=new Image();img.src=src;await img.decode()}finally{URL.revokeObjectURL(src)}
 }
-function openIdeas12(add=false,related=''){
+function openIdeas12(related=''){
  const dialog=$('ideas12'),form=$('form12'),inbox=$('inbox12'),chosen=new Set()
  let items=[],editing=null,photos=[],urls=[],dirty=false,pending=0,busy=false
  const revoke=()=>{urls.forEach(u=>URL.revokeObjectURL(u));urls=[]}
@@ -4501,7 +4502,7 @@ function openIdeas12(add=false,related=''){
  }
  function edit(item){
   editing=item;dirty=false;notice12('');form.hidden=false;inbox.hidden=true
-  $('ideaHeading12').textContent=item?'候補を編集':'候補をメモ'
+  $('ideaHeading12').textContent=item?'候補メモを編集':'候補メモを新規作成'
   $('subject12').value=item?.subject||'';$('detail12').value=item?.detail||'';$('link12').value=item?.url||''
   $('related12').value=item?.related??related;$('status12').value=item?.state||statuses12[0]
   photos=(item?.photos||[]).slice();paintPhotos();dialog.scrollTop=0;$('subject12').focus()
@@ -4558,7 +4559,7 @@ function openIdeas12(add=false,related=''){
   }catch(e){fail(e)}
  }
  dialog.showModal();notice12('')
- if(add)edit(null);else reload().catch(fail)
+ reload().catch(fail)
 }
 const prefix13='anki-note-v1:'
 const load13=modify=>candidateStore12(modify,prefix13)
@@ -4607,17 +4608,7 @@ async function personalPackage13(items){
  if(!rows.length)throw Error('暗記項目を選択してください。')
  return package12(rows,media)
 }
-let selection13=''
-function captureText13(){
- const el=$('memo-text')
- selection13=el&&document.activeElement===el?el.value.slice(el.selectionStart,el.selectionEnd).trim():String(window.getSelection()||'').trim()
-}
-function fromQuiz13(){
- const text=selection13||String(window.getSelection()||'').trim()
- selection13=''
- openPersonal13(sessionState.questions[sessionState.index],text)
-}
-function openPersonal13(question=null,selected=''){
+function openPersonal13(){
  const dialog=$('anki12'),form=$('edit13'),shelf=$('shelf13'),picked=new Set(),urls=[]
  let items=[],visible=[],photos=[],editing=null,busy=false,dirty=false,pending=0
  const msg=(s,e=false)=>{notice12(s,e,'notice13');if(s&&(!form.hidden||e))$('notice13').scrollIntoView({block:'nearest'})}
@@ -4636,8 +4627,8 @@ function openPersonal13(question=null,selected=''){
  function edit(x=null,text='',tags=''){
   editing=x;photos=x?x.photos.slice():[];dirty=!!text
   form.hidden=false;shelf.hidden=true;msg('')
-  $('title13').textContent=x?'暗記項目を編集':'Anki用にメモ'
-  const origin=x?x.origin:question?.id||''
+  $('title13').textContent=x?'暗記項目を編集':'暗記項目を追加'
+  const origin=x?x.origin:''
   $('context13').textContent=origin?'参照元 '+origin+'（端末内のみ）':''
   $('front13').value=x?.front||'';$('back13').value=x?.back||text;$('tags13').value=x?.tags||tags
   draw();dialog.scrollTop=0;$('front13').focus()
@@ -4676,7 +4667,7 @@ function openPersonal13(question=null,selected=''){
   if(busy||pending||!form.reportValidity())return
   const front=$('front13').value.trim(),back=$('back13').value.trim(),tags=$('tags13').value.trim()
   if(!front||!back&&!photos.length)return msg('表の問いと、裏の答えまたは画像を入力してください。',true)
-  const x={id:editing?.id||id12(),origin:editing?editing.origin:question?.id||'',front,back,tags,photos:photos.slice(),updated:Date.now(),exported:0}
+  const x={id:editing?.id||id12(),origin:editing?editing.origin:'',front,back,tags,photos:photos.slice(),updated:Date.now(),exported:0}
   lock(true)
   try{
    await load13(now=>{
@@ -4720,7 +4711,7 @@ function openPersonal13(question=null,selected=''){
   try{const count=await recover13(JSON.parse(await file.text()));await list();msg(count+'件を追加しました。')}catch(e){fail(e)}finally{lock(false)}
  }
  dialog.showModal();msg('')
- if(question)edit(null,selected);else list().catch(fail)
+ list().catch(fail)
 }
 </script></body>
 </html>
