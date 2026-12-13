@@ -770,6 +770,21 @@ body{background:#f2f2f3;color:#454548;font-family:"Hiragino Maru Gothic ProN","H
 summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);margin:auto;border:none;border-radius:18px;padding:18px;color:#374343}dialog::backdrop{background:#14323266}dialog p{margin:18px 0}dialog button{padding:12px;color:#006d66;border-radius:10px}.closeD{float:right}#listD{max-height:48vh;overflow:auto;padding:8px}#listD label{display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid #eee;font-size:14px}#termD,#playD{width:100%;padding:12px;margin-top:12px;border:1px solid #ddd;border-radius:10px;font-size:16px}#playD:disabled{opacity:.5}
 #verifyD{font-size:14px;margin:10px 0}#backup-import-input{display:block;margin:10px 0;width:100%;color:#344946;font-size:14px}#backup-import-input::file-selector-button,#btn-import-data{color:white;background:#087d77;border:0;border-radius:9px;padding:12px;font-weight:bold}#btn-import-data{background:#e3f4f1;color:#08645f;margin-top:8px;width:100%}#btn-import-data:disabled{opacity:.55}#reportD{padding:12px;border-radius:10px;line-height:1.6;font-size:14px;color:#214e79;background:#edf5ff;overflow-wrap:anywhere;white-space:pre-line}#reportD[data-state="ok"]{color:#0b6240;background:#dbf7e6;border:1px solid #24ac78}#reportD[data-state="warn"]{color:#932d16;background:#fff0e8;border:1px solid coral}#backup-modal-bg>div{max-height:88vh;overflow:auto}
 @media(max-width:370px){#weekD,#newsD,#searchD{font-size:12px}#pg-home .topbar-title{font-size:14px}.tc-main{font-size:21px}}
+#pg-home .top-cards{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:7px;margin:0 0 10px}
+#pg-home .top-cards>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:8px 2px;margin:0;border-radius:12px;min-height:83px}
+#pg-home .top-cards .tc-label{font-size:clamp(10px,3vw,13px);gap:2px;line-height:1.4}
+#pg-home .top-cards .tc-main{font-size:clamp(16px,4.7vw,21px);margin:0;line-height:24px}
+#pg-home .tc-sub,#pg-home .reviewD small{font-size:clamp(10px,2.9vw,12px);line-height:15px;margin:0}
+#chartD{width:80%;height:24px;margin:0;align-items:flex-end}#chartD span{width:9%}
+.reviewD{background:#007d74;color:white;box-shadow:0 2px 3px #12665824}
+.reviewD b{font-size:14px}.reviewD strong{font-size:18px;line-height:24px}.reviewD small{color:#ebfffa}
+.pairD{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.pairD #weekD,.pairD #newsD{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:10px 12px;border-radius:12px;min-width:0;margin:0;border:0;box-shadow:0 2px 2px #0001}
+.pairD #weekD{background:#ffe29a;color:#644307}.pairD #newsD{background:#dff3ff;color:#15537c}
+.pairD #weekD b,.pairD #newsD b{padding:0;background:none;clip-path:none;color:inherit;font-size:15px}
+.pairD span{font-size:12px}
+#pickD{padding:16px}#pickD .closeD{padding:5px 8px;font-size:13px;margin-bottom:6px}#pickD #termD{margin:0}#pickD #listD{margin-top:10px}
+#pickD #listD label{overflow-wrap:anywhere}#listD input[type=checkbox]{min-width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -783,7 +798,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span>旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span>旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=home3">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -795,64 +810,22 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
         </button>
         <div class="status-card">
           <div class="tc-label"><span style="color:#eb7899">▥</span> 最近の学習量</div><div id="chartD"></div><div class="tc-sub" id="chartLabelD"></div>
-          <div class="tc-main" id="home-accuracy">-</div>
-          <div class="tc-sub" id="home-progress">-</div>
-        </div>
+          </div>
+        <button id="btn-srs-today" class="reviewD"><b>復習　›</b><strong id="reviewCountD"></strong><small id="reviewHintD"></small></button>
       </div>
-
-      <button id="weekD"></button>
-<button id="newsD" onclick="$('newsDialogD').showModal()"><b>最新テーマ</b><span>改訂・新薬の確認</span><strong>開く ›</strong></button>
+      <div class="pairD">
+        <button id="weekD"></button>
+        <button id="newsD" onclick="$('newsDialogD').showModal()"><b>最新テーマ　›</b><span>改訂・新薬を確認</span></button>
+      </div>
 <dialog id="newsDialogD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3>最新テーマ</h3><p>採用待ちの候補は「要確認」です。承認前は採点に含めません。</p><p>関連する過去問を探す</p><div id="tagsD"></div></dialog>
-<div id="yearsD"></div>
-<div class="home-card"><div class="hc-head">分野別に解く</div><div id="chipsD"></div><div id="groupD" class="year-scroll" hidden></div></div>
+<div id="yearsD" class="home-card"><div class="hc-head">年度別</div><div class="year-scroll" id="year-grid"></div></div>
+<div class="home-card"><div class="hc-head">分野別</div><div id="chipsD"></div><div id="groupD" class="year-scroll" hidden></div></div>
 <button id="searchD" onclick="pickD()">⌕　年度・問題番号・キーワードで選ぶ</button>
 <button id="notesD" onclick="pickD(true)">画像付きマイノート　›</button>
-<dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><input id="termD" placeholder="例　2024-61、12,15,21-25、PET"><div id="listD"></div><button id="playD"></button></dialog>
-<details><summary>復習・中断した演習・弱点を表示</summary><div id="historyD"></div><div id="catsD"></div><div id="reco-action" class="reco-action"></div>
-
-      <div class="home-card">
-        <div class="hc-head"><span class="hc-icon">🔁</span>復習する</div>
-        <div class="mode-grid">
-          <button class="mode-btn srs-mode-btn" id="btn-srs-today">
-            <span class="mode-icon">📅</span>
-            <div>
-              <div class="mode-name">今日の復習</div>
-              <div class="mode-desc" id="srs-today-desc">忘却曲線で今が適期の問題</div>
-            </div>
-            <span class="srs-badge hidden" id="srs-today-badge">0</span>
-          </button>
-          <button class="mode-btn srs-mode-btn" id="btn-srs-ease">
-            <span class="mode-icon">⚡</span>
-            <div>
-              <div class="mode-name">試験直前</div>
-              <div class="mode-desc" id="srs-ease-desc">弱点を苦手な順に総ざらい</div>
-            </div>
-          </button>
-        </div>
-        <div class="ov-grid" id="home-overview"></div>
-      </div>
-
-      <div class="home-card">
-        <div class="hc-head"><span class="hc-icon">🆕</span>新しく進める</div>
-        <div class="mode-grid" id="new-mode-grid">
-          <button class="mode-btn" id="btn-all">
-            <span class="mode-icon">📚</span>
-            <div>
-              <div class="mode-name">全問まとめて</div>
-              <div class="mode-desc" id="all-btn-desc">ランダムに出題</div>
-            </div>
-          </button>
-        </div>
-      </div>
-
-      <div class="home-card">
-        <div class="hc-head"><span class="hc-icon">📚</span>年度別に解く</div>
-        <div class="year-scroll" id="year-grid"></div>
-      </div>
-
-      <div class="home-card">
-        <div class="hc-head"><span class="hc-icon">🗂️</span>カテゴリ別に解く</div>
-        <div id="cat-grid"></div>
+<dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off" autofocus><div id="listD"></div><button id="playD"></button></dialog>
+<details><summary>中断した演習・弱点を表示</summary>
+      <div id="historyD" class="home-card">
+       <div class="hc-head">中断した演習</div><div class="mode-grid" id="new-mode-grid"></div>
       </div>
 
       <div class="home-card">
@@ -2020,15 +1993,15 @@ function buildCatCard(category) {
 async function renderHome() {
   const totalQuestions = QUESTIONS.length;
   const yearGrid = $("year-grid");
-  const catGrid = $("cat-grid");
+
   const weakCats = $("weak-cats");
   const subtitle = $("home-subtitle");
-  if (!yearGrid || !catGrid || !weakCats || !subtitle) return;
+  if (!yearGrid || !weakCats || !subtitle) return;
 
   subtitle.textContent = YEARS.length > 1
     ? `${YEARS[0]}〜${YEARS[YEARS.length - 1]}年 計${totalQuestions}問`
     : `${YEARS[0]}年 計${totalQuestions}問`;
-  $("all-btn-desc").textContent = `${totalQuestions}問から選択`;
+
 
   yearGrid.innerHTML = "";
   YEARS.slice().reverse().forEach((year) => {
@@ -2045,43 +2018,18 @@ async function renderHome() {
     yearGrid.appendChild(button);
   });
 
-  catGrid.innerHTML = "";
-  const groupedCats = new Set();
-  const appendCatScroll = (labelText, cats) => {
-    const label = document.createElement("div");
-    label.className = "cat-group-label";
-    label.textContent = labelText;
-    catGrid.appendChild(label);
-    const row = document.createElement("div");
-    row.className = "year-scroll";
-    cats.forEach((category) => row.appendChild(buildCatCard(category)));
-    catGrid.appendChild(row);
-  };
-  CAT_GROUPS.forEach((group) => {
-    const cats = group.cats.filter((category) => CATEGORIES.includes(category));
-    if (!cats.length) return;
-    cats.forEach((category) => groupedCats.add(category));
-    appendCatScroll(group.label, cats);
-  });
-  const leftoverCats = CATEGORIES.filter((category) => !groupedCats.has(category));
-  if (leftoverCats.length) {
-    appendCatScroll("その他", leftoverCats);
-  }
-
   renderExamCard();
-
-  const srsStats = await SRS.getStats();
-  renderHomeOverview(srsStats);
-  renderRecoAction(srsStats);
+  await renderReviewD();
   renderWeakCategories();
 
   renderResumeCards();await homeD();
 }
 
-/* 中断中のセッションを「新しく進める」に対象ごとのカードとして並べる */
+/* 中断した演習のみを一覧表示 */
 function renderResumeCards() {
   const modeGrid = $("new-mode-grid");
   if (!modeGrid) return;
+  $("historyD").hidden = progressState.savedSessions.length === 0;
   modeGrid.querySelectorAll(".resume-btn").forEach((el) => el.remove());
   progressState.savedSessions
     .slice()
@@ -2127,69 +2075,24 @@ function buildResumeCard(entry) {
   return wrap;
 }
 
-function renderHomeOverview(stats) {
-  const attempted = Object.keys(progressState.perQ).length;
-  const correct = Object.values(progressState.perQ).filter((record) => record.correct).length;
-  const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
-  $("home-overview").innerHTML =
-    `<div class="ov-card"><div class="ov-label">今日やる復習</div><div class="ov-val">${stats.dueCount}</div><div class="ov-sub">期限中＋超過</div></div>` +
-    `<div class="ov-card"><div class="ov-label">明日</div><div class="ov-val">${stats.dueTomorrow}</div><div class="ov-sub">予定</div></div>` +
-    `<div class="ov-card"><div class="ov-label">今後7日</div><div class="ov-val">${stats.dueThisWeek}</div><div class="ov-sub">予定</div></div>`;
-
-  const accuracyEl = $("home-accuracy");
-  const progressEl = $("home-progress");
-  if (accuracyEl) accuracyEl.textContent = attempted > 0 ? `${accuracy}%` : "—";
-  if (progressEl) progressEl.textContent = `${attempted}/${QUESTIONS.length}問 解答済`;
-
-  $("srs-today-desc").textContent = stats.dueCount > 0
-    ? `${stats.dueCount}問 待機中（期限超過${stats.overdueCount}問）`
-    : `今日はゼロ（プール${stats.poolSize}問）`;
-  $("srs-ease-desc").textContent = `弱点を苦手な順に総ざらい（プール${stats.poolSize}問）`;
-  if (stats.dueCount > 0) {
-    $("srs-today-badge").textContent = String(stats.dueCount);
-    show("srs-today-badge");
-  } else {
-    hide("srs-today-badge");
-  }
+async function reviewQueueD(){
+  const today=localDateKey()
+  const pool=(await SRS.all()).filter(q=>q.inPool&&q.nextDue&&QUESTION_MAP.has(q.id))
+  pool.sort((a,b)=>a.nextDue.localeCompare(b.nextDue)
+    || (b.totalWrong||0)-(a.totalWrong||0)
+    || (a.easeFactor||2.5)-(b.easeFactor||2.5)
+    || a.id.localeCompare(b.id))
+  const due=pool.filter(q=>q.nextDue<=today)
+  const next=pool.find(q=>q.nextDue>today)
+  const n=due.length
+  return {questions:hydrateQuestionIds(due.slice(0,5).map(q=>q.id)),count:n,
+    hint:n?(n>5?'まず５問から':'タップして開始'):next?'次回 '+next.nextDue.slice(5).replace('-','/'):'誤答から出題'}
 }
-
-function renderRecoAction(stats) {
-  const el = $("reco-action");
-  if (!el) return;
-  const unseen = QUESTIONS.filter((question) => !recordForQuestion(question)).length;
-  if (stats.dueCount > 0) {
-    el.className = "reco-action reco-review";
-    el.innerHTML =
-      `<div class="reco-head">📅 今日の復習</div>` +
-      `<div class="reco-main">${stats.dueCount}<span class="reco-unit">問</span></div>` +
-      `<div class="reco-sub">忘却曲線で「今」が復習の適期です${stats.overdueCount > 0 ? `（うち期限超過 ${stats.overdueCount}問）` : ""}</div>` +
-      `<button class="reco-btn" id="reco-go">復習を始める</button>`;
-  } else if (unseen > 0) {
-    el.className = "reco-action reco-new";
-    el.innerHTML =
-      `<div class="reco-head">✅ 今日の復習は完了</div>` +
-      `<div class="reco-main">未解答 ${unseen}<span class="reco-unit">問</span></div>` +
-      `<div class="reco-sub">新しい問題を進めて、復習プールを育てましょう</div>` +
-      `<button class="reco-btn" id="reco-go">新しい問題へ</button>`;
-  } else {
-    el.className = "reco-action reco-done";
-    el.innerHTML =
-      `<div class="reco-head">🎉 お疲れさまです</div>` +
-      `<div class="reco-main">今日やることは完了</div>` +
-      `<div class="reco-sub">全問クリア＆今日の復習も終わりました</div>`;
-  }
-  const go = $("reco-go");
-  if (go) {
-    go.addEventListener("click", () => {
-      if (stats.dueCount > 0) {
-        void startSrsReview();
-      } else {
-        openModeModal("unseen");
-      }
-    });
-  }
+async function renderReviewD(){
+  const {count,hint}=await reviewQueueD()
+  $('reviewCountD').textContent=count?count+'問':'予定なし'
+  $('reviewHintD').textContent=hint
 }
-
 function renderWeakCategories() {
   const target = $("weak-cats");
   const weakStats = buildWeakCategoryStats().slice(0, 4);
@@ -2369,7 +2272,7 @@ async function renderQuestion() {
   const need = isMulti ? Math.max(correctChoices.length, 1) : 1;
 
   const labels = {
-    review: "今日の復習",
+    review: "復習",
     ease: "試験直前",
     recent: "試験直前"
   };
@@ -2724,12 +2627,12 @@ async function renderStats() {
 }
 
 async function startSrsReview() {
-  const due = await SRS.getDue();
-  if (!due.length) {
-    showToast("今日の復習はありません。通常モードで新しい問題を進めましょう。", "info", 3400);
-    return;
+  const {questions,hint}=await reviewQueueD()
+  if(!questions.length){
+    await renderReviewD()
+    showToast(hint.startsWith("次回")? "今日は完了です。"+hint+"に復習しましょう。" : "復習はありません。今週の５問で間違えた問題もここに入ります。","info",3500)
+    return
   }
-  const questions = hydrateQuestionIds(due.map((item) => item.id));
   sessionState = {
     questions,
     index: 0,
@@ -3267,7 +3170,6 @@ function wireEvents() {
   });
 
   $("btn-backup")?.addEventListener("click", openBackupModal);
-  $("btn-all")?.addEventListener("click", () => openModeModal("all"));
 
   $("modal-seq")?.addEventListener("click", () => {
     void startQuiz("seq");
@@ -3477,15 +3379,12 @@ async function homeD(){
  }
  const w=progressState.weekD
  const left=w.ids.filter(id=>!w.done.includes(id)&&QUESTION_MAP.has(id))
- $('weekD').innerHTML='<b>今週の５問</b><span>'+(left.length?(w.done.length?'続きから解く':'演習を始める'):'完了 ・ 振り返る')+'</span><strong>'+w.done.length+' / '+w.ids.length+'　›</strong>'
+ $('weekD').innerHTML='<b>今週の５問　›</b><span>'+w.done.length+' / '+w.ids.length+'　'+(left.length?(w.done.length?'続きから':'始める'):'振り返る')+'</span>'
  $('weekD').onclick=()=>{if(mondayD()!==week)return homeD();return startD((left.length?left:w.ids).map(id=>QUESTION_MAP.get(id)).filter(Boolean),'週次 '+week)}
  const log=progressState.eventsD||[]
  const counts=Array.from({length:7},(_,i)=>log.filter(e=>mondayD(e.at)===addDaysToKey(week,(i-6)*7)).length)
- $('chartD').innerHTML=counts.map((n,i)=>'<span title="'+n+'問" style="height:'+(3+26*n/Math.max(1,...counts))+'px"></span>').join('')
- $('chartLabelD').textContent='今週 '+counts[6]+'問 ・ 過去７週'
- const y=$('year-grid').parentElement,c=$('cat-grid').parentElement
- $('yearsD').append(y);$('catsD').append(c)
- y.querySelector('.hc-head').textContent='年度別に解く';c.querySelector('.hc-head').textContent='分野別に解く'
+ $('chartD').innerHTML=counts.map((n,i)=>'<span title="'+n+'問" style="height:'+(3+17*n/Math.max(1,...counts))+'px"></span>').join('')
+ $('chartLabelD').textContent='今週 '+counts[6]+'問'
  const groups=CAT_GROUPS.map(g=>({label:g.label,cats:g.cats.filter(x=>CATEGORIES.includes(x))})).filter(g=>g.cats.length)
  const extra=CATEGORIES.filter(x=>!groups.some(g=>g.cats.includes(x)))
  if(extra.length)groups.push({label:'その他',cats:extra})
@@ -3496,7 +3395,7 @@ async function homeD(){
  $('groupD').hidden=true
  if(!localStorage.getItem(EXAM_DATE_STORAGE_KEY)){
  $('exam-date-main').textContent=OLD_D==='radQuizAppV4'?'2027.08':'未設定'
- $('exam-countdown').textContent=OLD_D==='radQuizAppV4'?'予定月 ・ 正式日未定':'タップして設定'
+ $('exam-countdown').textContent=OLD_D==='radQuizAppV4'?'予定月（仮）':'タップして設定'
  }
 }
 async function startD(pool,name){
@@ -3508,11 +3407,16 @@ async function pickD(notes=false){
  const dialog=$('pickD'),box=$('listD'),input=$('termD')
  const memos=new Map((await Database.getAll('memos')).map(m=>[m.id,m]))
  const chosen=new Set()
- input.value='';$('pickTitleD').textContent=notes?'画像・メモ付き問題':'問題を選んで解く'
+ input.value=''
+ $('pickTitleD').hidden=!notes
+ $('pickTitleD').textContent=notes?'画像・メモ付き問題':''
  function paint(){
   const term=input.value.trim().normalize('NFKC').toLowerCase()
   const number=/^(?:(\d{4})[-年 ]+)?(\d{1,3}(?:[-,、]\d{1,3})*)$/.exec(term)
   box.replaceChildren()
+  box.hidden=!notes&&!term
+  update()
+  if(box.hidden)return
   const rows=QUESTIONS.filter(q=>{
    const note=memos.get(q.id)
    if(notes&&!note)return false
@@ -3532,9 +3436,9 @@ async function pickD(notes=false){
   if(!rows.length)box.textContent=notes?'試用版に該当するメモがありません':'該当する問題がありません'
   more()
  }
- function update(){$('playD').disabled=!chosen.size;$('playD').textContent='選択した '+chosen.size+' 問を解く'}
+ function update(){$('playD').hidden=!chosen.size;$('playD').disabled=!chosen.size;$('playD').textContent='選択した '+chosen.size+' 問を解く'}
  $('playD').onclick=()=>{dialog.close();startD([...chosen],'選択演習')}
- input.oninput=paint;paint();update();dialog.showModal()
+ input.oninput=paint;paint();dialog.showModal();if(!notes)input.focus?.()
 }
 async function snapshotD(rawImages=false){
  const db=await new Promise((resolve,reject)=>{
