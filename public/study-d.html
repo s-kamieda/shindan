@@ -969,6 +969,22 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 .week-summary9 div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #cee9e3}
 .week-summary9 small{display:block;margin-top:8px}
 #dialog9 .week-summary9{margin-top:38px}
+#newsDialogD{max-height:86dvh;overflow:auto;overscroll-behavior:contain;background:#f7f9fb;color:#26384b}
+#newsDialogD h3{margin:3px 0 16px;font-size:18px}
+#nav10,.filters10{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 12px}
+#nav10 button,.filters10 button,#body10 article button,#compare10 button{font:inherit;font-size:13px;line-height:1.5;cursor:pointer;border:none;border-radius:10px;background:#e0f3ef;color:#11685e;padding:9px 10px;font-weight:600}
+#nav10 button{flex:1;white-space:nowrap;padding:11px 4px}
+#nav10 button[aria-pressed=true],.filters10 button[aria-pressed=true]{color:white;background:#087c73}
+.filters10 button{font-size:12px;padding:6px 9px;background:#e6edf6;color:#456080}
+#body10 input{font:inherit;width:100%;background:white;font-size:16px;padding:12px 10px;border-radius:11px;border:1px solid #d3dce3}
+#body10 article,#compare10{border-radius:14px;line-height:1.65;font-size:14px;padding:13px 15px;margin:10px 0;background:white;border:1px solid #e4ebef}
+#body10 p,#compare10 p{font-size:14px;line-height:1.65;color:#36485b;margin:6px 0 10px}
+#body10 small,#compare10 small{display:block;color:#586676;font-size:12px}
+#body10 section{max-height:42dvh;overflow:auto;padding:0 2px}
+#body10 section article>b{font-size:12px;padding:3px 7px;border-radius:7px;color:#78510c;background:#fff1c4;display:inline-block;margin-top:6px}
+#body10 a,#compare10 a{color:#006e68;text-decoration:underline}
+#compare10{background:#fff9e9;border-color:#f4e6bd;color:#78510c}
+#related10{margin-top:14px;font-size:13px}
 </style>
 </head>
 <body>
@@ -982,7 +998,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=weekly9">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=themes10">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -999,10 +1015,10 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
       </div>
       <div class="pairD">
         <button id="weekD"></button>
-        <button id="newsD" onclick="$('newsDialogD').showModal()"><b>最新テーマ</b><span>改訂・新薬</span><strong>開く ›</strong></button>
+        <button id="newsD" onclick="open10()"><b>最新テーマ</b><span>改訂・新薬</span><strong>開く ›</strong></button>
       </div>
 <dialog id="dialog9"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><div class="week-summary9" id="recap9"></div><button class="btn btn-primary" id="again9">もう一度解く</button></dialog>
-<dialog id="newsDialogD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3>最新テーマ</h3><p>採用待ちの候補は「要確認」です。承認前は採点に含めません。</p><p>関連する過去問を探す</p><div id="tagsD"></div></dialog>
+<dialog id="newsDialogD" aria-labelledby="newsHead10"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="newsHead10">最新テーマ</h3><div id="nav10"></div><div id="body10"></div><div id="related10">関連する過去問を探す<div id="tagsD"></div></div></dialog>
 <div id="historyD" class="home-card">
  <div class="hc-head">中断した演習</div><div class="mode-grid" id="new-mode-grid"></div>
 </div>
@@ -1041,7 +1057,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
         <div class="choices" id="choices"></div>
         <div id="confidence8" hidden><span>自信度（任意）</span><button type="button" value="sure">自信あり</button><button type="button" value="maybe">迷った</button><button type="button" value="guess">勘で回答</button></div><div id="due8" hidden></div>
         <div id="feedback" class="feedback hidden"></div>
-        <div id="why9" hidden></div><div id="exp-area" class="exp-box hidden">
+        <div id="why9" hidden></div><div id="compare10" hidden></div><div id="exp-area" class="exp-box hidden">
           <div class="exp-label">解説</div>
           <div id="exp-text"></div>
         </div>
@@ -2543,7 +2559,7 @@ async function renderQuestion() {
   $("prog-fill").style.width = `${((index + 1) / total) * 100}%`;
   $("q-score-live").textContent = `✓ ${sessionState.correct}`;
 
-  if(question.id.startsWith('topic-'))$("quiz-title").textContent='週次演習'
+  if(question.id.startsWith('topic-'))$("quiz-title").textContent=weekly9()?'週次演習':'最新テーマ'
   let badges = `<span class="badge badge-year">${question.id.startsWith('topic-')?'例題':question.year+'年 Q'+question.num}</span>`;
   if (question.category) badges += `<span class="badge badge-cat">${escapeHtml(question.category)}</span>`;
   if (isMulti) badges += `<span class="badge badge-multi">${need}つ選べ</span>`;
@@ -2581,7 +2597,7 @@ async function renderQuestion() {
     choices.appendChild(button);
   });
 
-  showConfidence8(question,index,done);reason9(question,done);
+  showConfidence8(question,index,done);reason9(question,done);after10(question,done);
   const feedback = $("feedback");
   const expArea = $("exp-area");
   if (done) {
@@ -2772,7 +2788,7 @@ async function finishSession() {
       const wrapper = document.createElement("div");
       wrapper.className = "wrong-item";
       wrapper.innerHTML =
-        `<div class="wi-head">${item.question.year}年 Q${item.question.num}</div>` +
+        `<div class="wi-head">${item.question.id.startsWith('topic-')?'最新テーマ':item.question.year+'年 Q'+item.question.num}</div>` +
         `<div class="wi-text">${escapeHtml(item.question.text)}</div>` +
         `<div class="wi-ans"><span class="tag tag-ng">あなた: ${escapeHtml(item.userAnswer.join(", ") || "未")}</span><span class="tag tag-ok">正解: ${escapeHtml(getCorrectChoices(item.question).join(", "))}</span></div>`;
       if (item.question.explanation.trim()) {
@@ -3594,6 +3610,116 @@ function mondayD(now=new Date()){
 }
 // Only explicitly approved exercises may be listed here. Keep IDs stable across editions.
 const topics9=[]
+// Reviewed editorial updates only. Keyed by the original exam ID within each edition.
+// Fields: approved, status, version, current, reason, checked, source, optional topicId.
+const updates10={}
+const sources10=[
+ ['肺癌のTNM分類','日本肺癌学会 ｜ 肺癌診療ガイドライン 2026年版','https://www.haigan.gr.jp/publication/guideline/examination/2026/1/0/260100000000.html'],
+ ['肺癌のT分類の変遷','The Oncologist ｜ TNM第8版への変更点','https://pmc.ncbi.nlm.nih.gov/articles/PMC6058324/'],
+ ['プルヴィクト静注','PMDA ｜ 電子添文・審査報告書','https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/4291481A1029_1'],
+ ['レケンビの適正使用','PMDA ｜ 医療従事者向け資料（PDF）','https://www.pmda.go.jp/RMP/www/170033/4f6e6c58-f13c-47dc-a64d-2cec1f754a72/170033_11904A5A1025_01_006RMPm.pdf']
+]
+function group10(q){
+ const t=q.text.normalize('NFKC').replace(/\s/g,'')
+ if(/保険適[用応]|保険収載|診療報酬|薬価/.test(t))return '保険'
+ if(/TNM|病期分類|取扱い?規約|[TNM]分類|ステージ分類|[TNM][1-4][abc]?に分類/i.test(t))return '病期'
+ if(/ガイドライン|診療指針|診断基準|推奨され/.test(t))return '指針'
+ if(/アミロイド|レカネマブ|PSMA|DOTA.?TATE|核医学治療|内用療法|放射性医薬品|造影剤/i.test(t))return '薬剤'
+ return ''
+}
+function approved10(q){
+ const u=updates10[q.id]
+ return u?.approved===true&&['正答変更','正答なし','複数正答','変更なし','要確認'].includes(u.status)&&u.version&&u.current&&u.reason&&u.checked&&/^https:\/\//.test(u.source)?u:null
+}
+function link10(url,label){
+ return /^https:\/\//.test(url||'')?'<a target="_blank" rel="noopener noreferrer" href="'+escapeHtml(url)+'">'+escapeHtml(label)+' ↗</a>':''
+}
+function compare10(q){
+ const u=approved10(q)
+ if(q.id.startsWith('topic-'))return '<b>最新テーマ</b>　'+link10(q.source,'出典を確認')
+ if(!u&&!group10(q))return ''
+ const original=q.answer.split(',').map(k=>k+'　'+(q.choices[k]||'')).join(' ／ ')
+ return '<b>出題時の登録正答</b><p>'+escapeHtml(original||'要確認')+'</p>'+(u?
+ '<b>'+escapeHtml(u.version)+' ・ '+escapeHtml(u.status)+'</b><p>'+escapeHtml(u.current)+'</p><p>'+escapeHtml(u.reason)+'</p><small>確認日 '+escapeHtml(u.checked)+'　'+link10(u.source,'根拠を読む')+'</small>':
+ '<b>現行基準　要確認</b><p>改訂の影響は未判定です。以下の解説は過去問に登録された内容です。</p>')+
+ '<small>採点には出題時の登録正答を使用します。</small>'
+}
+function after10(q,done){
+ const box=$('compare10')
+ let html=done?compare10(q):''
+ if(html&&!q.id.startsWith('topic-')&&!approved10(q)){
+  const lung=/肺癌|肺がん/.test(q.text)&&group10(q)==='病期'
+  const refs=lung?[0,1]:/アミロイド|レカネマブ/.test(q.text)?[3]:/PSMA/.test(q.text)?[2]:[]
+  html='<details><summary>改訂チェック　現行基準は要確認</summary>'+html+refs.map(i=>'<p>'+link10(sources10[i][2],sources10[i][0])+'</p>').join('')+'</details>'
+ }
+ box.innerHTML=html
+ box.hidden=!box.innerHTML
+ const u=done&&approved10(q)
+ if(u?.topicId&&QUESTION_MAP.get(u.topicId)?.approved===true){
+  const b=document.createElement('button')
+  b.textContent='関連例題を見る'
+  b.onclick=()=>open10('例題',u.topicId,true)
+  box.append(b)
+ }
+}
+function open10(tab='改訂チェック',key='',preview=false){
+ const dlg=$('newsDialogD'),body=$('body10'),nav=$('nav10')
+ if(!dlg.open)dlg.showModal()
+ dlg.scrollTop=0;nav.replaceChildren();body.replaceChildren()
+ function button(parent,label,fn,active=false){
+  const b=document.createElement('button');b.textContent=label;b.onclick=fn
+  if(active)b.setAttribute('aria-pressed','true')
+  parent.append(b);return b
+ }
+ for(const name of ['改訂チェック','例題','参考資料'])button(nav,name,()=>open10(name,'',preview),tab===name)
+ function card(html){
+  const el=document.createElement('article');el.innerHTML=html;body.append(el);return el
+ }
+ function note(msg){const el=document.createElement('p');el.textContent=msg;body.append(el)}
+ function go(el,q){
+  if(!preview)button(el,'この問題を解く ›',()=>{dlg.close();startD([q],q.id.startsWith('topic-')?'最新テーマ':'改訂チェック '+q.id)})
+ }
+ $('related10').hidden=preview||tab!=='改訂チェック'
+ if(tab==='参考資料'){
+  note('版や改訂日を確認するための資料です。薬剤の承認と保険適用は別に確認してください。')
+  for(const [title,name,url] of sources10)card('<b>'+escapeHtml(title)+'</b><p>'+link10(url,name)+'</p>')
+ }else if(tab==='例題'){
+  const list=topics9.filter(q=>q.approved===true&&QUESTION_MAP.get(q.id)===q&&(!key||q.id===key))
+  if(!list.length)note('採用済みの例題はまだありません。今週の５問では、この枠を過去問で補います。')
+  for(const q of list){
+   const el=card('<b>'+escapeHtml(q.title||q.category)+'</b><p>'+escapeHtml(q.text)+'</p>')
+   if(preview)el.innerHTML+='<p>'+Object.entries(q.choices).map(([k,v])=>escapeHtml(k+'　'+v)).join('<br>')+'</p><details><summary>正答と解説</summary>'+escapeHtml(q.answer+'　'+q.explanation)+'</details>'+link10(q.source,'出典')
+   go(el,q)
+  }
+ }else{
+  const all=QUESTIONS.filter(q=>approved10(q)||group10(q)).sort((a,b)=>Number(!!approved10(b))-Number(!!approved10(a))||b.year-a.year||a.num-b.num)
+  note('設問の語句から確認対象を抽出しています。「要確認」は正答が変わったという意味ではありません。')
+  const input=document.createElement('input');input.placeholder='年度・問題番号・語句（例 2014-36）';input.type='search';input.setAttribute('aria-label','確認対象を検索');body.append(input)
+  const filters=document.createElement('div');filters.className='filters10';body.append(filters)
+  const list=document.createElement('section');body.append(list)
+  let filter='すべて'
+  function paint(){
+   filters.replaceChildren();list.replaceChildren()
+   const word=input.value.normalize('NFKC').replace(/\s/g,'').replace(/^(\d{4})年(?:度)?第?(\d{1,3})問?$/,'$1-$2').toLowerCase()
+   const rows=all.filter(q=>/^\d{4}-\d+$/.test(word)?q.id===word:(q.id+q.text+q.category).normalize('NFKC').replace(/\s/g,'').toLowerCase().includes(word))
+   for(const name of ['すべて','確認済み','病期','指針','保険','薬剤']){
+    const subset=rows.filter(q=>name==='すべて'||(name==='確認済み'?approved10(q)&&approved10(q).status!=='要確認':group10(q)===name))
+    if(!subset.length&&name!==filter&&name!=='すべて')continue
+    button(filters,name+' '+subset.length,()=>{filter=name;paint()},filter===name)
+    if(filter!==name)continue
+    if(!subset.length)list.textContent='該当なし'
+    for(const q of subset){
+     const u=approved10(q),el=document.createElement('article')
+     el.innerHTML='<small>'+escapeHtml(q.year+'年 第'+q.num+'問 ・ '+q.category)+'</small><b>'+escapeHtml(u?.status||'要確認')+'</b><p>'+escapeHtml(q.text.slice(0,90))+(q.text.length>90?'…':'')+'</p>'
+     if(u)el.innerHTML+='<details><summary>出題時と現在を比較</summary>'+compare10(q)+'</details>'
+     go(el,q);list.append(el)
+    }
+   }
+  }
+  input.oninput=paint;paint()
+ }
+}
+
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden&&progressState?.weekD&&QUESTION_MAP.size&&progressState.weekD.date!==mondayD()&&!sessionState)void renderHome()
 })
