@@ -951,7 +951,16 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
  #pg-quiz .tb-btn{padding-inline:9px;font-size:13px}
  .stat-val{font-size:20px}
 }
-#run7,#switch7{display:block;width:100%;margin:8px 0;padding:13px 6px;border-radius:10px;font-weight:700;background:#ffda7b;color:#523906}#run7:disabled,#switch7:disabled{background:#eee;color:#707479}#switch7{background:#e1f4f1;color:#006a62}#summary7{line-height:1.55}#state7{color:#146e68}#backup-modal-bg .modal{padding:18px}#backup-modal-bg .modal-opt{padding:10px 12px}</style>
+#run7,#switch7{display:block;width:100%;margin:8px 0;padding:13px 6px;border-radius:10px;font-weight:700;background:#ffda7b;color:#523906}#run7:disabled,#switch7:disabled{background:#eee;color:#707479}#switch7{background:#e1f4f1;color:#006a62}#summary7{line-height:1.55}#state7{color:#146e68}#backup-modal-bg .modal{padding:18px}#backup-modal-bg .modal-opt{padding:10px 12px}#signals8{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#signals8 button,#confidence8 button{border:1px solid transparent;font:inherit;font-size:13px;font-weight:600;color:#294453;border-radius:12px;background:#e4f6f1;padding:12px 4px;cursor:pointer}
+#signals8 button:nth-child(2){background:#e8f2ff}#signals8 button:nth-child(3){background:#ffecef}#signals8 button:last-child{background:#fff3ce}
+#signals8 button:disabled{cursor:default;color:#596671}
+#confidence8:not([hidden]){display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0;font-size:12px;color:#546674}
+#confidence8 button{flex:1;padding:9px 3px;background:white;border-color:#dce4e9;white-space:nowrap}
+#confidence8 button[aria-pressed=true]{border-color:#138579;color:#08665e;background:#d5f5eb}
+#due8{color:#236660;font-size:13px;margin:8px 0}
+@media(max-width:520px){#confidence8 span{width:100%}#signals8 button{font-size:12px}}
+</style>
 </head>
 <body>
 <div id="pg-home" class="page with-nav">
@@ -964,7 +973,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=move7">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=review8">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1020,6 +1029,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
         <div class="q-text" id="q-text"></div>
         <div class="q-media hidden" id="q-media"></div>
         <div class="choices" id="choices"></div>
+        <div id="confidence8" hidden><span>自信度（任意）</span><button type="button" value="sure">自信あり</button><button type="button" value="maybe">迷った</button><button type="button" value="guess">勘で回答</button></div><div id="due8" hidden></div>
         <div id="feedback" class="feedback hidden"></div>
         <div id="exp-area" class="exp-box hidden">
           <div class="exp-label">解説</div>
@@ -1125,8 +1135,8 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 <div id="pg-weak" class="page with-nav hidden">
  <div class="topbar"><span class="topbar-title">弱点</span></div>
  <div class="scroll-area"><div class="inner"><div class="home-card">
- <h2 class="hc-head">重点的に復習したい分野</h2>
- <p class="weak-intro">採点済みの問題が５問以上ある分野から、直近の正答率が低い順に最大４分野を表示します。各問の最後の解答で集計します。</p>
+ <h2 class="hc-head">重点的に復習したい問題</h2>
+ <div id="signals8"></div><p class="weak-intro">気になる項目をタップすると最大５問を解き直せます。直近の解答で判定し、同じ問題が複数の項目に入ることがあります。繰り返しは通算２回以上の誤答、７日以上は前回の正解からの間隔です。</p><p class="weak-intro">分野別では５問以上採点した分野のうち、繰り返しの誤答や自信度を考慮して最大４分野を表示します。旧版で初回の結果が不明な問題は初回集計から除きます。</p>
  <div id="weak-cats"></div></div></div></div>
 </div>
 <div id="pg-search" class="page with-nav hidden">
@@ -2252,6 +2262,9 @@ async function reviewQueueD(){
     || (a.easeFactor||2.5)-(b.easeFactor||2.5)
     || a.id.localeCompare(b.id))
   const due=pool.filter(q=>q.nextDue<=today)
+  const risk=new Map(flags8().map(f=>[f.q.id,f.priority]))
+  const score=x=>(risk.get(x.id)||0)+Math.min(3,Math.max(0,(x.totalWrong||0)-1))+Math.min(14,2*(Date.parse(today)-Date.parse(x.nextDue))/86400000)
+  due.sort((a,b)=>score(b)-score(a))
   const next=pool.find(q=>q.nextDue>today)
   const n=due.length
   return {questions:hydrateQuestionIds(due.slice(0,5).map(q=>q.id)),count:n,
@@ -2262,34 +2275,92 @@ async function renderReviewD(){
   $('reviewCountD').textContent=count?count+'問':'予定なし'
   $('reviewHintD').textContent=hint
 }
-function renderWeakCategories() {
-  const target = $("weak-cats");
-  const weakStats = buildWeakCategoryStats().slice(0, 4);
-  target.innerHTML = "";
-
-  if (!weakStats.length) {
-    target.innerHTML = '<div class="empty"><div class="empty-icon">📈</div><div>採点できる問題を各分野で５問以上解くと表示されます。</div></div>';
-    return;
-  }
-
-  weakStats.forEach((item) => {
-    const row = document.createElement("div");
-    row.className = "yr-row";
-    row.innerHTML =
-      `<div class="yr-top"><span class="yr-name">${escapeHtml(item.category)}</span><span class="yr-pct">${item.pct}%</span></div>` +
-      `<div class="yr-bar"><div class="yr-fill" style="width:${Math.max(item.pct, 8)}%;background:${accuracyColor(item.pct)}"></div></div>` +
-      `<div class="yr-sub">${item.attempted}問挑戦 · ${item.correct}問正解 · ${item.wrong}問見直し候補</div>`;
-    if(item.wrong>0){
-      const action=document.createElement("button")
-      action.className="practice"
-      action.textContent="誤答を"+Math.min(5,item.wrong)+"問解き直す ›"
-      action.onclick=()=>startD(QUESTIONS.filter(q=>q.category===item.category&&recordForQuestion(q)?.correct===false).sort((a,b)=>recordForQuestion(a).updatedAt-recordForQuestion(b).updatedAt).slice(0,5),"弱点 ・ "+item.category)
-      row.appendChild(action)
-    }
-    target.appendChild(row);
-  });
+function flags8(){
+ const log=new Map(),list=[]
+ for(const e of progressState.eventsD||[]){
+  if(typeof e.correct!=='boolean')continue
+  if(!log.has(e.id))log.set(e.id,[])
+  log.get(e.id).push(e)
+ }
+ for(const q of QUESTIONS){
+  const r=progressState.perQ[q.id]
+  if(typeof r?.correct!=='boolean')continue
+  const h=(log.get(q.id)||[]).sort((a,b)=>a.at-b.at)
+  const prev=h.at(-2),last=h.at(-1)
+  const delayed=prev?.correct===true&&last.at-prev.at>=604800000&&last.correct===r.correct
+  const repeated=!r.correct&&h.filter(x=>!x.correct).length>=2
+  const forgotten=!r.correct&&delayed, mistaken=!r.correct&&r.confidence==='sure'
+  const uncertain=r.correct&&['guess','maybe'].includes(r.confidence)
+  const priority=r.correct?(uncertain?(r.confidence==='guess'?3:2):0):4+3*repeated+2*forgotten+2*mistaken
+  list.push({q,r,repeated,forgotten,mistaken,uncertain,priority,delayed,first:h[0]?.legacy?null:h[0]})
+ }
+ return list.sort((a,b)=>b.priority-a.priority||a.r.updatedAt-b.r.updatedAt)
 }
-
+function renderWeakCategories(){
+ const flags=flags8(),signals=$('signals8'),box=$('weak-cats')
+ signals.innerHTML=box.innerHTML=''
+ function practice(el,items,name){
+  el.disabled=!items.length
+  el.onclick=()=>startD(items.slice(0,5).map(f=>f.q),'弱点 ・ '+name)
+ }
+ for(const [key,name] of [['repeated','繰り返し誤答'],['forgotten','７日以上あけて誤答'],['mistaken','自信ありで誤答'],['uncertain','迷い・勘で正解']]){
+  const items=flags.filter(f=>f[key]),btn=document.createElement('button')
+  btn.textContent=name+'　'+items.length+'問'+(items.length?' ›':'')
+  practice(btn,items,name);signals.appendChild(btn)
+ }
+ const cats=buildWeakCategoryStats().map(c=>{
+  const all=flags.filter(f=>(f.q.category||'未分類')===c.category)
+  return {...c,all,risk:all.reduce((n,f)=>n+f.priority,0)/(5+c.attempted)}
+ }).filter(c=>c.risk).sort((a,b)=>b.risk-a.risk).slice(0,4)
+ if(!cats.length)box.innerHTML='<div class="empty">５問以上採点した分野で、誤答や迷いが残ると表示されます。</div>'
+ for(const c of cats){
+  const row=document.createElement('div'),btn=document.createElement('button')
+  const items=c.all.filter(f=>f.priority)
+  const rate=(a,key)=>a.length?a.filter(f=>f[key].correct).length+'/'+a.length+'問':'—'
+  row.className='yr-row'
+  row.innerHTML='<div class="yr-top"><span class="yr-name">'+escapeHtml(c.category)+'</span><span class="yr-pct">直近 '+c.pct+'%</span></div><div class="yr-sub">初回正解 '+rate(c.all.filter(f=>f.first),'first')+' ・ ７日以上あけて正解 '+rate(c.all.filter(f=>f.delayed),'r')+'</div>'
+  btn.className='practice';btn.textContent=Math.min(items.length,5)+'問解き直す ›'
+  practice(btn,items,c.category);row.appendChild(btn);box.appendChild(row)
+ }
+}
+function showConfidence8(q,i,done){
+ const el=$('confidence8'),note=$('due8'),s=sessionState
+ const conf=s.conf8||={}
+ el.hidden=!!done
+ for(const b of el.querySelectorAll('button')){
+  b.setAttribute('aria-pressed',String(conf[i]===b.value))
+  b.onclick=()=>{if(!s.submitted[i]){conf[i]=conf[i]===b.value?null:b.value;showConfidence8(q,i,false)}}
+ }
+ note.textContent=[{sure:'自信あり',maybe:'迷った',guess:'勘で回答'}[conf[i]],s.notes8?.[i]].filter(Boolean).join(' ・ ')
+ note.hidden=!done||!note.textContent
+}
+async function schedule8(q,result,confidence,review,manual=false){
+ if(result==null)return ''
+ const old=await SRS.get(q.id),today=localDateKey()
+ let days
+ if(manual)days=1
+ else if(!result)days=review?1:0
+ else if(confidence==='guess')days=1
+ else if(confidence==='maybe')days=3
+ else if(review||old?.inPool){
+  if(old?.nextDue>today)return '次回復習 '+old.nextDue
+  days=[7,14,30,60].find(d=>d>(old?.interval||0))||60
+ }else return ''
+ const nextDue=addDaysToKey(today,days)
+ await SRS.put({id:q.id,year:q.year,num:q.num,category:q.category,easeFactor:2.5,addedDate:today,...old,
+  interval:days,nextDue,inPool:days<60,totalWrong:(old?.totalWrong||0)+Number(!result),
+  lapses:(old?.lapses||0)+Number(!result&&!!old),
+  recentHistory:[...(old?.recentHistory||[]).slice(-2),result?2:0]})
+ return days===60?'復習完了':days===0?'今日の復習に追加':days===1?'明日復習':'次回復習 '+nextDue
+}
+async function addReview8(){
+ const s=sessionState,i=s.index,q=s.questions[i]
+ try{
+  (s.notes8||={})[i]=await schedule8(q,true,null,false,true)
+  await saveProgressState()
+  if(sessionState===s&&s.index===i){showConfidence8(q,i,true);$('btn-mark-wrong').hidden=true}
+ }catch{showToast('復習日を保存できませんでした。','error')}
+}
 function openModeModal(target) {
   modalTarget = target;
   const title = $("modal-title");
@@ -2383,7 +2454,7 @@ async function resumeSession(saved) {
     await saveProgressState();
   }
   sessionState = {
-    sessionId: saved.sessionId,legacySlot:!!saved.legacySlot,
+    sessionId: saved.sessionId,legacySlot:!!saved.legacySlot,conf8:saved.conf8||{},notes8:saved.notes8||{},
     questions,
     index: Math.min(saved.index || 0, questions.length - 1),
     mode: saved.mode || "seq",
@@ -2412,7 +2483,7 @@ async function saveSessionState() {
   ) return;
   const entry = {
     sessionId: sessionState.sessionId,
-    targetKey: key,legacySlot:!!sessionState.legacySlot,
+    targetKey: key,legacySlot:!!sessionState.legacySlot,conf8:sessionState.conf8||{},notes8:sessionState.notes8||{},
     questionIds: sessionState.questions.map((question) => question.id),
     index: sessionState.index,
     mode: sessionState.mode,
@@ -2497,6 +2568,7 @@ async function renderQuestion() {
     choices.appendChild(button);
   });
 
+  showConfidence8(question,index,done);
   const feedback = $("feedback");
   const expArea = $("exp-area");
   if (done) {
@@ -2506,9 +2578,10 @@ async function renderQuestion() {
       feedback.textContent = "解答未登録 — この問題の正答はまだ登録されていません。";
     } else if (result) {
       feedback.className = "feedback fb-ok";
-      feedback.innerHTML = '<span>✓ 正解</span><button class="btn-mark-wrong" id="btn-mark-wrong">未正解リストへ</button>';
+      feedback.innerHTML = '<span>✓ 正解</span><button class="btn-mark-wrong" id="btn-mark-wrong">明日も復習</button>';
+      if(sessionState.notes8?.[index]&&$("btn-mark-wrong"))$("btn-mark-wrong").hidden=true;
       $("btn-mark-wrong")?.addEventListener("click", () => {
-        void markAsWrong();
+        void addReview8();
       });
     } else {
       feedback.className = "feedback fb-ng";
@@ -2526,17 +2599,8 @@ async function renderQuestion() {
     expArea.classList.add("hidden");
   }
 
-  const srsArea = $("srs-rating-area");
-  if (done && sessionState.srsMode) {
-    srsArea.classList.remove("hidden");
-    $("srs-pool-note").textContent = sessionState.srsMode === "review"
-      ? "評価すると次回の復習日を自動計算します"
-      : "評価は記録しません（間違えた問題は自動で復習予定に入ります）";
-  } else {
-    srsArea.classList.add("hidden");
-  }
-
-  if (done) {
+  hide("srs-rating-area");
+  if(done){
     show("memo-area");
     await renderMemo(question.id);
   } else {
@@ -2553,9 +2617,7 @@ async function renderQuestion() {
 
   if (done) {
     hide("btn-submit");
-    if (sessionState.srsMode) {
-      hide("btn-next");
-    } else {
+    {
       show("btn-next");
       next.textContent = index < total - 1 ? "次へ →" : sessionState.mode === "view" ? "← 検索に戻る" : "結果を見る";
     }
@@ -2595,23 +2657,22 @@ async function submitAnswer() {
   const result = isCorrect(question, userSelection);
   const wd=progressState.weekD;
   if(wd&&wd.date===mondayD()&&wd.ids.includes(question.id)&&!wd.done.includes(question.id))wd.done.push(question.id);
-  (progressState.eventsD ||= []).push({id:question.id,at:Date.now(),correct:result});
+  const s8=sessionState,confidence=s8.conf8?.[index]||null,at=Date.now();
+  (progressState.eventsD ||= []).push({id:question.id,at,correct:result,confidence});
   if (result === true) {
     sessionState.correct += 1;
   }
 
   progressState.perQ[question.id] = {
     correct: result,
-    userAnswer: userSelection.join(","),
-    updatedAt: Date.now()
+    userAnswer: userSelection.join(","),confidence,updatedAt:at
   };
   await saveProgressState();
 
-  if (result === false && sessionState.srsMode !== "review") {
-    // 「今日の復習」モードは評価（handleRating→SRS.update）でスケジュールを更新するため二重処理を避ける。
-    // それ以外のモード（年度別・全問・未解答・試験直前など）で間違えた場合はここでプールへ前倒し登録する。
-    await SRS.addToPool(question);
-  }
+  try{(s8.notes8||={})[index]=await schedule8(question,result,confidence,s8.srsMode==='review')}
+  catch{showToast('復習日を保存できませんでした。','error')}
+  if(s8!==sessionState)return
+  await saveProgressState();
   await renderQuestion();
 }
 
@@ -2882,28 +2943,6 @@ async function handleRating(rating) {
   hide("srs-rating-area");
   await renderHome();
   await nextQuestion();
-}
-
-async function markAsWrong() {
-  if (!sessionState) return;
-  const index = sessionState.index;
-  const question = sessionState.questions[index];
-  const wasCorrect = isCorrect(question, sessionState.userAns[index] || []) === true;
-  progressState.perQ[question.id] = {
-    correct: false,
-    userAnswer: (sessionState.userAns[index] || []).join(","),
-    updatedAt: Date.now()
-  };
-  await saveProgressState();
-  await SRS.addToPool(question);
-  if (wasCorrect && sessionState.correct > 0) {
-    sessionState.correct -= 1;
-  }
-  $("q-score-live").textContent = `✓ ${sessionState.correct}`;
-  const feedback = $("feedback");
-  feedback.className = "feedback fb-warn";
-  feedback.textContent = "未正解リストへ移動しました。";
-  await renderHome();
 }
 
 function openBackupModal() {
@@ -3240,7 +3279,7 @@ async function goHome() {
   if (sessionState && Object.keys(sessionState.submitted).length > 0 && sessionState.mode !== "view") {
     let message = "進捗は「続きから再開」として保存されます。";
     if (sessionState.srsMode) {
-      message = "評価済みの分は記録されています（復習の途中経過は保存されません）。";
+      message = "解答済みの分は記録されています（復習の途中経過は保存されません）。";
     } else {
       const existing = progressState.savedSessions.find(
         (s) => s.targetKey === sessionTargetKey(sessionState) && s.sessionId !== sessionState.sessionId
@@ -3286,7 +3325,7 @@ async function pauseSession() {
   await renderHome();
   showPage("pg-home");
   showToast(
-    savable ? "中断しました。ホームから続きに戻れます。" : "ホームに戻りました。評価済みの分は記録されています。",
+    savable ? "中断しました。ホームから続きに戻れます。" : "ホームに戻りました。解答済みの分は記録されています。",
     "success"
   );
 }
