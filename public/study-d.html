@@ -951,7 +951,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
  #pg-quiz .tb-btn{padding-inline:9px;font-size:13px}
  .stat-val{font-size:20px}
 }
-</style>
+#run7,#switch7{display:block;width:100%;margin:8px 0;padding:13px 6px;border-radius:10px;font-weight:700;background:#ffda7b;color:#523906}#run7:disabled,#switch7:disabled{background:#eee;color:#707479}#switch7{background:#e1f4f1;color:#006a62}#summary7{line-height:1.55}#state7{color:#146e68}#backup-modal-bg .modal{padding:18px}#backup-modal-bg .modal-opt{padding:10px 12px}</style>
 </head>
 <body>
 <div id="pg-home" class="page with-nav">
@@ -964,7 +964,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span>旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=study6">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=move7">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1201,7 +1201,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 <div id="backup-modal-bg" class="modal-bg hidden">
   <div class="modal">
     <h2>バックアップ管理</h2>
-    <p class="modal-copy">旧版を使った端末・ブラウザごとに保存してください。ファイルは外部送信されません。</p><button class="modal-opt" id="saveOldD" onclick="backupD()"><strong>① 旧版を画像ごと保存</strong><span>この端末の旧版を読み取り専用で開きます</span></button><section id="verifyD"><label for="backup-import-input"><b>② 保存したファイルを照合</b></label><input type="file" id="backup-import-input" accept=".json,application/json"><p id="reportD" role="status" aria-live="polite">①で保存したJSONを選ぶと、自動で照合します。</p><button type="button" id="btn-import-data">選択したファイルを再照合</button></section><p class="modal-copy">照合だけでは試用版にメモや成績は移りません。旧版のデータは変更しません。</p><button class="modal-opt" id="btn-export-data"><strong>試用版を別途保存</strong><span>試用版で記録した分のみ</span></button><button class="modal-cancel" id="btn-backup-close">閉じる</button>
+    <p class="modal-copy">旧版を使った端末・ブラウザごとに保存してください。ファイルは外部送信されません。</p><button class="modal-opt" id="saveOldD" onclick="backupD()"><strong>① 旧版を画像ごと保存</strong><span>この端末の旧版を読み取り専用で開きます</span></button><section id="verifyD"><label for="backup-import-input"><b>② 保存したファイルを照合</b></label><input type="file" id="backup-import-input" accept=".json,application/json"><p id="reportD" role="status" aria-live="polite">①で保存したJSONを選ぶと、自動で照合します。</p><button type="button" id="btn-import-data">選択したファイルを再照合</button></section><p class="modal-copy">①のファイルがある場合は②から開始できます。</p><button type="button" id="run7" disabled onclick="apply7()">③ 旧版の記録を試用版に取り込む</button><button id="switch7" hidden type="button" onclick="apply7(true)"></button><p class="modal-copy" id="summary7"></p><button class="modal-opt" id="btn-export-data"><strong>試用版を別途保存</strong><span>現在表示中の記録を画像ごと保存</span></button><button class="modal-cancel" id="btn-backup-close">閉じる</button>
   </div>
 </div>
 
@@ -1384,6 +1384,7 @@ function blankMemo(id) {
 
 /* 中断保存の対象キー: 年度・カテゴリ・全問ごとに1枠 */
 function sessionTargetKey(session) {
+  if(session.legacySlot)return "legacy:"+sessionTargetKey({...session,legacySlot:false});
   return session.year ? `year:${session.year}` : session.category ? `cat:${session.category}` : "all";
 }
 
@@ -2363,6 +2364,7 @@ function newSessionId() {
 }
 
 function savedSessionLabel(saved) {
+  if(saved.legacySlot)return "旧版 ・ "+savedSessionLabel({...saved,legacySlot:false});
   return saved.year ? `${saved.year}年` : saved.category ? saved.category : "全問";
 }
 
@@ -2381,7 +2383,7 @@ async function resumeSession(saved) {
     await saveProgressState();
   }
   sessionState = {
-    sessionId: saved.sessionId,
+    sessionId: saved.sessionId,legacySlot:!!saved.legacySlot,
     questions,
     index: Math.min(saved.index || 0, questions.length - 1),
     mode: saved.mode || "seq",
@@ -2410,7 +2412,7 @@ async function saveSessionState() {
   ) return;
   const entry = {
     sessionId: sessionState.sessionId,
-    targetKey: key,
+    targetKey: key,legacySlot:!!sessionState.legacySlot,
     questionIds: sessionState.questions.map((question) => question.id),
     index: sessionState.index,
     mode: sessionState.mode,
@@ -2909,6 +2911,7 @@ function openBackupModal() {
 }
 
 function closeBackupModal() {
+  if(busyD)return;
   closeOverlay("backup-modal-bg");
 }
 
@@ -3503,7 +3506,7 @@ function showFatalError(error) {
 
 async function init() {
   try {
-    await Database.init();
+    await Database.init();await init7();
     await loadProgressState();
     const legacyImportResult = null;
     QUESTIONS = await loadQuestions();
@@ -3658,7 +3661,7 @@ function reportStatusD(msg,state='working'){
 }
 async function backupD(file){
  if(busyD)return
- busyD=true
+ busyD=true;verified7=null;paint7()
  const input=$('backup-import-input'),retry=$('btn-import-data'),save=$('saveOldD')
  const title=file?'② '+file.name+'\n':'① 旧版の保存\n'
  const status=(s,state)=>reportStatusD(title+s,state)
@@ -3693,12 +3696,192 @@ async function backupD(file){
    if(!data.has(a.id)||await bounded(blobToDataUrl(a.blob),'画像の読み込み')!==data.get(a.id))throw Error(i+'枚目の画像が旧版と一致しません。')
   }
   if(JSON.stringify(now.memos)!==JSON.stringify(p.memos))throw Error('メモまたは画像の紐付けが旧版と一致しません。')
-  if(!now.assets.length)return status('画像は０枚です。\n'+info+'\n画像を添付した端末・ブラウザか確認してください。','warn')
-  status('✓ 照合完了　メモと画像が一致しました\n'+info+'\nファイルを大切に保管してください。','ok')
+  if(!equal7(p.progress,now.progress)||!equal7(p.srs,now.srs))throw Error('保存後に旧版の学習記録が変わりました。①で再保存してください。')
+  if(!now.assets.length&&!now.memos.length&&!Object.keys(now.progress.perQ||{}).length&&!now.srs.length&&!now.progress.sessions?.length&&!now.progress.savedSessions?.length)throw Error('取り込む記録がありません。元の端末・ブラウザを確認してください。')
+  verified7=now
+  status('✓ 照合完了　記録・メモ・画像が一致しました\n'+info+(now.assets.length?'':'\n画像は０枚です。添付したはずの画像がある場合は取り込まずに端末を確認してください。')+(route7?'\n取り込み済みの記録は下のボタンで切り替えられます。':'\n③で反映してください。'),now.assets.length?'ok':'warn')
  }catch(e){status('要確認　'+(e?.message||'ファイルを読み込めませんでした。'),'warn')}
  finally{
   clearTimeout(timeout);busyD=false;input.disabled=retry.disabled=save.disabled=false
-  retry.textContent='選択したファイルを再照合'
+  retry.textContent='選択したファイルを再照合';paint7()
+ }
+}
+
+
+// The original DB is read-only. Publish a new independent copy only after a full read-back.
+const MIG_KEY='study-migration-v1'
+let base7=null,route7=null,verified7=null
+function describe7(s){
+ return '解答 '+Object.keys(s.progress.perQ||{}).length+'問 ・ メモ '+s.memos.length+'件 ・ 画像 '+s.assets.length+'枚'
+}
+function paint7(){
+ const ready=!!route7
+ $('switch7').hidden=!ready
+ $('run7').disabled=ready||!verified7||busyD
+ $('run7').hidden=ready
+ $('switch7').disabled=busyD
+ $('switch7').textContent=route7?.active?'取り込み前の試用版に戻す':'取り込み済みの記録に戻る'
+ $('state7').textContent=ready?(route7.active?'取り込み済み':'取り込み前を表示中'):'旧版と記録は別です'
+ $('summary7').textContent=ready?('取り込み時　'+route7.info+'。切り替え後も両方の記録は残ります。'):'照合後、③でこのブラウザに反映します。同じ問題の成績は新しい方を優先。メモと画像は両方を残します。'
+}
+function open7(name,create=false){
+ if(!name.startsWith(DB_NAME+'-copy-'))throw Error('保存先が一致しません')
+ return new Promise((resolve,reject)=>{
+  let fresh=false
+  const req=indexedDB.open(name)
+  req.onupgradeneeded=()=>{
+   if(!create){req.transaction.abort();return}
+   fresh=true
+   for(const k of ['keyval','memos','memoAssets','srs'])req.result.createObjectStore(k,{keyPath:k==='keyval'?'key':'id'})
+  }
+  req.onerror=()=>reject(Error('コピーを開けません。空き容量とブラウザを確認してください。'))
+  req.onsuccess=()=>{if(create&&!fresh){req.result.close();reject(Error('新しい保存先を作れませんでした'));return}resolve(req.result)}
+ })
+}
+async function init7(){
+ base7=Database.db
+ route7=await Database.getKey(MIG_KEY)
+ if(route7?.active){
+  try{Database.db=await open7(route7.name)}
+  catch(e){route7={...route7,active:false};showToast('コピーを開けないため元の試用版を表示します。','warn',7000)}
+ }
+ paint7()
+}
+function read7(db){
+ return new Promise((resolve,reject)=>{
+  const keys=['keyval','memos','memoAssets','srs'],tx=db.transaction(keys,'readonly')
+  const [kv,m,a,s]=keys.map(k=>tx.objectStore(k).getAll())
+  tx.onabort=()=>reject(tx.error||Error('読込に失敗しました'))
+  tx.oncomplete=()=>resolve({progress:kv.result.find(r=>r.key==='progress')?.value||blankProgress(),memos:m.result,assets:a.result,srs:s.result})
+ })
+}
+function write7(db,state){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(['keyval','memos','memoAssets','srs'],'readwrite')
+  tx.onabort=()=>reject(tx.error||Error('書き込みを中止しました'))
+  tx.oncomplete=resolve
+  try{
+   tx.objectStore('keyval').add({key:'progress',value:state.progress})
+   for(const [store,items] of [['memos',state.memos],['memoAssets',state.assets],['srs',state.srs]]){
+    const os=tx.objectStore(store)
+    for(const item of items)os.add(item)
+   }
+  }catch(e){tx.abort();reject(e)}
+ })
+}
+function routeWrite7(next){
+ return new Promise((resolve,reject)=>{
+  const tx=base7.transaction('keyval','readwrite'),os=tx.objectStore('keyval'),req=os.get(MIG_KEY)
+  tx.onabort=()=>reject(tx.error||Error('別のタブで変更がありました。再読み込みしてください。'))
+  tx.oncomplete=()=>resolve()
+  req.onsuccess=()=>{
+   if(JSON.stringify(req.result?.value||null)!==JSON.stringify(route7)){tx.abort();return}
+   os.put({key:MIG_KEY,value:next})
+  }
+ })
+}
+async function digest7(blob){
+ const bytes=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())
+ return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')
+}
+async function signatures7(s){
+ const map=new Map()
+ for(const a of s.assets){
+  if(!a.blob?.size||map.has(a.id))throw Error('画像の欠落またはID重複があります。')
+  map.set(a.id,await digest7(a.blob))
+ }
+ for(const m of s.memos)for(const id of m.imageIds||[])if(!map.has(id))throw Error('画像の参照が欠けています。'+m.id)
+ return map
+}
+function equal7(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+async function verify7(before,after){
+ const byID=items=>items.slice().sort((a,b)=>String(a.id).localeCompare(String(b.id),'en'))
+ if(!equal7(before.progress,after.progress)||!equal7(byID(before.memos),byID(after.memos))||!equal7(byID(before.srs),byID(after.srs)))throw Error('成績・メモ・復習予定の照合に失敗しました。')
+ const a=await signatures7(before),b=await signatures7(after)
+ if(a.size!==b.size||[...a].some(([id,hash])=>b.get(id)!==hash))throw Error('画像の照合に失敗しました。')
+}
+async function merge7(local,old){
+ const a=normalizeProgress(structuredClone(local.progress)),b=normalizeProgress(structuredClone(old.progress))
+ const updated=new Set()
+ const events=a.eventsD.slice()
+ for(const [id,rec] of Object.entries(b.perQ)){
+  if(!QUESTION_MAP.has(id)||!rec)throw Error('問題に対応しない解答があります。'+id)
+  if(!a.perQ[id]||Number(rec.updatedAt||0)>Number(a.perQ[id].updatedAt||0)){a.perQ[id]=rec;updated.add(id)}
+  if(rec.updatedAt&&!events.some(e=>e.id===id&&e.at===rec.updatedAt))events.push({id,at:rec.updatedAt,correct:rec.correct,legacy:true})
+ }
+ a.eventsD=events.sort((x,y)=>x.at-y.at)
+ a.sessions=[...new Map([...a.sessions,...b.sessions].map(v=>[JSON.stringify(v),v])).values()].sort((x,y)=>y.dateMs-x.dateMs)
+ for(const v of b.savedSessions){
+  if(a.savedSessions.some(t=>(v.sessionId&&t.sessionId===v.sessionId)||equal7(v,t)))continue
+  if(a.savedSessions.some(t=>t.targetKey===v.targetKey)){v.targetKey='legacy:'+v.targetKey;v.legacySlot=true}
+  a.savedSessions.push(v)
+ }
+ const srs=new Map(local.srs.map(s=>[s.id,s]))
+ for(const rec of old.srs)if(!srs.has(rec.id)||updated.has(rec.id))srs.set(rec.id,rec)
+ const memos=new Map(local.memos.map(m=>[m.id,structuredClone(m)]))
+ const assets=new Map(local.assets.map(a=>[a.id,a])),renamed=new Map()
+ const lh=await signatures7(local),oh=await signatures7(old)
+ for(const asset of old.assets){
+  let id=asset.id
+  if(assets.has(id)&&lh.get(id)!==oh.get(id)){
+   do{id='old:'+id}while(assets.has(id)||oh.has(id))
+  }
+  renamed.set(asset.id,id)
+  if(!assets.has(id))assets.set(id,{...asset,id})
+ }
+ for(const m of old.memos){
+  const ids=(m.imageIds||[]).map(k=>renamed.get(k)),prior=memos.get(m.id)
+  if(!prior){memos.set(m.id,{...m,imageIds:ids});continue}
+  if(m.text&&m.text!==prior.text)prior.text=prior.text?prior.text+'\n\n【旧版メモ】\n'+m.text:m.text
+  prior.imageIds=[...new Set([...(prior.imageIds||[]),...ids])]
+  prior.updatedAt=Math.max(prior.updatedAt||0,m.updatedAt||0)
+ }
+ return {progress:a,memos:[...memos.values()],assets:[...assets.values()],srs:[...srs.values()]}
+}
+async function apply7(revert=false){
+ if(busyD||(!revert&&(route7||!verified7)))return
+ const msg=revert?'表示する記録を切り替えます。切り替え前後の記録は別々に残ります。':'旧版の記録を試用版のコピーに取り込みます。旧版と取り込み前の試用版は残ります。'
+ if(!window.confirm(msg+' 他の演習タブを閉じてから続行してください。'))return
+ busyD=true
+ const modal=$('backup-modal-bg'),controls=[...modal.querySelectorAll('button,input')]
+ controls.forEach(c=>c.disabled=true)
+ const status=(text,state)=>reportStatusD(text,state)
+ let staged=null,published=false,stageName=''
+ try{
+  let next
+  if(revert){
+   if(!route7)throw Error('切替先がありません。')
+   const check=route7.active?base7:await open7(route7.name)
+   try{const target=await read7(check);await signatures7(target)}finally{if(check!==base7)check.close()}
+   next={...route7,active:!route7.active}
+  }else{
+   status('③ 旧版の再確認中…')
+   const old=await snapshotD(true)
+   await verify7(verified7,old)
+   const current=await read7(base7)
+   status('③ 解答・メモ・画像を統合中…')
+   const merged=await merge7(current,old)
+   stageName=DB_NAME+'-copy-'+newSessionId()
+   staged=await open7(stageName,true)
+   status('③ 別の保存先にコピー中…')
+   await write7(staged,merged)
+   status('③ コピーの画像と記録を再照合中…')
+   await verify7(merged,await read7(staged))
+   await verify7(current,await read7(base7))
+   next={name:stageName,active:true,info:describe7(merged),at:Date.now()}
+  }
+  await routeWrite7(next)
+  published=true
+  status('✓ '+(revert?'表示先を切り替えました':'取り込み完了　'+next.info)+'。再読み込みします。','ok')
+  setTimeout(()=>location.reload(),900)
+ }catch(e){
+  status('反映を中止しました。'+(e.name==='QuotaExceededError'?'端末の空き容量が不足しています。':e.message)+' 旧版と試用版の記録はそのままです。','warn')
+ }finally{
+  staged?.close()
+  if(!published){
+   if(staged)indexedDB.deleteDatabase(stageName)
+   busyD=false;controls.forEach(c=>c.disabled=false);paint7()
+  }
  }
 }
 
