@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="診断専門医">
 <meta name="app-build" content="2026-07-08 診断専門医2025">
-<title>D試用版・放射線診断専門医試験 問題集</title>
+<title>放射線診断専門医 過去問集</title>
 
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
@@ -1014,19 +1014,28 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 @media(max-width:380px){.tools12{padding:12px}.tools12 .row12 button,.tools12 .btn12{font-size:12px;padding:10px 5px}}
 #photos13{display:flex;gap:8px;overflow:auto}#photos13 img{display:block;height:105px;width:auto;margin-bottom:6px}#photos13 .big12{max-width:74vw;max-height:58vh;height:auto}#edit13 #swap13{font-size:12px;padding:6px 9px;color:#326184;background:#e2f1ff}#edit13 textarea{line-height:1.45}#notice13:not(:empty){background:#e5f5ef;padding:9px;border-radius:9px}#notice13[data-error=yes]{background:#ffedef}#q-text,#exp-text,#memo-rendered,.choice-txt{-webkit-user-select:text;user-select:text}
 </style>
-</head>
+<style>
+#pg-home .topbar{padding-inline:16px 10px;box-shadow:0 1px 0 #182c3712}
+#pg-home .topbar-title{text-align:left;color:#263739;white-space:nowrap}
+#pg-home .topbar-title .book{color:#007d75;margin-left:.55em}
+#pg-home .topbar-title{font-size:clamp(16px,5.15vw,20px);font-weight:700;letter-spacing:-.025em;margin:0}
+#pg-home .topbar-actions{gap:6px;flex-wrap:nowrap}
+#pg-home .topbar button:is(#searchD,#btn-backup){display:flex;justify-content:center;align-items:center;gap:0;min-height:44px;width:44px;height:44px;margin:0;padding:0;border:none;border-radius:13px;background:#e6f7f5;color:#007d75;cursor:pointer}
+#pg-home .topbar button:is(#searchD,#btn-backup):hover{background:#cef0ed}
+#pg-home .topbar button:focus-visible{outline:2px solid #00897f}
+</style></head>
 <body>
 <div id="pg-home" class="page with-nav">
   <div class="topbar">
-    <a href="index.html">‹ 旧版</a><span class="topbar-title">放射線診断専門医 <small>試用版</small></span>
+    <h1 class="topbar-title">放射線診断専門医<span class="book">過去問集</span></h1>
     <div class="topbar-actions">
-      <button class="tb-btn" id="btn-backup" title="バックアップ管理">バックアップ</button>
+      <button class="tb-btn" id="searchD" title="年度・問題番号・キーワードで検索" aria-label="年度・問題番号・キーワードで検索" onclick="pickD()"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg></button><button class="tb-btn" id="btn-backup" title="バックアップ管理" aria-label="バックアップ管理" ><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 3v6h9V3M7 21v-8h10v8M13 5v1"/></svg></button>
     </div>
   </div>
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7">旧版と記録は別です</span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=nav18">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7"></span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=home20">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1052,8 +1061,8 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 </div>
 <div id="yearsD" class="home-card"><div class="hc-head">年度別</div><div class="year-scroll" id="year-grid"></div></div>
 <div class="home-card"><div class="hc-head">分野別</div><div id="chipsD"></div><div id="groupD" class="year-scroll" hidden></div></div>
-<button id="searchD" onclick="pickD()">⌕　年度・問題番号・キーワードで選ぶ</button>
-<button id="notesD" onclick="pickD(true)">マイノート　›</button>
+
+
 
 
     </div>
@@ -4129,7 +4138,7 @@ function paint7(){
  $('run7').hidden=ready
  $('switch7').disabled=busyD
  $('switch7').textContent=route7?.active?'取り込み前の試用版に戻す':'取り込み済みの記録に戻る'
- $('state7').textContent=ready?(route7.active?'取り込み済み':'取り込み前を表示中'):'旧版と記録は別です'
+ $('state7').textContent=ready?(route7.active?'取り込み済み':'取り込み前を表示中'):''
  $('summary7').textContent=ready?('取り込み時　'+route7.info+'。切り替え後も両方の記録は残ります。'):'照合後、③でこのブラウザに反映します。同じ問題の成績は新しい方を優先。メモと画像は両方を残します。'
 }
 function open7(name,create=false){
