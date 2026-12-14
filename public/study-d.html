@@ -1023,6 +1023,52 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 #pg-home .topbar button:is(#searchD,#btn-backup){display:flex;justify-content:center;align-items:center;gap:0;min-height:44px;width:44px;height:44px;margin:0;padding:0;border:none;border-radius:13px;background:#e6f7f5;color:#007d75;cursor:pointer}
 #pg-home .topbar button:is(#searchD,#btn-backup):hover{background:#cef0ed}
 #pg-home .topbar button:focus-visible{outline:2px solid #00897f}
+</style><style>
+#backup-modal-bg{position:fixed;inset:0;z-index:99999;background:#10262c66;display:flex;align-items:end;backdrop-filter:blur(1.5px);color:#233839;font:14px/1.5 "Noto Sans CJK JP"}
+#backup-modal-bg article{background:white;width:100%;border-radius:24px 24px 0 0;padding:10px 20px 24px;box-sizing:border-box;min-height:min(405px,90dvh)}
+#backup-modal-bg article:before{content:'';display:block;width:38px;height:4px;border-radius:5px;background:#dde4e5;margin:0 auto 16px}
+#backup-modal-bg header,#backup-modal-bg .choice,#backup-modal-bg .old,#backup-modal-bg .line{display:flex;align-items:center;gap:12px}
+#backup-modal-bg header{margin-bottom:18px;font-size:20px;font-weight:700}
+#backup-modal-bg .close21{font:24px/32px Arial;text-align:center;width:32px;color:#506064;background:#f1f4f4;border-radius:50%;margin-left:auto}
+#backup-modal-bg .choice{border:1px solid #d7e3e3;border-radius:15px;padding:15px 12px;margin-bottom:12px;min-height:82px}
+#backup-modal-bg .primary{background:#007d75;color:white;border-color:#007d75}
+#backup-modal-bg svg{width:23px;height:23px;flex-shrink:0}
+#backup-modal-bg em{display:grid;place-items:center;background:#e4f6f3;color:#007d75;border-radius:13px;width:44px;height:44px}
+#backup-modal-bg .primary em{background:#ffffff24;color:white}
+#backup-modal-bg strong{font-size:16px;display:block}
+#backup-modal-bg small{display:block;font-size:12px;color:#627172;margin-top:4px}
+#backup-modal-bg .primary small{color:#ecfffa}
+#backup-modal-bg .arr{margin-left:auto;width:18px}
+#backup-modal-bg .old{margin-top:20px;padding:18px 4px 0;border-top:1px solid #e6ebeb;color:#46585a;font-weight:700}
+#backup-modal-bg p{font-size:12px;color:#607172;margin:14px 1px 0}
+#backup-modal-bg .box{background:#f3f7f7;padding:14px 16px;border-radius:13px}
+#backup-modal-bg .line{justify-content:space-between;padding:4px 0;font-size:13px}
+#backup-modal-bg .go{font-weight:bold;background:#007d75;color:white;text-align:center;border-radius:12px;padding:13px;margin-top:16px;font-size:15px}
+#backup-modal-bg .go:disabled{color:#7f898d;background:#edf0f1}
+#backup-modal-bg article{font-size:13px}#backup-modal-bg .step{display:flex;align-items:center;gap:12px;margin-top:12px;border:1px solid #dae5e4;padding:13px 12px;border-radius:12px;font-weight:700}
+#backup-modal-bg .step span{font:700 14px/28px Arial;text-align:center;color:#007d75;background:#e2f6f3;width:28px;border-radius:50%}
+#backup-modal-bg .back{text-align:center;margin-top:14px;color:#007d75;font-weight:700}
+
+#backup-modal-bg{margin:auto auto 0;border:none;padding:0;width:min(100%,440px);max-width:100%;max-height:95dvh;overflow:auto;background:white;position:fixed;border-radius:24px 24px 0 0;display:block;overscroll-behavior:contain}
+#backup-modal-bg:not([open]){display:none}
+#backup-modal-bg::backdrop{background:#10262c66;backdrop-filter:blur(1.5px)}
+#backup-modal-bg article{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+#backup-modal-bg button:not(.close21){width:100%;font-family:inherit;cursor:pointer;min-height:44px}
+#backup-modal-bg :is(.choice,.old,.step):not(.primary){background:white;color:#233839;text-align:left}
+#backup-modal-bg .choice{text-align:left}
+#backup-modal-bg .close21{padding:0;height:32px;cursor:pointer}
+#backup-modal-bg .back{background:transparent;margin-top:6px}
+#backup-modal-bg .old{border-radius:0;padding-bottom:0;margin-top:16px;font-size:14px}
+#backup-modal-bg .step{font-size:14px}
+#backup-modal-bg .go{font-size:15px}
+#backup-modal-bg :is(button,input):disabled{cursor:default;opacity:.65}
+#backup-modal-bg button:focus-visible{outline:2px solid #006a62;outline-offset:2px}
+#backup-modal-bg #btn-import-data{background:#e6f7f5;color:#00665e;margin-top:10px}
+#backup-modal-bg :is(#msg21,#reportD){white-space:pre-line;overflow-wrap:anywhere;color:#00665e;font-size:13px}
+#backup-modal-bg :is(#msg21,#reportD)[data-state=warn]{color:#a33922}
+#backup-modal-bg p:empty{display:none}
+@media(min-width:650px){#backup-modal-bg{margin:auto;border-radius:24px}}
+@media(max-width:355px){#backup-modal-bg article{padding-inline:12px}#backup-modal-bg .choice{padding-inline:8px;gap:8px}#backup-modal-bg small{font-size:11px}}
 </style></head>
 <body>
 <div id="pg-home" class="page with-nav">
@@ -1035,7 +1081,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7"></span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=home20">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7"></span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=backup21">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1323,13 +1369,30 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 <button type="button" id="backList13">一覧へ</button>
 </form>
 </dialog>
-<div id="backup-modal-bg" class="modal-bg hidden">
-  <div class="modal">
-    <h2>バックアップ管理</h2>
-    <p class="modal-copy">旧版を使った端末・ブラウザごとに保存してください。ファイルは外部送信されません。</p><button class="modal-opt" id="saveOldD" onclick="backupD()"><strong>① 旧版を画像ごと保存</strong><span>この端末の旧版を読み取り専用で開きます</span></button><section id="verifyD"><label for="backup-import-input"><b>② 保存したファイルを照合</b></label><input type="file" id="backup-import-input" accept=".json,application/json"><p id="reportD" role="status" aria-live="polite">①で保存したJSONを選ぶと、自動で照合します。</p><button type="button" id="btn-import-data">選択したファイルを再照合</button></section><p class="modal-copy">①のファイルがある場合は②から開始できます。</p><button type="button" id="run7" disabled onclick="apply7()">③ 旧版の記録を試用版に取り込む</button><button id="switch7" hidden type="button" onclick="apply7(true)"></button><p class="modal-copy" id="summary7"></p><button class="modal-opt" id="btn-export-data"><strong>試用版を別途保存</strong><span>現在の記録・あとで調べる・暗記項目・画像を保存</span></button><button class="modal-cancel" id="btn-backup-close">閉じる</button>
-  </div>
-</div>
-
+<dialog id="backup-modal-bg" aria-labelledby="title21">
+<article><header><span id="title21">バックアップ</span><button class="close21" aria-label="閉じる" id="btn-backup-close">×</button></header>
+<div id="main21">
+<button class="choice primary" id="btn-export-data"><em><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></em><span><strong>今の記録を保存</strong><small>学習記録や画像をまとめて保存</small></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="choice" id="pick21"><em><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></em><span><strong>ファイルから取り込む</strong><small>内容を確認してから復元</small></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<input hidden type="file" id="file21" accept=".json,application/json">
+<button class="old" id="legacy21"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>旧版から移行する<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="old" id="history21" hidden><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>復元前の記録に戻す<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<p>ファイルは外部に送信されません。</p></div>
+<div id="preview21" hidden><div class="box" id="counts21"></div>
+<p>今の記録はこのブラウザに残し、保存時点の状態に戻します。</p>
+<button class="go" id="apply21">この内容で復元する</button>
+<button class="back" onclick="page21()">キャンセル</button></div>
+<div id="versions21" hidden>切り替えても、今の記録はこのブラウザに残ります。<div id="list21"></div><button class="back" onclick="page21()">バックアップに戻る</button></div>
+<div id="old21" hidden><div id="steps21">旧版を使った端末・ブラウザで操作してください。
+<button class="step" id="saveOldD" onclick="backupD()"><span>1</span>旧版の記録を画像ごと保存<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="step" id="chooseOld21"><span>2</span>保存したファイルを選んで照合<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<input hidden type="file" id="backup-import-input" accept=".json,application/json">
+<p>保存済みの場合は、手順 2 から始められます。</p></div>
+<p id="reportD" role="status"></p><button id="btn-import-data" hidden>選択したファイルを再照合</button>
+<p id="summary7"></p><button id="run7" class="go" disabled onclick="apply7()">照合後に取り込む</button>
+<button id="switch7" hidden onclick="apply7(true)"></button>
+<button class="back" onclick="page21()">バックアップに戻る</button></div>
+<p role="status" id="msg21"></p></article></dialog>
 <div id="confirm-modal-bg" class="modal-bg hidden">
   <div class="modal">
     <h2 id="confirm-title">確認</h2>
@@ -1799,7 +1862,7 @@ async function exportBackup() {
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   downloadBlob(`${DB_NAME}-${localDateKey().replace(/-/g, "")}.json`, blob);
-  closeOverlay("backup-modal-bg");
+  pending21=null; $("backup-modal-bg").close();
   showToast("バックアップを書き出しました。", "success");
 }
 
@@ -3071,12 +3134,12 @@ async function handleRating(rating) {
 }
 
 function openBackupModal() {
-  openOverlay("backup-modal-bg");
+  page21(); $("backup-modal-bg").showModal();
 }
 
 function closeBackupModal() {
   if(busyD)return;
-  closeOverlay("backup-modal-bg");
+  pending21=null; $("backup-modal-bg").close();
 }
 
 function updateMemoRendered() {
@@ -3639,14 +3702,14 @@ function wireEvents() {
   });
 
   $("btn-export-data")?.addEventListener("click", () => {
-    void exportBackup();
+    void job21(exportBackup);
   });
   $("btn-import-data")?.addEventListener("click", () => {
     void handleImportSelection();
   });
   $("btn-backup-close")?.addEventListener("click", closeBackupModal);
   $("backup-modal-bg")?.addEventListener("click", (event) => {
-    if (event.target === $("backup-modal-bg")) closeBackupModal();
+    if (event.target === $("backup-modal-bg") && !event.target.contains(document.elementFromPoint(event.clientX,event.clientY)?.closest("article"))) closeBackupModal();
   });
   $("backup-import-input")?.addEventListener("change", (event) => {
     void handleImportSelection(event);
@@ -3673,7 +3736,7 @@ function showFatalError(error) {
 
 async function init() {
   try {
-    await Database.init();await init7();
+    await Database.init();await root21();await init7();
     await loadProgressState();
     const legacyImportResult = null;
     QUESTIONS = await loadQuestions();
@@ -4132,6 +4195,10 @@ function describe7(s){
  return '解答 '+Object.keys(s.progress.perQ||{}).length+'問 ・ メモ '+s.memos.length+'件 ・ 画像 '+s.assets.length+'枚'
 }
 function paint7(){
+ $('steps21').hidden=!!route7
+ $('chooseOld21').disabled=busyD
+ $('btn-import-data').hidden=!!route7||!!verified7||busyD||!$('backup-import-input').files.length
+ $('run7').textContent=verified7?'③ 旧版の記録を取り込む':'照合後に取り込む'
  const ready=!!route7
  $('switch7').hidden=!ready
  $('run7').disabled=ready||!verified7||busyD
@@ -4139,7 +4206,7 @@ function paint7(){
  $('switch7').disabled=busyD
  $('switch7').textContent=route7?.active?'取り込み前の試用版に戻す':'取り込み済みの記録に戻る'
  $('state7').textContent=ready?(route7.active?'取り込み済み':'取り込み前を表示中'):''
- $('summary7').textContent=ready?('取り込み時　'+route7.info+'。切り替え後も両方の記録は残ります。'):'照合後、③でこのブラウザに反映します。同じ問題の成績は新しい方を優先。メモと画像は両方を残します。'
+ $('summary7').textContent=ready?('取り込み時　'+route7.info+'。切り替え後も両方の記録は残ります。'):(verified7?'同じ問題の成績は新しい方を優先し、メモと画像は両方残します。':'')
 }
 function open7(name,create=false){
  if(!name.startsWith(DB_NAME+'-copy-'))throw Error('保存先が一致しません')
@@ -4441,7 +4508,7 @@ async function serializeIdeas12(items){
  for(const item of items)out.push({...item,photos:await Promise.all(item.photos.map(blobToDataUrl))})
  return {schema:'rad-candidates-v1',source:OLD_D,items:out}
 }
-async function restoreIdeas12(p){
+async function restoreIdeas12(p,decodeOnly=false){
  const payload=p.candidates12||p
  if(payload.source!==OLD_D||payload.schema!=='rad-candidates-v1'||!Array.isArray(payload.items))throw Error('同じ試験のあとで調べる保存ファイルを選択してください')
  const incoming=[]
@@ -4454,6 +4521,7 @@ async function restoreIdeas12(p){
   }
   incoming.push({...r,photos})
  }
+ if(decodeOnly)return incoming
  const existing=await candidateStore12(),known=new Set((await serializeIdeas12(existing)).items.map(r=>JSON.stringify({...r,id:''})))
  let count=0
  await candidateStore12(now=>{
@@ -4583,21 +4651,23 @@ async function archive13(rows){
  for(const x of rows)items.push({...x,photos:await Promise.all(x.photos.map(blobToDataUrl))})
  return {schema:'rad-personal-v1',source:OLD_D,items}
 }
-async function recover13(input){
+async function recover13(input,decodeOnly=false){
  const p=input.personal13||input
  if(p.schema!=='rad-personal-v1'||p.source!==OLD_D||!Array.isArray(p.items))throw Error('同じ試験の暗記項目のバックアップを選んでください。')
  const sig=r=>JSON.stringify([r.front,r.back,r.tags,r.origin,r.photos])
- const known=new Set((await archive13(await load13())).items.map(sig)),added=[]
+ const known=new Set(decodeOnly?[]:(await archive13(await load13())).items.map(sig)),added=[]
  for(const r of p.items){
   if(!r||!['id','front','back','tags','origin'].every(k=>typeof r[k]==='string')||!/^[-a-z0-9]+$/i.test(r.id)||!r.front.trim()||!Array.isArray(r.photos)||(!r.back.trim()&&!r.photos.length))throw Error('復元ファイルの内容を確認してください。')
-  if(known.has(sig(r)))continue
+  if(!decodeOnly&&known.has(sig(r)))continue
   const photos=[]
   for(const data of r.photos){
    if(typeof data!=='string'||!/^data:image\/(png|jpeg|webp|gif);base64,/.test(data))throw Error('画像形式を確認してください')
    const blob=await dataUrlToBlob(data);await decode12(blob);photos.push(blob)
   }
+  if(decodeOnly){added.push({...r,photos});continue}
   known.add(sig(r));added.push({id:r.id,front:r.front,back:r.back,tags:r.tags,origin:r.origin,updated:Date.now(),photos,exported:0})
  }
+ if(decodeOnly)return added
  await load13(now=>{const ids=new Set(now.map(n=>n.id));for(const x of added){if(ids.has(x.id))x.id=id12();ids.add(x.id)}return added})
  return added.length
 }
@@ -4728,5 +4798,173 @@ function openPersonal13(){
  dialog.showModal();msg('')
  list().catch(fail)
 }
+
+// Restore into an independent database. Only the original database owns the directory.
+const directoryKey21='backup-directory-v1'
+let directoryDB21,directory21,pending21=null
+async function root21(){
+ directoryDB21=Database.db
+ directory21=await Database.getKey(directoryKey21)
+ const name=directory21?.current
+ if(name&&name!==DB_NAME){
+  try{Database.db=await open7(name)}
+  catch(e){showToast('復元先を開けないため元の記録を表示しています。','warn',7000)}
+ }
+}
+function publish21(name){
+ return new Promise((resolve,reject)=>{
+  const tx=directoryDB21.transaction('keyval','readwrite'),store=tx.objectStore('keyval'),get=store.get(directoryKey21)
+  tx.onabort=()=>reject(tx.error||Error('別のタブで復元されました。ページを再読み込みしてください。'))
+  tx.oncomplete=resolve
+  get.onsuccess=()=>{
+   if(!equal7(get.result?.value||null,directory21)){tx.abort();return}
+   const history=(directory21?.history||[]).filter(x=>x.name!==name&&x.name!==base7.name)
+   history.unshift({name:base7.name,at:Date.now(),count:Object.keys(progressState.perQ).length})
+   store.put({key:directoryKey21,value:{current:name,history}})
+  }
+ })
+}
+function page21(view='main21'){
+ if(busyD)return
+ const pages={main21:'バックアップ',preview21:'取り込み内容の確認',old21:'旧版から移行',versions21:'記録の切り替え'}
+ for(const id of Object.keys(pages))$(id).hidden=id!==view
+ $('title21').textContent=pages[view]
+ $('history21').hidden=!directory21?.history.length
+ $('msg21').textContent=''
+ $('backup-modal-bg').scrollTop=0
+ if(view!=='preview21')pending21=null
+ if(view==='old21'){
+  verified7=null;$('backup-import-input').value='';$('reportD').textContent='';paint7()
+ }
+ if($('backup-modal-bg').open)$('btn-backup-close').focus({preventScroll:true})
+}
+async function job21(task){
+ if(busyD)return
+ busyD=true
+ const box=$('msg21'),dialog=$('backup-modal-bg')
+ const enabled=[...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled)')]
+ enabled.forEach(el=>el.disabled=true)
+ box.dataset.state='working';box.textContent='処理中…'
+ try{
+  const result=await task()
+  if(result==='reload'){
+   box.textContent='記録を切り替えました。再読み込みします。'
+   location.reload();return
+  }
+  box.textContent=''
+  busyD=false
+  if(result==='preview')page21('preview21')
+ }catch(e){
+  busyD=false;box.dataset.state='warn'
+  box.textContent=e.name==='QuotaExceededError'?'空き容量が不足しています。記録は変更していません。':e instanceof SyntaxError||e instanceof TypeError?'ファイルの形式を確認してください。':e.message
+  box.scrollIntoView({block:'nearest'})
+ }finally{if(!busyD)enabled.forEach(el=>el.disabled=false)}
+}
+function require21(ok){
+ if(!ok)throw Error('記録の形式が正しくありません。保存した一括バックアップを選んでください。')
+}
+function validate21(p){
+ const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)
+ const rows=v=>Array.isArray(v)&&v.every(obj)
+ const ids=v=>Array.isArray(v)&&v.every(x=>typeof x==='string')
+ if(p?.source===OLD_D&&p.schema==='rad-quiz-backup-v1')throw Error('旧版のファイルです。「旧版から移行する」を選んでください。')
+ require21(p?.schema===BACKUP_SCHEMA)
+ if(p.source!==DB_NAME)throw Error('試験が異なります。'+exam12+'のファイルを選んでください。')
+ const s=p.progress,w=s?.weekD
+ require21(!JSON.stringify([s,p.srs]).includes("<"))
+ require21(Number.isFinite(p.exportedAt)&&Number.isFinite(new Date(p.exportedAt).getTime())&&obj(s)&&obj(s.perQ)&&Object.values(s.perQ).every(obj)&&rows(s.sessions)&&rows(s.savedSessions)&&rows(s.eventsD??[])&&!s.saved)
+ require21(s.sessions.every(x=>[x.total,x.pct,x.correct].every(Number.isFinite))&&s.savedSessions.every(x=>Number.isInteger(x.index)&&x.index>=0))
+ require21(s.savedSessions.every(r=>ids(r.questionIds))&&(!w||(obj(w)&&typeof w.date==='string'&&ids(w.ids)&&ids(w.done)&&(!w.history||rows(w.history)&&w.history.every(x=>ids(x.ids))))))
+ for(const group of [p.memos,p.srs,p.assets,p.personal13?.items,p.candidates12?.items]){
+  require21(rows(group)&&group.every(x=>typeof x.id==='string'&&x.id.length)&&group.length===new Set(group.map(x=>x.id)).size)
+ }
+ require21(p.memos.every(m=>typeof m.text==='string'&&ids(m.imageIds??[]))&&p.assets.every(x=>typeof x.dataUrl==='string'))
+ require21(p.personal13.items.every(x=>Number.isFinite(x.updated)))
+}
+async function preview21(file){
+ const p=JSON.parse((await file.text()).replace(/^\uFEFF/,''),(k,v)=>{
+  require21(!['__proto__','prototype','constructor'].includes(k));return v
+ })
+ validate21(p)
+ await checkD(p,(n,total)=>$('msg21').textContent='画像を確認中　'+n+' / '+total)
+ const assets=[]
+ for(const {dataUrl,...meta} of p.assets)assets.push({...meta,blob:await dataUrlToBlob(dataUrl)})
+ const ideas=await restoreIdeas12(p,true),cards=await recover13(p,true)
+ pending21={state:{memos:p.memos,progress:p.progress,srs:p.srs,assets},ideas,cards}
+ const box=$('counts21'),title=document.createElement('strong')
+ title.textContent=exam12+'　過去問集';box.replaceChildren(title)
+ const photos=assets.length+[...ideas,...cards].reduce((n,r)=>n+r.photos.length,0)
+ for(const [key,value] of [['保存日時',new Date(p.exportedAt).toLocaleString('ja-JP')],['解答済み・復習記録',Object.keys(p.progress.perQ).length+'問・'+p.srs.length+'件'],['メモ・画像',p.memos.length+'件・'+photos+'枚'],['あとで調べる・暗記項目',ideas.length+'件・'+cards.length+'件']]){
+  const row=document.createElement('div'),b=document.createElement('b')
+  row.className='line';b.textContent=value;row.append(key,b);box.append(row)
+ }
+ return 'preview'
+}
+async function restore21(){
+ const {state,ideas,cards}=pending21
+ const name=DB_NAME+'-copy-'+crypto.randomUUID()
+ const db=await open7(name,true)
+ let published=false
+ try{
+  await write7(db,state)
+  const entries=[]
+  for(const [prefix,items] of [[prefix12,ideas],[prefix13,cards]])for(const value of items)entries.push({key:prefix+value.id,value})
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction('keyval','readwrite'),os=tx.objectStore('keyval')
+   tx.onabort=()=>reject(tx.error||Error('保存できませんでした。'));tx.oncomplete=resolve
+   for(const entry of entries)os.add(entry)
+  })
+  await verify7(state,await read7(db))
+  const saved=await new Promise((resolve,reject)=>{
+   const req=db.transaction('keyval').objectStore('keyval').getAll()
+   req.onsuccess=()=>resolve(new Map(req.result.map(x=>[x.key,x.value])));req.onerror=()=>reject(req.error)
+  })
+  for(const {key,value} of entries){
+   const item=saved.get(key)
+   require21(item&&equal7(item,value))
+   for(const [i,photo] of value.photos.entries())require21(await digest7(photo)===await digest7(item.photos[i]))
+  }
+  await publish21(name);published=true
+  return 'reload'
+ }finally{db.close();if(!published)indexedDB.deleteDatabase(name)}
+}
+function versions21(){
+ page21('versions21')
+ const list=$('list21');list.replaceChildren()
+ for(const {name,at,count} of directory21.history){
+  const b=document.createElement('button')
+  b.className='step';b.textContent=new Date(at).toLocaleString('ja-JP')+'　解答 '+count+'問'
+  b.onclick=()=>{
+   if(!confirm('この時点で退避した記録に切り替えますか？ 今の記録も残ります。'))return
+   job21(async()=>{
+    const db=name===DB_NAME?directoryDB21:await open7(name)
+    try{
+     await signatures7(await read7(db))
+     const route=await new Promise((resolve,reject)=>{
+      const req=db.transaction('keyval').objectStore('keyval').get(MIG_KEY)
+      req.onsuccess=()=>resolve(req.result?.value);req.onerror=()=>reject(req.error)
+     })
+     if(route?.active){
+      const copy=await open7(route.name)
+      try{await signatures7(await read7(copy))}finally{copy.close()}
+     }
+     await publish21(name);return 'reload'
+    }finally{if(db!==directoryDB21)db.close()}
+   })
+  }
+  list.append(b)
+ }
+}
+$('history21').onclick=versions21
+$('legacy21').onclick=()=>page21('old21')
+$('chooseOld21').onclick=()=>$('backup-import-input').click()
+$('pick21').onclick=()=>$('file21').click()
+$('file21').onchange=e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(file)job21(()=>preview21(file))
+}
+$('apply21').onclick=()=>job21(restore21)
+$('backup-modal-bg').oncancel=e=>{e.preventDefault();closeBackupModal()}
+
 </script></body>
 </html>
