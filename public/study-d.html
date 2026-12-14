@@ -1069,6 +1069,52 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 #backup-modal-bg p:empty{display:none}
 @media(min-width:650px){#backup-modal-bg{margin:auto;border-radius:24px}}
 @media(max-width:355px){#backup-modal-bg article{padding-inline:12px}#backup-modal-bg .choice{padding-inline:8px;gap:8px}#backup-modal-bg small{font-size:11px}}
+</style><style>
+#memo-area{margin-top:12px;border-radius:12px;font-size:14px;padding:13px;background:#fffbf1;border:1px solid #f2deb0;color:#303a40;line-height:1.75}
+#memo-area .mh,#memo-area .tools,#memo-area .opt,#memo-area .lab{display:flex;align-items:center;gap:7px}
+#memo-area .mh{justify-content:space-between;color:#805611;font-weight:bold;font-size:14px}
+#memo-area .mini{color:#00776f;font-weight:600;font-size:13px;display:flex;align-items:center;gap:4px}
+#memo-area .entry{margin-top:12px;border-radius:10px;border:1px solid #e9e0ca;padding:12px;background:white}
+#memo-area .editing{border-color:#14a398;box-shadow:0 0 0 2px #0e9e9210}
+#memo-area blockquote{margin:0 0 12px;border-left:3px solid #dda532;padding:6px 9px;color:#645134;background:#fff8e6;font-size:13px;line-height:1.65}
+#memo-area .tools{justify-content:space-between;padding-top:7px;margin-top:21px;border-top:1px solid #e7eded;position:relative}
+#memo-area .tools>button{width:38px;height:34px;display:grid;place-items:center;color:#47605e;font-size:18px;font-weight:bold}
+#memo-area .tools button[aria-expanded="true"]{color:#007d75;background:#def5ef;border-radius:9px;letter-spacing:1px}
+#memo-area .pop{position:absolute;right:0;bottom:42px;background:white;border:1px solid #e4ebea;padding:3px 11px;box-shadow:0 4px 22px #1a353527;border-radius:12px;font-size:13px;font-weight:bold}
+#memo-area .opt{height:42px;gap:9px}
+#memo-area .opt svg{color:#008477}
+#memo-area .opt+.opt{border-top:1px solid #edf1ef}
+#memo-area .saved{font-size:11px;text-align:right;margin-top:6px;color:#67716d}
+#memo-area .cursor{border-right:2px solid #00857e}
+#memo-area b{color:#006e68}
+
+#memo-area button{background:none;padding:0;cursor:pointer}
+#memo-area .mini{min-height:34px;padding-inline:6px}
+#memo-area .entry{line-height:1.75;margin-top:8px}
+#memo-area .tools{gap:0;margin-top:8px;padding-top:5px}
+#memo-area .tools>button{width:19%;height:40px;min-width:0;border-radius:9px}
+#memo-area .tools>button:hover,#memo-area .tools>button:focus-visible{background:#e0f6f1;color:#007d75}
+#memo-area .pop{bottom:48px;z-index:5}
+#memo-area .opt{width:100%;font-size:14px;color:#354445;background:white}
+#memo-area .editing{padding:10px 8px 4px}
+#memo-area textarea{display:block;resize:vertical;min-height:146px;max-height:48dvh;padding:3px 4px;width:100%;font:inherit;font-size:16px;border:none;outline:none;line-height:1.7;color:#263838;background:white}
+#memo-area .memo-img-del{background:#ae3153}
+#memo-area:not(.writing23) .memo-img-del,#memo-imgs:empty,#memo-status:empty{display:none}
+#memo-area .saved{font-size:12px}
+#memo-area .read23{font-weight:500;font-size:12px}
+#memo-area .fold23{display:block;margin:6px auto 0;padding:6px;color:#06746c;font-size:13px;font-weight:bold}
+#memo-area .closed23{max-height:24em;overflow:hidden}
+.rich23{overflow-wrap:anywhere;white-space:pre-wrap}
+.rich23 a{color:#00766b;text-decoration:underline}
+.rich23 .grid23{overflow:auto;margin:8px 0;white-space:normal}
+.rich23 table{border-collapse:collapse;font-size:13px;min-width:100%}
+.rich23 td,.rich23 th{padding:5px 8px;min-width:6em;border:1px solid #d6e4e2;text-align:left}
+.rich23 th{background:#edf8f6}
+.rich23 ul,.rich23 ol{padding-left:1.55em;margin:4px 0}
+.rich23 blockquote{border-left:3px solid #dda532;padding:6px 9px;background:#fff8e6}
+#quotes23{max-height:78dvh;overflow:auto}
+#quotes23 button{display:block;width:100%;line-height:1.65;font-size:14px;text-align:left;background:#eff8f6;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#quotes23 button:last-child{text-align:center;background:white}
 </style></head>
 <body>
 <div id="pg-home" class="page with-nav">
@@ -1081,7 +1127,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7"></span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=confidence22">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7"></span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=memo23">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1155,25 +1201,22 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
         </div>
 
         <div id="memo-area" class="memo-box hidden">
-          <div class="memo-header">
-            <span class="memo-label">学習メモ</span>
-            <span id="memo-status" class="memo-status"></span>
-          </div>
-          <div class="template-row">
-            <button class="template-chip" data-template="full">テンプレート</button>
-            <button class="template-chip" data-template="diff">鑑別</button>
-            <button class="template-chip" data-template="trap">ひっかけ</button>
-            <button class="template-chip" data-template="memory">覚え方</button>
-            <button class="template-chip" data-template="next">次回確認点</button>
-          </div>
-          <div id="memo-rendered" class="memo-rendered hidden" title="タップして編集"></div>
-          <textarea id="memo-text" class="memo-textarea hidden" placeholder="学習メモを記入してください..."></textarea>
-          <div class="row12"><button class="act12" onclick="openIdeas12(sessionState.questions[sessionState.index].id)">あとで調べる</button></div><div id="memo-imgs" class="memo-imgs"></div>
-          <div class="memo-actions">
-            <label class="memo-add-btn">画像追加<input type="file" id="memo-file-input" accept="image/*" multiple></label>
-            <span class="memo-hint">Ctrl+V / 貼り付けでも追加できます</span>
-          </div>
-        </div>
+ <div class="mh"><span class="lab"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM3 7h4M3 12h4M3 17h4M10 8h5M10 12h5"/></svg>学習メモ</span>
+ <span id="hint23" hidden class="read23">メモあり・回答後に表示</span>
+ <button class="mini" id="edit23"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4l4 4L8 20l-5 1zM13 7l4 4"/></svg>編集</button><button class="mini" id="done23" hidden>完了</button></div>
+ <div id="body23">
+ <div id="memo-rendered" class="memo-rendered entry rich23" tabindex="0" aria-label="学習メモを編集"></div>
+ <button id="fold23" class="fold23" hidden>もっと見る</button>
+ <div class="entry editing" id="editor23" hidden>
+ <textarea aria-label="学習メモ" id="memo-text" rows="5" placeholder="気づいたことを自由に記入…"></textarea>
+ <div class="tools">
+ <button type="button" id="paste23" aria-label="貼り付け" title="貼り付け" ><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6M9 16h4"/></svg></button><button type="button" id="quote23" aria-label="問題文・選択肢を引用" title="問題文・選択肢を引用" ><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6v6c0 4-2 6-6 7l3-6H4zM14 6h6v6c0 4-2 6-6 7l3-6h-3z"/></svg></button><button type="button" id="image23" aria-label="画像を追加" title="画像を追加" ><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 17l5-5 4 4 5-6 4 5M9 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></button><button type="button" id="bold23" aria-label="太字" title="太字" >B</button><button type="button" id="more23" aria-label="その他" title="その他" aria-expanded="false" aria-controls="pop23">•••</button>
+ <div class="pop" id="pop23" hidden><button class="opt" id="anki23"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h16v13H3zM6 4h15v13M7 11h8M7 15h5"/></svg>Ankiに登録</button><button class="opt" id="later23"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2"/></svg>あとで調べる</button></div>
+ </div></div>
+ <input type="file" hidden id="memo-file-input" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp" multiple>
+ <div id="memo-imgs" class="memo-imgs"></div><div class="saved" id="memo-status" role="status"></div>
+ </div></div>
+
       </div>
 
       <div class="quiz-footer">
@@ -1317,6 +1360,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   </div>
 </div>
 
+<dialog id="quotes23" aria-label="引用する内容を選択"></dialog>
 <dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><div id="actions12" class="row12" hidden><button class="act12" onclick="openIdeas12()">あとで調べる</button><button class="act12" onclick="openPersonal13()">Anki</button></div><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off"><div id="listD"></div><button id="playD"></button></dialog>
 <dialog id="newsDialogD" aria-labelledby="newsHead10"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="newsHead10">最新テーマ</h3><div class="row12" id="toolbar12"><button class="act12" onclick="openIdeas12()">あとで調べる</button></div><div id="nav10"></div><div id="body10"></div><div id="related10">関連する過去問を探す<div id="tagsD"></div></div></dialog>
 <dialog id="dialog9"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><div class="week-summary9" id="recap9"></div><button class="btn btn-primary" id="again9">もう一度解く</button></dialog>
@@ -1419,13 +1463,7 @@ const BACKUP_SCHEMA = "rad-d-preview-v1";
 const LEGACY_MEMO_MIGRATION_KEY = "legacy-memo-migration-v1";
 const LEGACY_MEMOS = Array.isArray(window.__LEGACY_MEMOS__) ? window.__LEGACY_MEMOS__ : [];
 const MAX_SESSIONS = 50;
-const TEMPLATE_INSERTIONS = {
-  full: "鑑別:\nひっかけ:\n覚え方:\n次回確認点:\n",
-  diff: "鑑別:\n",
-  trap: "ひっかけ:\n",
-  memory: "覚え方:\n",
-  next: "次回確認点:\n"
-};
+
 const CAT_ORDER = [
   "医学物理学",
   "放射線生物学",
@@ -2687,6 +2725,7 @@ async function ensureMemoSaved(showStatus = false) {
   clearTimeout(memoSaveTimer);
   memoSaveTimer = null;
   if (!sessionState || !currentMemo.id) return;
+  if(pendingMedia23)await pendingMedia23;
   await saveMemoNow(showStatus);
 }
 
@@ -2770,7 +2809,7 @@ async function renderQuestion() {
       feedback.className = "feedback fb-ng";
       feedback.textContent = `✗ 不正解 — 正解: ${correctChoices.join(", ")}`;
     }
-    feedback.classList.remove("hidden");
+    feedback.classList.toggle("hidden",!!sessionState.notesView23&&!recordForQuestion(question));
     if (question.explanation.trim()) {
       $("exp-text").textContent = question.explanation;
       expArea.classList.remove("hidden");
@@ -2783,14 +2822,18 @@ async function renderQuestion() {
   }
 
   hide("srs-rating-area");
+  hide("btn-next");$("btn-submit").disabled=true;
+  const seq23=++renderId23
+  hide("memo-area");cleanupCurrentMemoUrls();currentMemo=blankMemo("")
+  const stored23=await Database.getRecord("memos",question.id)
+  if(seq23!==renderId23||sessionState?.questions[sessionState.index]!==question)return
+  $('body23').hidden=$('edit23').hidden=!done
+  $('done23').hidden=true;$('hint23').hidden=done
   if(done){
-    show("memo-area");
-    await renderMemo(question.id);
-  } else {
-    cleanupCurrentMemoUrls();
-    currentMemo = blankMemo("");
-    hide("memo-area");
-  }
+    await renderMemo(question.id,stored23,seq23)
+    if(seq23!==renderId23)return
+    show('memo-area')
+  }else if(stored23?.text?.trim()||stored23?.imageIds?.length)show('memo-area')
 
   const prev = $("btn-prev");
   const submit = $("btn-submit");
@@ -2802,7 +2845,7 @@ async function renderQuestion() {
     hide("btn-submit");
     {
       show("btn-next");
-      next.textContent = index < total - 1 ? "次へ →" : sessionState.mode === "view" ? "← 検索に戻る" : "結果を見る";
+      next.textContent = index < total - 1 ? "次へ →" : sessionState.notesView23 ? "← ノートに戻る" : sessionState.mode === "view" ? "← 検索に戻る" : "結果を見る";
     }
   } else {
     show("btn-submit");
@@ -2869,6 +2912,7 @@ async function nextQuestion() {
     await renderQuestion();
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   } else if (sessionState.mode === "view") {
+    if(sessionState.notesView23)return backToNotes23();
     sessionState = null;
     showPage("pg-search");
   } else {
@@ -3142,37 +3186,188 @@ function closeBackupModal() {
   pending21=null; $("backup-modal-bg").close();
 }
 
-function updateMemoRendered() {
-  const rendered = $("memo-rendered");
-  const text = currentMemo.text || "";
-  if (!rendered) return;
-  if (!text.trim()) {
-    rendered.innerHTML = '<span class="memo-rendered-empty">学習メモを記入してください...</span>';
-    return;
+let renderId23=0,pendingMedia23=null
+// Render a small Markdown subset using text nodes only. Never mount clipboard HTML.
+function format23(root,text){
+ root.replaceChildren()
+ const add=(parent,tag)=>{const e=document.createElement(tag);parent.append(e);return e}
+ function inline(parent,s){
+  let last=0
+  for(const m of s.matchAll(/\*\*([^*\n]+)\*\*|https?:\/\/[^\s<>"\u3000-\u30ff\u4e00-\u9fff]+/gi)){
+   parent.append(s.slice(last,m.index))
+   if(m[1])add(parent,'b').textContent=m[1]
+   else{const a=add(parent,'a');a.href=m[0];a.textContent=m[0];a.target='_blank';a.rel='noopener noreferrer'}
+   last=m.index+m[0].length
   }
-  const escaped = escapeHtml(text);
-  rendered.innerHTML = escaped.replace(
-    /(https?:\/\/[^\s<>"\u3000-\u30ff\u4e00-\u9fff]+)/g,
-    '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
-  );
+  parent.append(s.slice(last))
+ }
+ const lines=text.replace(/\r\n?/g,'\n').split('\n')
+ const cells=s=>s.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim().replaceAll('&#124;','|'))
+ const list=/^\s*([-*+]|\d+\.)\s+(.+)/
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i],match=line.match(list)
+  if(line.includes('|')&&lines[i+1]?.includes('|')&&cells(lines[i+1]).every(c=>/^:?-{2,}:?$/.test(c))){
+   const wrap=add(root,'div');wrap.className='grid23'
+   const table=add(wrap,'table')
+   const row=(str,tag)=>{const tr=add(table,'tr');for(const cell of cells(str))inline(add(tr,tag),cell)}
+   row(line,'th');i++
+   while(lines[i+1]?.includes('|'))row(lines[++i],'td')
+  }else if(line.startsWith('> ')){
+   const block=add(root,'blockquote');inline(block,line.slice(2))
+   while(lines[i+1]?.startsWith('> ')){block.append('\n');inline(block,lines[++i].slice(2))}
+  }else if(match){
+   const ordered=match[1].endsWith('.'),ul=add(root,ordered?'ol':'ul')
+   if(ordered)ul.start=parseInt(match[1],10)
+   inline(add(ul,'li'),match[2])
+   let next
+   while((next=lines[i+1]?.match(list))&&ordered===next[1].endsWith('.')){inline(add(ul,'li'),next[2]);i++}
+  }else{
+   const div=add(root,'div')
+   if(!line) add(div,'br')
+   else if(/^#{1,6} /.test(line))inline(add(div,'b'),line.replace(/^#+ /,''))
+   else inline(div,line)
+  }
+ }
 }
-
-function enterMemoEdit() {
-  const rendered = $("memo-rendered");
-  const textarea = $("memo-text");
-  if (!rendered || !textarea) return;
-  rendered.classList.add("hidden");
-  textarea.classList.remove("hidden");
-  textarea.focus();
+// Read only inert markup and convert it to portable text for existing backups.
+function clipboard23(html,plain){
+ if(!html)return plain
+ const t=document.createElement('template');t.innerHTML=html
+ function read(n){
+  if(n.nodeType===3)return n.nodeValue
+  if(n.nodeType!==1&&n.nodeType!==11)return ''
+  const tag=n.localName
+  if(['style','script','svg','iframe','object','template','noscript','button'].includes(tag))return ''
+  if(tag==='br')return '\n'
+  if(tag==='table'){
+   const rows=[...n.rows].map(r=>[...r.cells].map(c=>read(c).trim().replace(/\n+/g,' ').replaceAll('|','&#124;')))
+   if(!rows.length)return ''
+   rows.splice(1,0,rows[0].map(()=>'---'))
+   return '\n'+rows.map(row=>'| '+row.join(' | ')+' |').join('\n')+'\n'
+  }
+  const s=[...n.childNodes].map(read).join('')
+  if(tag==='b'||tag==='strong')return s.trim()?'**'+s.trim()+'**':s
+  if(tag==='li')return (n.parentElement?.localName==='ol'?([...n.parentElement.children].indexOf(n)+1)+'. ':'- ')+s.trim()+'\n'
+  if(tag==='blockquote')return s.trim().replace(/^/gm,'> ')+'\n'
+  if(/^h[1-6]$/.test(tag))return '**'+s.trim()+'**\n'
+  if(tag==='a'){const u=n.getAttribute('href');if(/^https?:\/\//i.test(u)&&u!==s)return s+' '+u}
+  return ['div','p','section','article','pre','ul','ol'].includes(tag)?s.trimEnd()+'\n':s
+ }
+ const result=read(t.content).trim().replace(/\n{3,}/g,'\n\n')||plain
+ return result.endsWith('|')?result+'\n':result
 }
-
-function exitMemoEdit() {
-  const rendered = $("memo-rendered");
-  const textarea = $("memo-text");
-  if (!rendered || !textarea) return;
-  textarea.classList.add("hidden");
-  rendered.classList.remove("hidden");
-  updateMemoRendered();
+function menu23(open=false){
+ $('pop23').hidden=!open;$('more23').setAttribute('aria-expanded',String(open))
+}
+function enterMemoEdit(){
+ if(!currentMemo.id)return
+ $('memo-area').classList.add('writing23')
+ $('editor23').hidden=$('done23').hidden=false
+ $('fold23').hidden=$('edit23').hidden=$('memo-rendered').hidden=true
+ const el=$('memo-text');el.focus();el.setSelectionRange(el.value.length,el.value.length);el.scrollTop=el.scrollHeight
+}
+function exitMemoEdit(){
+ menu23()
+ $('memo-area').classList.remove('writing23')
+ $('editor23').hidden=$('done23').hidden=true
+ $('edit23').hidden=$('memo-rendered').hidden=false
+ const box=$('memo-rendered'),fold=$('fold23')
+ box.classList.remove('closed23')
+ if(currentMemo.text.trim())format23(box,currentMemo.text)
+ else box.innerHTML='<span class="memo-rendered-empty">タップしてメモを記入…</span>'
+ fold.hidden=true
+ const memo=currentMemo
+ requestAnimationFrame(()=>{
+  if(memo!==currentMemo||box.hidden)return
+  if(box.scrollHeight>parseFloat(getComputedStyle(box).fontSize)*24+2){
+   fold.hidden=false;fold.textContent='もっと見る';box.classList.add('closed23')
+  }
+ })
+}
+function insert23(text,block=false){
+ const el=$('memo-text'),a=el.selectionStart,b=el.selectionEnd
+ if(block)text=(a&&el.value[a-1]!=='\n'?'\n':'')+text+'\n'
+ el.setRangeText(text,a,b,'end');el.focus();el.dispatchEvent(new Event('input'))
+}
+function quote23(){
+ const q=sessionState.questions[sessionState.index],dialog=$('quotes23')
+ dialog.replaceChildren()
+ const h=document.createElement('h3');h.textContent='引用する内容を選択';dialog.append(h)
+ for(const [key,value] of [['問題文',q.text],...Object.entries(q.choices)]){
+  const b=document.createElement('button');b.textContent=key+'　'+value
+  b.onclick=()=>{dialog.close();insert23(b.textContent.replace(/^/gm,'> '),true)}
+  dialog.append(b)
+ }
+ const close=document.createElement('button');close.textContent='キャンセル';close.onclick=()=>dialog.close();dialog.append(close)
+ dialog.showModal()
+}
+function memoSeed23(){
+ const el=$('memo-text'),a=el.selectionStart,b=el.selectionEnd
+ return el.value.split('\n').map(line=>line.startsWith('> ')?' '.repeat(line.length):line).join('\n')
+ .slice(a===b?0:a,a===b?undefined:b).replace(/\*\*([^*]+)\*\*/g,'$1').replace(/^ +$/gm,'').trim()
+}
+async function paste23(){
+ const memo=currentMemo,el=$('memo-text')
+ el.focus()
+ try{
+  let html='',plain='',files=[]
+  if(navigator.clipboard?.read){
+   for(const item of await navigator.clipboard.read()){
+    if(item.types.includes('text/html'))html=await (await item.getType('text/html')).text()
+    if(item.types.includes('text/plain'))plain=await (await item.getType('text/plain')).text()
+    const img=item.types.find(x=>x.startsWith('image/'))
+    if(img)files.push(await item.getType(img))
+   }
+  }else plain=await navigator.clipboard.readText()
+  if(currentMemo!==memo||$('editor23').hidden)return
+  const text=clipboard23(html,plain)
+  if(text)insert23(text)
+  if(files.length)await images23(files)
+  else if(!text)throw Error()
+ }catch{showToast('入力欄を長押しして貼り付けるか、Ctrl / ⌘ + V を使ってください。','info',4500)}
+}
+function wire23(){
+ const el=$('memo-text'),box=$('memo-rendered')
+ $('edit23').onclick=enterMemoEdit
+ box.onclick=e=>{if(!e.target.closest('a')&&!window.getSelection()?.toString())enterMemoEdit()}
+ box.onkeydown=e=>{if(e.target===box&&e.key==='Enter')enterMemoEdit()}
+ $('fold23').onclick=()=>{$('fold23').textContent=box.classList.toggle('closed23')?'もっと見る':'折りたたむ'}
+ $('done23').onclick=async()=>{
+  const memo=currentMemo
+  try{await ensureMemoSaved(true);if(memo===currentMemo)exitMemoEdit()}catch{}
+ }
+ el.oninput=()=>{
+  currentMemo.text=el.value;currentMemo.dirty=true;$('memo-status').textContent='保存中…'
+  clearTimeout(memoSaveTimer);memoSaveTimer=setTimeout(()=>saveMemoNow(true).catch(()=>{}),500)
+ }
+ el.onblur=()=>saveMemoNow(true).catch(()=>{})
+ el.onpaste=e=>{
+  const d=e.clipboardData;if(!d)return
+  const files=[...d.files].filter(x=>x.type.startsWith('image/')),html=d.getData('text/html')
+  if(!files.length&&!html)return
+  const text=clipboard23(html,d.getData('text/plain'))
+  e.preventDefault();if(text)insert23(text)
+  if(files.length)images23(files)
+ }
+ $('paste23').onclick=paste23
+ $('quote23').onclick=quote23
+ $('image23').onclick=()=>$('memo-file-input').click()
+ $('memo-file-input').onchange=e=>{images23([...e.target.files]);e.target.value=''}
+ $('bold23').onclick=()=>{
+  const a=el.selectionStart,b=el.selectionEnd,s=el.value.slice(a,b)
+  if(a===b){el.focus();showToast('太字にしたい文字を選択してください。','info');return}
+  if(a>=2&&el.value.slice(a-2,a)==='**'&&el.value.slice(b,b+2)==='**'){
+   el.setSelectionRange(a-2,b+2);insert23(s);el.setSelectionRange(a-2,b-2)
+  }else if(/^\*\*[^*]+\*\*$/.test(s))insert23(s.slice(2,-2))
+  else{insert23(s.replace(/[^\n]+/g,x=>'**'+x+'**'));if(!s.includes('\n'))el.setSelectionRange(a+2,b+2)}
+ }
+ for(const b of document.querySelectorAll('#editor23 .tools>button'))b.onmousedown=e=>e.preventDefault()
+ $('more23').onclick=()=>menu23($('pop23').hidden)
+ document.addEventListener('click',e=>{if(!e.target.closest('#more23,#pop23'))menu23()})
+ $('editor23').onkeydown=e=>{if(e.key==='Escape')menu23()}
+ $('anki23').onclick=()=>{menu23();openPersonal13({id:currentMemo.id,text:memoSeed23()})}
+ $('later23').onclick=()=>{menu23();openIdeas12(currentMemo.id,memoSeed23())}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveMemoNow(false).catch(()=>{})})
 }
 
 async function loadMemoAssetImage(assetId) {
@@ -3189,9 +3384,7 @@ async function loadMemoAssetImage(assetId) {
   };
 }
 
-async function renderMemo(qid) {
-  cleanupCurrentMemoUrls();
-  const memoRecord = await Database.getRecord("memos", qid);
+async function renderMemo(qid,memoRecord,seq){
   const text = memoRecord && typeof memoRecord.text === "string" ? memoRecord.text : "";
   const imageIds = memoRecord && Array.isArray(memoRecord.imageIds) ? memoRecord.imageIds : [];
   const images = [];
@@ -3199,17 +3392,13 @@ async function renderMemo(qid) {
     const image = await loadMemoAssetImage(imageId);
     if (image) images.push(image);
   }
-  currentMemo = { id: qid, text, images };
-
-  const textarea = $("memo-text");
-  textarea.value = currentMemo.text;
-  textarea.classList.add("hidden");
-  $("memo-rendered").classList.remove("hidden");
-  updateMemoRendered();
-  renderMemoImages();
-  $("memo-status").textContent = memoRecord && memoRecord.updatedAt ? `保存 ${formatTimestamp(memoRecord.updatedAt)}` : "";
+  if(seq!==renderId23)return
+  currentMemo={id:qid,text,images,dirty:false}
+  $('memo-text').value=text
+  $('memo-status').textContent=''
+  exitMemoEdit()
+  renderMemoImages()
 }
-
 function renderMemoImages() {
   const wrap = $("memo-imgs");
   wrap.innerHTML = "";
@@ -3235,90 +3424,46 @@ function renderMemoImages() {
   });
 }
 
-function scheduleMemoSave() {
-  clearTimeout(memoSaveTimer);
-  memoSaveTimer = setTimeout(() => {
-    void saveMemoNow(true);
-  }, 900);
-}
-
-async function saveMemoNow(showStatus) {
-  if (!currentMemo.id) return;
-  currentMemo.text = $("memo-text").value;
-  updateMemoRendered();
-  const record = {
-    id: currentMemo.id,
-    text: currentMemo.text,
-    imageIds: currentMemo.images.map((image) => image.id),
-    updatedAt: Date.now()
-  };
-  if (!record.text.trim() && record.imageIds.length === 0) {
-    await Database.deleteRecord("memos", currentMemo.id);
-    if (showStatus) $("memo-status").textContent = "";
-    return;
+async function saveMemoNow(showStatus){
+ const memo=currentMemo
+ if(!memo.id||!memo.dirty)return
+ const record={id:memo.id,text:memo.text,imageIds:memo.images.map(i=>i.id),updatedAt:Date.now()}
+ try{
+  if(!record.text.trim()&&!record.imageIds.length)await Database.deleteRecord('memos',memo.id)
+  else await Database.putRecord('memos',record)
+  if(memo===currentMemo&&memo.text===record.text&&equal7(record.imageIds,memo.images.map(x=>x.id))){
+   memo.dirty=false;$('memo-status').textContent='✓ 自動保存済み'
   }
-  await Database.putRecord("memos", record);
-  if (showStatus) {
-    $("memo-status").textContent = "保存済み ✓";
-    setTimeout(() => {
-      if ($("memo-status").textContent === "保存済み ✓") {
-        $("memo-status").textContent = `保存 ${formatTimestamp(record.updatedAt)}`;
-      }
-    }, 1800);
-  } else {
-    $("memo-status").textContent = `保存 ${formatTimestamp(record.updatedAt)}`;
-  }
+ }catch(e){
+  if(memo===currentMemo)$('memo-status').textContent='保存できません。空き容量を確認してください。'
+  showToast('メモを保存できませんでした。','error');throw e
+ }
 }
-
-async function addMemoImage(file) {
-  if (!currentMemo.id) return;
-  const assetId = `${currentMemo.id}:${Date.now()}:${Math.random().toString(16).slice(2, 8)}`;
-  await Database.putRecord("memoAssets", {
-    id: assetId,
-    name: file.name || "memo-image",
-    type: file.type || "image/png",
-    createdAt: Date.now(),
-    blob: file
-  });
-  const url = URL.createObjectURL(file);
-  currentMemoUrls.push(url);
-  currentMemo.images.push({
-    id: assetId,
-    name: file.name || "memo-image",
-    mimeType: file.type || "image/png",
-    size: file.size || 0,
-    url
-  });
-  renderMemoImages();
-  await saveMemoNow(true);
-}
-
-async function deleteMemoImage(index) {
-  const target = currentMemo.images[index];
-  if (!target) return;
-  await Database.deleteRecord("memoAssets", target.id);
-  if (target.url && target.url.startsWith("blob:")) {
-    URL.revokeObjectURL(target.url);
+function images23(files){
+ const memo=currentMemo
+ if(!memo.id||!files.length)return
+ const job=(pendingMedia23||Promise.resolve()).then(async()=>{
+  for(const file of files){
+   if(!/^image\/(png|jpeg|webp|gif|avif|bmp|jpg)$/i.test(file.type))throw Error('PNG・JPEG・WebPなどの画像を選んでください。')
+   await decode12(file)
+   if(memo!==currentMemo)return
+   const id=memo.id+':'+crypto.randomUUID(),name=file.name||'memo-image'
+   await Database.putRecord('memoAssets',{id,name,type:file.type,createdAt:Date.now(),blob:file})
+   const url=URL.createObjectURL(file);currentMemoUrls.push(url)
+   memo.images.push({id,name,url});memo.dirty=true;renderMemoImages();await saveMemoNow(true)
   }
-  currentMemo.images.splice(index, 1);
-  renderMemoImages();
-  await saveMemoNow(true);
+ }).catch(e=>showToast('画像を追加できませんでした。'+e.message,'error'))
+ pendingMedia23=job
+ job.finally(()=>{if(job===pendingMedia23)pendingMedia23=null})
+ return job
 }
-
-function insertTemplate(kind) {
-  const snippet = TEMPLATE_INSERTIONS[kind];
-  if (!snippet) return;
-  if ($("memo-text").classList.contains("hidden")) {
-    enterMemoEdit();
-  }
-  const textarea = $("memo-text");
-  const start = textarea.selectionStart || textarea.value.length;
-  const end = textarea.selectionEnd || textarea.value.length;
-  const nextValue = textarea.value.slice(0, start) + snippet + textarea.value.slice(end);
-  textarea.value = nextValue;
-  textarea.selectionStart = textarea.selectionEnd = start + snippet.length;
-  currentMemo.text = textarea.value;
-  scheduleMemoSave();
+async function deleteMemoImage(index){
+ const memo=currentMemo,target=memo.images[index]
+ if(!target||!confirm('メモからこの画像を削除しますか？'))return
+ memo.images.splice(index,1);memo.dirty=true;renderMemoImages()
+ try{await saveMemoNow(true)}catch{memo.images.splice(index,0,target);renderMemoImages();return}
+ URL.revokeObjectURL(target.url)
+ await Database.deleteRecord('memoAssets',target.id)
 }
 
 async function appendWrongMemo(container, qid) {
@@ -3327,7 +3472,7 @@ async function appendWrongMemo(container, qid) {
   if (memoRecord.text) {
     const body = document.createElement("div");
     body.className = "wi-memo-text";
-    body.textContent = memoRecord.text;
+    body.classList.add("rich23");format23(body,memoRecord.text);
     container.appendChild(body);
   }
   if (Array.isArray(memoRecord.imageIds) && memoRecord.imageIds.length) {
@@ -3438,8 +3583,8 @@ function renderSearchResults(questionResults, memoResults, term) {
   output.appendChild(memoSection);
 }
 
-async function viewQuestion(year, num) {
-  const question = QUESTION_MAP.get(`${year}-${num}`);
+async function viewQuestion(year, num, fromNotes23=null) {
+  const question = fromNotes23 || QUESTION_MAP.get(`${year}-${num}`);
   if (!question) return;
   const record = recordForQuestion(question);
   sessionState = {
@@ -3454,6 +3599,7 @@ async function viewQuestion(year, num) {
     correct: 0,
     startMs: Date.now()
   };
+  if (fromNotes23){sessionState.notesView23=true;sessionState.submitted[0]=true}
   if (record) {
     sessionState.submitted[0] = true;
     sessionState.userAns[0] = record.userAnswer ? record.userAnswer.split(",").filter(Boolean) : [];
@@ -3461,9 +3607,18 @@ async function viewQuestion(year, num) {
   }
   await renderQuestion();
   showPage("pg-quiz");
+  if(fromNotes23)requestAnimationFrame(()=>$('memo-area').scrollIntoView({block:'center'}))
+}
+
+async function backToNotes23(){
+  sessionState=null
+  await renderHome()
+  showPage('pg-home')
+  await pickD(true)
 }
 
 async function goHome() {
+  await ensureMemoSaved(false);
   if (sessionState && Object.keys(sessionState.submitted).length > 0 && sessionState.mode !== "view") {
     let message = "進捗は「続きから再開」として保存されます。";
     if (sessionState.srsMode) {
@@ -3489,7 +3644,9 @@ async function goHome() {
 }
 
 async function pauseSession() {
+  if(sessionState?.mode==="view")await ensureMemoSaved(false);
   if (sessionState && sessionState.mode === "view") {
+    if(sessionState.notesView23)return backToNotes23();
     sessionState = null;
     showPage("pg-search");
     return;
@@ -3670,37 +3827,7 @@ function wireEvents() {
     void handleRating(2);
   });
 
-  $("memo-rendered")?.addEventListener("click", enterMemoEdit);
-  $("memo-text")?.addEventListener("input", () => {
-    currentMemo.text = $("memo-text").value;
-    scheduleMemoSave();
-  });
-  $("memo-text")?.addEventListener("blur", () => {
-    exitMemoEdit();
-    void saveMemoNow(false);
-  });
-  $("memo-text")?.addEventListener("paste", (event) => {
-    const items = Array.from((event.clipboardData || window.clipboardData).items || []);
-    const imageItem = items.find((item) => item.type && item.type.includes("image"));
-    if (imageItem) {
-      event.preventDefault();
-      const file = imageItem.getAsFile();
-      if (file) {
-        void addMemoImage(file);
-      }
-    }
-  });
-  $("memo-file-input")?.addEventListener("change", async (event) => {
-    const files = Array.from(event.target.files || []);
-    for (const file of files) {
-      await addMemoImage(file);
-    }
-    event.target.value = "";
-  });
-  document.querySelectorAll(".template-chip").forEach((button) => {
-    button.addEventListener("click", () => insertTemplate(button.dataset.template));
-  });
-
+  wire23();
   $("btn-export-data")?.addEventListener("click", () => {
     void job21(exportBackup);
   });
@@ -4092,7 +4219,7 @@ async function pickD(notes=false){
     const line=document.createElement('label'),cb=document.createElement('input')
     cb.type='checkbox';cb.checked=chosen.has(q);cb.onchange=()=>{cb.checked?chosen.add(q):chosen.delete(q);update()}
     line.append(cb,document.createTextNode((q.title?'例題 ・ '+q.title+'　':q.year+'年 第'+q.num+'問　')+q.category+'　'+(notes?(memos.get(q.id).text||'添付画像'):q.text).slice(0,42)));box.append(line)
-    if(notes){const open=document.createElement('button');open.textContent='メモを開く ›';open.onclick=()=>{dialog.close();viewQuestion(q.year,q.num)};box.append(open)}
+    if(notes){const open=document.createElement('button');open.textContent='メモを開く ›';open.onclick=()=>{dialog.close();viewQuestion(q.year,q.num,q)};box.append(open)}
    }
    limit+=60;if(limit<rows.length){let btn=document.createElement('button');btn.textContent='さらに表示';btn.onclick=()=>{btn.remove();more()};box.append(btn)}
   }
@@ -4540,7 +4667,7 @@ async function decode12(blob){
  const src=URL.createObjectURL(blob)
  try{const img=new Image();img.src=src;await img.decode()}finally{URL.revokeObjectURL(src)}
 }
-function openIdeas12(related=''){
+function openIdeas12(related='',seed23=null){
  const dialog=$('ideas12'),form=$('form12'),inbox=$('inbox12'),chosen=new Set()
  let items=[],editing=null,photos=[],urls=[],dirty=false,pending=0,busy=false
  const revoke=()=>{urls.forEach(u=>URL.revokeObjectURL(u));urls=[]}
@@ -4642,7 +4769,8 @@ function openIdeas12(related=''){
   }catch(e){fail(e)}
  }
  dialog.showModal();notice12('')
- reload().catch(fail)
+ if(seed23!==null){edit(null);$('detail12').value=seed23;dirty=!!seed23}
+ else reload().catch(fail)
 }
 const prefix13='anki-note-v1:'
 const load13=modify=>candidateStore12(modify,prefix13)
@@ -4693,7 +4821,8 @@ async function personalPackage13(items){
  if(!rows.length)throw Error('暗記項目を選択してください。')
  return package12(rows,media)
 }
-function openPersonal13(){
+function openPersonal13(seed23=null){
+ let origin23=""
  const dialog=$('anki12'),form=$('edit13'),shelf=$('shelf13'),picked=new Set(),urls=[]
  let items=[],visible=[],photos=[],editing=null,busy=false,dirty=false,pending=0
  const msg=(s,e=false)=>{notice12(s,e,'notice13');if(s&&(!form.hidden||e))$('notice13').scrollIntoView({block:'nearest'})}
@@ -4709,11 +4838,12 @@ function openPersonal13(){
    wrap.append(img);button12(wrap,'外す',()=>{dirty=true;photos.splice(i,1);draw()});area.append(wrap)
   })
  }
- function edit(x=null,text='',tags=''){
+ function edit(x=null,text='',tags='',source=''){
+  origin23=source
   editing=x;photos=x?x.photos.slice():[];dirty=!!text
   form.hidden=false;shelf.hidden=true;msg('')
   $('title13').textContent=x?'暗記項目を編集':'暗記項目を追加'
-  const origin=x?x.origin:''
+  const origin=x?x.origin:origin23
   $('context13').textContent=origin?'参照元 '+origin+'（端末内のみ）':''
   $('front13').value=x?.front||'';$('back13').value=x?.back||text;$('tags13').value=x?.tags||tags
   draw();dialog.scrollTop=0;$('front13').focus()
@@ -4752,7 +4882,7 @@ function openPersonal13(){
   if(busy||pending||!form.reportValidity())return
   const front=$('front13').value.trim(),back=$('back13').value.trim(),tags=$('tags13').value.trim()
   if(!front||!back&&!photos.length)return msg('表の問いと、裏の答えまたは画像を入力してください。',true)
-  const x={id:editing?.id||id12(),origin:editing?editing.origin:'',front,back,tags,photos:photos.slice(),updated:Date.now(),exported:0}
+  const x={id:editing?.id||id12(),origin:editing?editing.origin:origin23,front,back,tags,photos:photos.slice(),updated:Date.now(),exported:0}
   lock(true)
   try{
    await load13(now=>{
@@ -4796,7 +4926,8 @@ function openPersonal13(){
   try{const count=await recover13(JSON.parse(await file.text()));await list();msg(count+'件を追加しました。')}catch(e){fail(e)}finally{lock(false)}
  }
  dialog.showModal();msg('')
- list().catch(fail)
+ if(seed23){edit(null,seed23.text,'',seed23.id)}
+ else list().catch(fail)
 }
 
 // Restore into an independent database. Only the original database owns the directory.
