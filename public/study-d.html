@@ -1081,7 +1081,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7"></span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=backup21">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7"></span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=confidence22">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1138,7 +1138,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
         <div class="q-text" id="q-text"></div>
         <div class="q-media hidden" id="q-media"></div>
         <div class="choices" id="choices"></div>
-        <div id="confidence8" hidden><span>自信度（任意）</span><button type="button" value="sure">自信あり</button><button type="button" value="maybe">迷った</button><button type="button" value="guess">勘で回答</button></div><div id="due8" hidden></div>
+        <div id="confidence8" hidden><span>自信度（任意）</span><button type="button" value="sure">自信あり</button><button type="button" value="maybe">迷った</button><button type="button" value="guess">わからない</button></div><div id="due8" hidden></div>
         <div id="feedback" class="feedback hidden"></div>
         <div id="why9" hidden></div><div id="compare10" hidden></div><div id="exp-area" class="exp-box hidden">
           <div class="exp-label">解説</div>
@@ -2484,7 +2484,7 @@ function renderWeakCategories(){
   el.disabled=!items.length
   el.onclick=()=>startD(items.slice(0,5).map(f=>f.q),'弱点 ・ '+name)
  }
- for(const [key,name] of [['repeated','繰り返し誤答'],['forgotten','７日以上あけて誤答'],['mistaken','自信ありで誤答'],['uncertain','迷い・勘で正解']]){
+ for(const [key,name] of [['repeated','繰り返し誤答'],['forgotten','７日以上あけて誤答'],['mistaken','自信ありで誤答'],['uncertain','迷った・わからないで正解']]){
   const items=flags.filter(f=>f[key]),btn=document.createElement('button')
   btn.textContent=name+'　'+items.length+'問'+(items.length?' ›':'')
   practice(btn,items,name);signals.appendChild(btn)
@@ -2512,7 +2512,7 @@ function showConfidence8(q,i,done){
   b.setAttribute('aria-pressed',String(conf[i]===b.value))
   b.onclick=()=>{if(!s.submitted[i]){conf[i]=conf[i]===b.value?null:b.value;showConfidence8(q,i,false)}}
  }
- note.textContent=[{sure:'自信あり',maybe:'迷った',guess:'勘で回答'}[conf[i]],s.notes8?.[i]].filter(Boolean).join(' ・ ')
+ note.textContent=[{sure:'自信あり',maybe:'迷った',guess:'わからない'}[conf[i]],s.notes8?.[i]].filter(Boolean).join(' ・ ')
  note.hidden=!done||!note.textContent
 }
 async function schedule8(q,result,confidence,review,manual=false){
@@ -3967,7 +3967,7 @@ function planD(week,history,stage){
   const a=available[0];if(!a)return
   const {q,r,f,ago}=a,cat=q.category
   picked.push(q.id);used.add(cat);chosen[i]=q.id
-  const reason=a.categoryPractice?'苦手分野の未学習問題':a.topic?'採用済みのテーマ':f?.repeated?'通算２回以上の誤答':f?.forgotten?'前回の正解から７日以上あけて誤答':f?.mistaken?'自信ありで誤答':f?.uncertain?'迷い・勘で正解':r?.correct===false?'前回は不正解':!r?'まだ解いていない問題':a.kind==='定着確認'?'時間をあけて定着を確認':a.kind==='弱点補強'?'苦手分野から選出':'過去問で補充'
+  const reason=a.categoryPractice?'苦手分野の未学習問題':a.topic?'採用済みのテーマ':f?.repeated?'通算２回以上の誤答':f?.forgotten?'前回の正解から７日以上あけて誤答':f?.mistaken?'自信ありで誤答':f?.uncertain?'迷った・わからないで正解':r?.correct===false?'前回は不正解':!r?'まだ解いていない問題':a.kind==='定着確認'?'時間をあけて定着を確認':a.kind==='弱点補強'?'苦手分野から選出':'過去問で補充'
   const prev=(progressState.eventsD||[]).filter(e=>e.id===q.id&&typeof e.correct==='boolean').sort((a,b)=>a.at-b.at).slice(-4).map(e=>e.correct?'○':'×')
   slots[q.id]={kind:a.kind,reason,detail:[cat,weakCats.has(cat)?'分野正答率 '+weakCats.get(cat)+'%':'',ago!==null?'前回 '+localDateKey(new Date(r.updatedAt))+'（'+ago+'日前）':'',prev.length?'過去 '+prev.join(' → '):''].filter(Boolean).join(' ・ ')}
  }
@@ -3999,7 +3999,7 @@ function streak9(){
 }
 function summary9(w){
  const entries=w.ids.map(id=>w.results[id]||{}),right=entries.filter(e=>e.result===true)
- const items=[['今週の正解',right.length+' / '+w.ids.length+' 問'],['自信ありで正解',right.filter(e=>e.confidence==='sure').length+'問'],['迷い・勘で正解',right.filter(e=>['maybe','guess'].includes(e.confidence)).length+'問'],['復習に登録',(entries.some(e=>e.legacy)?'更新後 ':'')+entries.filter(e=>e.scheduled).length+'問'],['連続学習',streak9()+'週間']]
+ const items=[['今週の正解',right.length+' / '+w.ids.length+' 問'],['自信ありで正解',right.filter(e=>e.confidence==='sure').length+'問'],['迷った・わからないで正解',right.filter(e=>['maybe','guess'].includes(e.confidence)).length+'問'],['復習に登録',(entries.some(e=>e.legacy)?'更新後 ':'')+entries.filter(e=>e.scheduled).length+'問'],['連続学習',streak9()+'週間']]
  return '<h3>今週の５問</h3>'+items.map(([l,v])=>'<div><span>'+l+'</span><b>'+v+'</b></div>').join('')+'<small>初回の解答で集計。連続学習は過去問を含め、採点記録のある週を数えます。</small>'
 }
 async function homeD(){
