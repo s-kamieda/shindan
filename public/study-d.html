@@ -1124,6 +1124,112 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 #pickD.notes24 #actions12{margin:0 0 12px;min-height:40px}
 #pickD.notes24 #actions12 button{min-height:40px}
 #pickD.notes24 #actions12 button:first-child{flex:1.6}
+</style><style>
+.w25{padding:14px 13px 0;background:#f3f4f6;color:#24363a;font:14px/1.45 -apple-system,BlinkMacSystemFont,'Noto Sans CJK JP','Yu Gothic',sans-serif;font-feature-settings:'palt' 1;letter-spacing:.025em}
+.w25 section{background:white;margin-bottom:12px;padding:17px;border-radius:17px;box-shadow:0 2px 4px #122d3810}
+.w25 h2,.w25 .row,.w25 .cta,.w25 .small,.w25 .pill,.w25 .line{display:flex;align-items:center;gap:7px}
+.w25 h2{font-size:16px;margin:0;font-weight:700}
+.w25 h2 svg{color:#00847a}
+.w25 .row{justify-content:space-between}
+.w25 .small,.w25 p{font-size:12px;color:#59686e}
+.w25 .pill{background:#e1f6f0;color:#007369;border-radius:30px;padding:5px 10px;font-size:12px;font-weight:700}
+.w25 .cta{background:#007f76;color:white;font-size:17px;height:51px;border-radius:12px;justify-content:center;font-weight:700;margin-top:16px;gap:10px}
+.w25 .cta svg{stroke-width:2.6}
+.w25 .detail{background:#fff;border-radius:13px;padding:14px 17px;font-weight:600;color:#526169}
+.w25 .minor{color:#007a70;font-size:12px;font-weight:bold}
+.w25 .part{display:flex;gap:4px;margin:17px 0 13px}
+.w25 .part i{height:7px;border-radius:5px;flex:1}
+.w25 .legend{display:flex;gap:9px;align-items:center;padding:6px 0;font-size:14px}
+.w25 .legend i{border-radius:50%;width:9px;height:9px}
+.w25 .legend b{margin-left:auto;font-size:14px}
+.w25 .areas{padding-bottom:7px}
+.w25 .subject{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid #edf0f1}
+.w25 .subject:last-child{border:none}
+.w25 .track{height:6px;background:#ecf0f1;border-radius:5px;margin-top:7px;overflow:hidden}
+.w25 .track i{display:block;height:100%;border-radius:5px;background:#23ab9c}
+.w25 .subject .pill{padding:8px 10px;gap:2px}
+.w25 .pick{flex:1}
+.w25 .score{font-size:13px;color:#526168}
+
+.w25 .sprint{padding:14px 16px;background:#fffbf1;border:1px solid #f2dfad}
+.w25 .sprint h2,.w25 .sprint svg{color:#865209}
+.w25 .gold{background:#ffdc7a;color:#543600;font-size:15px;height:44px;margin-top:11px}
+.w25 .options{margin-top:11px;display:flex;gap:6px}
+.w25 .options button{flex:1;text-align:center;font-size:13px;padding:9px 0;background:white;border-radius:10px;border:1px solid #efdfbd;font-weight:700;color:#634100}
+.w25 .options small{font-size:11px;display:block;margin-top:3px;color:#836331;font-weight:500}
+.w25 .areas .subject{padding:11px 0}
+.w25 .legend{padding:4px 0}
+.w25 .sheet{background:white;border-radius:24px 24px 0 0;padding:17px 20px 27px;width:100%}
+.w25 .sheet h2{font-size:19px}
+.w25 .sheet h3{font-size:14px;margin:19px 0 10px}
+.w25 .cond{border-bottom:1px solid #eaf0f1;padding:12px 0;display:flex;gap:10px;align-items:center}
+.w25 .cond span{margin-left:auto;font-size:13px;color:#56616a}
+.w25 .cond p{margin-top:3px}
+.w25 .sizes{display:flex;gap:8px}
+.w25 .sizes button{flex:1;border:1px solid #d6dedf;text-align:center;font-weight:bold;border-radius:11px;padding:12px 0}
+.w25 .sizes .sel{background:#e1f7f2;border-color:#007b72;color:#00766e}
+
+.w25 .areas .subject{padding:8px 0}
+.w25 .areas{padding-top:13px}
+.w25 .sprint .options button{padding:8px 0}
+.w25 .options small{font-weight:600}
+.w25 .sheet{padding:15px 20px 24px}
+.w25 .sheet h3{margin:14px 0 6px}
+.w25 .cond{padding:9px 0}
+.w25 .cond span{color:#516369}
+.w25 .optionrow{display:flex;align-items:center;justify-content:space-between;height:43px;border-bottom:1px solid #edf0f2}
+.w25 .optionrow b{color:#006f68;font-size:13px}
+.w25 .stepbar{height:8px;border-radius:8px;background:#e4eae8;overflow:hidden;margin:9px 0}
+.w25 .stepbar i{display:block;height:100%;background:#00867a;border-radius:8px}
+.w25 .scorecells{display:flex;gap:5px;justify-content:space-between;margin:16px 0 4px}
+.w25 .scorecells button{display:grid;place-items:center;width:28px;height:30px;color:#007b72;background:#def6ed;border-radius:7px}
+.w25 .scorecells .miss{background:#fce6e8;color:#b1394f}
+.w25 .result{padding:18px;text-align:center}
+.w25 .result strong{font:700 48px Arial;color:#007d74}
+.w25 .nextline{margin-top:13px;background:#edf8f6;padding:11px;border-radius:10px;color:#146c65;font-size:13px}
+#pg-weak .scroll-area{padding:0 0 calc(100px + env(safe-area-inset-bottom));background:#f3f4f6}
+#pg-weak .w25{max-width:640px;margin:auto}
+.w25 button{background:none;color:inherit;font-weight:600;cursor:pointer;padding:0}
+.w25 button:disabled{opacity:.52;cursor:default}
+.w25 .cta{width:100%;color:white}
+.w25 .cta.gold{color:#543600}
+.w25 .options button[aria-pressed=true]{background:#ffdc7a;border-color:#edbf50}
+.w25 .options button{min-width:0;overflow-wrap:anywhere}
+.w25 .minor{border-radius:8px}
+.w25 .status25{margin-top:10px;line-height:1.6}
+.w25 .pick{min-width:0}
+.w25 .subject .pill{flex-shrink:0;min-height:40px}
+.w25 .settings25{color:#78520e;font-size:13px;min-height:30px}
+.w25 .detail{padding:0;display:block}
+.w25 summary{padding:15px;cursor:pointer}
+.w25 .inside25{padding:0 14px 14px;font-weight:400}
+.w25 .scorecells{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.w25 .scorecells button{width:100%;height:36px}
+.w25 .scorecells button.miss{background:#fce6e8;color:#b1394f}
+.w25 .subcta{color:#00746e;display:block;margin:9px auto 0;padding:10px;font-weight:bold}
+.w25 .sheet .cond{display:flex;cursor:pointer}
+.w25 .sheet input{width:20px;height:20px;accent-color:#007d75;flex-shrink:0}
+.w25 select{max-width:58%;border:0;font:inherit;color:#006f68;background:#eff8f7;padding:6px;border-radius:7px}
+.w25 .sheet button{margin-bottom:0}
+.w25 .sheet label{font-size:14px}
+.w25 .sheet .cta{margin-top:9px}
+.w25 .sheet .close25{width:36px;height:36px;background:#eff4f4;border-radius:50%;font:24px Arial}
+.w25 .sheet p{margin:6px 0}
+.w25 .sheet .bottom25{position:sticky;bottom:0;background:white;padding:6px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid #eef1f2}
+#settings25,#answer25{width:min(100%,460px);max-width:100%;max-height:94dvh;overflow:auto;padding:0;overscroll-behavior:contain;background:white}
+#settings25{margin:auto auto 0;border-radius:24px 24px 0 0}
+#settings25 .sheet{padding-bottom:0}
+#answer25{padding:16px;width:min(94%,630px)}
+#answer25 .head25{position:sticky;top:-16px;padding:12px 0;background:white;z-index:1}
+#answer25 .choice{cursor:default;opacity:1}
+#answer25 .exp-box{white-space:pre-wrap;overflow-wrap:anywhere}
+#answer25 img{max-width:100%}
+#answer25 .switch25{display:flex;justify-content:space-between}
+#answer25 .switch25 button{padding:12px}
+#answer25 .switch25 button:disabled{opacity:.4}
+#pg-quiz .reason25{background:#fff1cb;color:#764d00}
+@media(min-width:650px){#settings25{margin:auto;border-radius:20px}}
+@media(max-width:358px){.w25{padding-inline:9px}.w25 section,.w25 .sprint{padding-inline:11px}.w25 .options button{font-size:12px}.w25 .scorecells{grid-template-columns:repeat(5,1fr)}}
 </style></head>
 <body>
 <div id="pg-home" class="page with-nav">
@@ -1136,7 +1242,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7"></span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=nav24">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7"></span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=weak25">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1288,11 +1394,12 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 </div>
 
 <div id="pg-weak" class="page with-nav hidden" role="region" aria-label="弱点">
-  <div class="scroll-area"><div class="inner"><div class="home-card">
- <h2 class="hc-head">重点的に復習したい問題</h2>
- <div id="signals8"></div><p class="weak-intro">気になる項目をタップすると最大５問を解き直せます。直近の解答で判定し、同じ問題が複数の項目に入ることがあります。繰り返しは通算２回以上の誤答、７日以上は前回の正解からの間隔です。</p><p class="weak-intro">分野別では５問以上採点した分野のうち、繰り返しの誤答や自信度を考慮して最大４分野を表示します。旧版で初回の結果が不明な問題は初回集計から除きます。</p>
- <div id="weak-cats"></div></div></div></div>
-</div>
+ <div class="scroll-area"><div class="w25"><div id="dash25"></div>
+ <details class="detail" id="details25"><summary>詳しい分析を見る</summary><div class="inside25"><div id="signals8"></div><p class="weak-intro">気になる項目をタップすると最大５問を解き直せます。直近の解答で判定し、同じ問題が複数の項目に入ることがあります。繰り返しは通算２回以上の誤答、７日以上は前回の正解からの間隔です。</p><p class="weak-intro">分野別では５問以上採点した分野のうち、繰り返しの誤答や自信度を考慮して最大４分野を表示します。旧版で初回の結果が不明な問題は初回集計から除きます。</p>
+ <div id="weak-cats"></div></div></details>
+ </div></div></div>
+ <dialog class="w25" id="settings25" aria-label="直前演習の設定"></dialog>
+ <dialog id="answer25" aria-label="解答と解説"></dialog>
 <div id="pg-search" class="page with-nav hidden">
   <div class="topbar">
     <span class="topbar-title">問題・メモ検索</span>
@@ -1612,6 +1719,7 @@ function blankMemo(id) {
 
 /* 中断保存の対象キー: 年度・カテゴリ・全問ごとに1枠 */
 function sessionTargetKey(session) {
+  if(session.drill25)return "drill:"+session.drill25.key;
   if(session.legacySlot)return "legacy:"+sessionTargetKey({...session,legacySlot:false});
   return session.year ? `year:${session.year}` : session.category ? `cat:${session.category}` : "all";
 }
@@ -1631,7 +1739,7 @@ function normalizeProgress(raw) {
     if (!entry.savedAt) entry.savedAt = Date.now();
   });
   return {
-    weekD:safe.weekD,eventsD:safe.eventsD||[],perQ: safe.perQ && typeof safe.perQ === "object" ? safe.perQ : {},
+    drill25:safe.drill25,weekD:safe.weekD,eventsD:safe.eventsD||[],perQ: safe.perQ && typeof safe.perQ === "object" ? safe.perQ : {},
     sessions: Array.isArray(safe.sessions) ? safe.sessions : [],
     savedSessions
   };
@@ -2419,8 +2527,6 @@ async function renderHome() {
 
   renderExamCard();
   await renderReviewD();
-  renderWeakCategories();
-
   renderResumeCards();await homeD();
 }
 
@@ -2482,7 +2588,8 @@ async function reviewQueueD(){
     || (b.totalWrong||0)-(a.totalWrong||0)
     || (a.easeFactor||2.5)-(b.easeFactor||2.5)
     || a.id.localeCompare(b.id))
-  const due=pool.filter(q=>q.nextDue<=today)
+  const reserved=new Set(paused25('daily:'+today)?.questionIds||[])
+  const due=pool.filter(q=>q.nextDue<=today&&!reserved.has(q.id))
   const risk=new Map(flags8().map(f=>[f.q.id,f.priority]))
   const score=x=>(risk.get(x.id)||0)+Math.min(3,Math.max(0,(x.totalWrong||0)-1))+Math.min(14,2*(Date.parse(today)-Date.parse(x.nextDue))/86400000)
   due.sort((a,b)=>score(b)-score(a))
@@ -2513,11 +2620,11 @@ function flags8(){
   const forgotten=!r.correct&&delayed, mistaken=!r.correct&&r.confidence==='sure'
   const uncertain=r.correct&&['guess','maybe'].includes(r.confidence)
   const priority=r.correct?(uncertain?(r.confidence==='guess'?3:2):0):4+3*repeated+2*forgotten+2*mistaken
-  list.push({q,r,repeated,forgotten,mistaken,uncertain,priority,delayed,first:h[0]?.legacy?null:h[0]})
+  list.push({q,r,h,repeated,forgotten,mistaken,uncertain,priority,delayed,first:h[0]?.legacy?null:h[0]})
  }
  return list.sort((a,b)=>b.priority-a.priority||a.r.updatedAt-b.r.updatedAt)
 }
-function renderWeakCategories(){
+function renderDetails25(){
  const flags=flags8(),signals=$('signals8'),box=$('weak-cats')
  signals.innerHTML=box.innerHTML=''
  function practice(el,items,name){
@@ -2555,7 +2662,7 @@ function showConfidence8(q,i,done){
  note.textContent=[{sure:'自信あり',maybe:'迷った',guess:'わからない'}[conf[i]],s.notes8?.[i]].filter(Boolean).join(' ・ ')
  note.hidden=!done||!note.textContent
 }
-async function schedule8(q,result,confidence,review,manual=false){
+async function schedule8(q,result,confidence,review,manual=false,drill=false){
  if(result==null)return ''
  const old=await SRS.get(q.id),today=localDateKey()
  let days
@@ -2563,6 +2670,7 @@ async function schedule8(q,result,confidence,review,manual=false){
  else if(!result)days=review?1:0
  else if(confidence==='guess')days=1
  else if(confidence==='maybe')days=3
+ else if(drill&&!confidence)days=3
  else if(review||old?.inPool){
   if(old?.nextDue>today)return '次回復習 '+old.nextDue
   days=[7,14,30,60].find(d=>d>(old?.interval||0))||60
@@ -2662,8 +2770,11 @@ function savedSessionLabel(saved) {
 }
 
 async function resumeSession(saved) {
+  const meta=saved.drill25
+  if(meta&&!meta.daily&&meta.key!==pool25(facts25()).key){const d=state25();d.mode=meta.mode;d.settings=meta.settings}
   if (!saved) return;
   const questions = hydrateQuestionIds(saved.questionIds);
+  if(saved.drill25&&questions.length!==saved.questionIds.length)return showToast("収録問題が変更されました。中断を削除して残りを開始してください。","warn");
   if (!questions.length) {
     progressState.savedSessions = progressState.savedSessions.filter((s) => s !== saved);
     await saveProgressState();
@@ -2676,7 +2787,7 @@ async function resumeSession(saved) {
     await saveProgressState();
   }
   sessionState = {
-    sessionId: saved.sessionId,legacySlot:!!saved.legacySlot,conf8:saved.conf8||{},notes8:saved.notes8||{},
+    sessionId: saved.sessionId,drill25:saved.drill25,legacySlot:!!saved.legacySlot,conf8:saved.conf8||{},notes8:saved.notes8||{},
     questions,
     index: Math.min(saved.index || 0, questions.length - 1),
     mode: saved.mode || "seq",
@@ -2705,7 +2816,7 @@ async function saveSessionState() {
   ) return;
   const entry = {
     sessionId: sessionState.sessionId,
-    targetKey: key,legacySlot:!!sessionState.legacySlot,conf8:sessionState.conf8||{},notes8:sessionState.notes8||{},
+    targetKey: key,drill25:sessionState.drill25,legacySlot:!!sessionState.legacySlot,conf8:sessionState.conf8||{},notes8:sessionState.notes8||{},
     questionIds: sessionState.questions.map((question) => question.id),
     index: sessionState.index,
     mode: sessionState.mode,
@@ -2758,13 +2869,19 @@ async function renderQuestion() {
   let badges = `<span class="badge badge-year">${question.id.startsWith('topic-')?'例題':question.year+'年 Q'+question.num}</span>`;
   if (question.category) badges += `<span class="badge badge-cat">${escapeHtml(question.category)}</span>`;
   if (isMulti) badges += `<span class="badge badge-multi">${need}つ選べ</span>`;
+  const exercise25=sessionState.drill25
+  if(exercise25){
+    $("quiz-title").textContent=sessionState.category
+    const why=exercise25.reasons[index]
+    if(why)badges+='<span class="badge reason25">'+escapeHtml(why)+'</span>'
+  }
   $("q-badges").innerHTML = badges;
   $("q-text").textContent = question.text;
   renderQuestionImages(question);
 
   const choices = $("choices");
   choices.innerHTML = "";
-  Object.keys(question.choices).forEach((label) => {
+  labels25(question,exercise25?.order?.[index]).forEach((label) => {
     const button = document.createElement("button");
     button.className = "choice";
     button.dataset.label = label;
@@ -2886,6 +3003,7 @@ async function submitAnswer() {
   const wd=weekly9();
   const s8=sessionState,confidence=s8.conf8?.[index]||null,at=Date.now();
   record9(wd,question,result,confidence,at,userSelection);
+  mark25(s8,question,index);
   (progressState.eventsD ||= []).push({id:question.id,at,correct:result,confidence});
   if (result === true) {
     sessionState.correct += 1;
@@ -2895,14 +3013,14 @@ async function submitAnswer() {
     correct: result,
     userAnswer: userSelection.join(","),confidence,updatedAt:at
   };
-  await saveProgressState();
+  if(s8.drill25)await saveSessionState();else await saveProgressState();
 
-  try{(s8.notes8||={})[index]=await schedule8(question,result,confidence,s8.srsMode==='review')}
+  try{(s8.notes8||={})[index]=await schedule8(question,result,confidence,s8.srsMode==='review'||!!s8.drill25,false,!!s8.drill25)}
   catch{showToast('復習日を保存できませんでした。','error')}
   const entry9=wd?.results?.[question.id]
   if(entry9?.at===at)entry9.scheduled=!!s8.notes8[index]&&s8.notes8[index]!=='復習完了'
   if(s8!==sessionState)return
-  await saveProgressState();
+  if(s8.drill25)await saveSessionState();else await saveProgressState();
   await renderQuestion();
 }
 
@@ -2911,6 +3029,7 @@ async function nextQuestion() {
   await ensureMemoSaved(false);
   if (sessionState.index < sessionState.questions.length - 1) {
     sessionState.index += 1;
+    if(sessionState.drill25)await saveSessionState();
     await renderQuestion();
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   } else if (sessionState.mode === "view") {
@@ -2926,6 +3045,7 @@ async function previousQuestion() {
   if (!sessionState || sessionState.index === 0) return;
   await ensureMemoSaved(false);
   sessionState.index -= 1;
+  if(sessionState.drill25)await saveSessionState();
   await renderQuestion();
   window.scrollTo({ top: 0, left: 0, behavior: "auto" });
 }
@@ -2958,6 +3078,11 @@ async function finishSession() {
   progressState.sessions = progressState.sessions.slice(0, MAX_SESSIONS);
   await saveProgressState();
 
+  if(sessionState.drill25){
+    const completed=sessionState
+    sessionState=null
+    return result25(completed)
+  }
   $("res-pct").textContent = `${pct}%`;
   $("res-correct").textContent = String(correct);
   $("res-total").textContent = String(total);
@@ -3731,8 +3856,7 @@ function wireEvents() {
     showPage("pg-stats");
   });
   $("bn-weak").addEventListener("click", () => {
-    renderWeakCategories();
-    showPage("pg-weak");
+    openWeak25();
   });
 
   $("exam-card")?.addEventListener("click", () => {
@@ -5023,6 +5147,7 @@ function validate21(p){
  require21(p?.schema===BACKUP_SCHEMA)
  if(p.source!==DB_NAME)throw Error('試験が異なります。'+exam12+'のファイルを選んでください。')
  const s=p.progress,w=s?.weekD
+ if(s?.drill25)validate25(s)
  require21(!JSON.stringify([s,p.srs]).includes("<"))
  require21(Number.isFinite(p.exportedAt)&&Number.isFinite(new Date(p.exportedAt).getTime())&&obj(s)&&obj(s.perQ)&&Object.values(s.perQ).every(obj)&&rows(s.sessions)&&rows(s.savedSessions)&&rows(s.eventsD??[])&&!s.saved)
  require21(s.sessions.every(x=>[x.total,x.pct,x.correct].every(Number.isFinite))&&s.savedSessions.every(x=>Number.isInteger(x.index)&&x.index>=0))
@@ -5117,6 +5242,240 @@ $('file21').onchange=e=>{
 }
 $('apply21').onclick=()=>job21(restore21)
 $('backup-modal-bg').oncancel=e=>{e.preventDefault();closeBackupModal()}
+
+
+const icons25={"chev": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 5l7 7-7 7\"/></svg>", "cup": "<svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v6a6 6 0 0 1-12 0zM6 5H2v2q0 5 5 5M18 5h4v2q0 5-5 5M12 15v5M8 21h8\"/></svg>", "clock": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12A9 9 0 1 1 3 12a9 9 0 0 1 18 0M12 7v5l3 2\"/></svg>", "chart": "<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19V9m6 10V4m6 15v-7m5 7H2\"/></svg>", "shuffle": "<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3\"/></svg>", "target": "<svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 12a8 8 0 1 1-8-8M16 12a4 4 0 1 1-4-4M12 12l9-9M16 8V4l3-3v4h4l-3 3z\"/></svg>", "tick": "<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l4 4L19 6\"/></svg>"}
+// A round freezes its question IDs. Progress only advances on submission.
+const names25=['誤答が多い','「わからない」で正解','「迷った」で正解','自信ありで誤答','前回は正解、今回は誤答']
+const modes25=['誤答が多い','自信なし正解','ミックス']
+const defaults25=()=>({types:[0,1,2],size:10,min:2,years:0,cat:'',hide:true,mix:false})
+const state25=()=>progressState.drill25??={settings:defaults25(),mode:2,rounds:{}}
+function validate25(s){
+ const d=s.drill25
+ if(d.today)require21(typeof d.today.date==="string"&&Array.isArray(d.today.ids)&&Array.isArray(d.today.done))
+ const ids=x=>Array.isArray(x)&&x.every(i=>typeof i==='string')
+ function options(mode,o){require21([0,1,2].includes(mode)&&o&&[5,10,20,0].includes(o.size)&&[0,5,10].includes(o.years)&&[2,3,5].includes(o.min)&&typeof o.cat==='string'&&typeof o.hide==='boolean'&&typeof o.mix==='boolean'&&Array.isArray(o.types)&&o.types.length&&o.types.every(i=>Number.isInteger(i)&&names25[i]))}
+ options(d.mode,d.settings)
+ require21(d.rounds&&typeof d.rounds==='object'&&!Array.isArray(d.rounds))
+ for(const r of Object.values(d.rounds))require21(ids(r.ids)&&ids(r.done)&&Number.isInteger(r.lap)&&r.lap>0)
+ for(const x of s.savedSessions||[])if(x.drill25){options(x.drill25.mode,x.drill25.settings);require21(typeof x.drill25.key==='string'&&ids(x.drill25.reasons)&&Array.isArray(x.drill25.order)&&x.drill25.order.every(ids))}
+}
+function facts25(){
+ return flags8().filter(f=>f.q.answer&&!f.q.id.startsWith('topic-')).map(f=>{
+  const {q,r,h}=f
+  const events=h.slice()
+  if(!events.length||r.updatedAt>events.at(-1).at)events.push({...r,at:r.updatedAt||0})
+  let wrong=0,first=0,mastered=0,weak=false
+  for(const e of events){
+   if(!e.correct)wrong++
+   if(!e.correct||['guess','maybe'].includes(e.confidence)){
+    first=mastered=0;weak=true
+   }else if(e.confidence==='sure'&&weak&&e.at){
+    if(!first)first=e.at
+    else if(!mastered&&e.at-first>=7*86400000)mastered=e.at
+   }
+  }
+  const type=[false,r.correct&&r.confidence==='guess',r.correct&&r.confidence==='maybe',f.mistaken,!r.correct&&events.at(-2)?.correct===true]
+  return {...f,type,wrong,weak,mastered,first,id:q.id}
+ })
+}
+function matches25(f,o){return [f.wrong>=o.min,...f.type.slice(1)]}
+function eligible25(rows,o){
+ const years=YEARS.slice().sort((a,b)=>b-a).slice(0,o.years)
+ return rows.filter(f=>(!o.hide||!f.mastered)&&(!o.years||years.includes(f.q.year))&&(!o.cat||f.q.category===o.cat))
+}
+function reason25(f){
+ if(f.wrong>=2)return '通算'+f.wrong+'回誤答'
+ if(f.mistaken)return '自信ありで誤答'
+ if(f.type[4])return '正解後に誤答'
+ if(f.type[1])return '前回わからないで正解'
+ if(f.type[2])return '前回迷って正解'
+ return f.r.correct?'定着確認':'前回誤答'
+}
+function pool25(rows,mode=state25().mode,o=state25().settings){
+ const types=mode===0?[0]:mode===1?[1,2]:o.types
+ const key=JSON.stringify([mode,types,types.includes(0)?o.min:0,o.years,o.cat,o.hide])
+ const scope=eligible25(rows,o),round=state25().rounds[key]
+ const prior=new Set(round?.ids||[])
+ const next=scope.filter(f=>types.some(n=>matches25(f,o)[n])||(prior.has(f.id)&&!f.mastered&&f.weak)).map(f=>f.id)
+ const ids=round?round.ids.filter(id=>QUESTION_MAP.has(id)):next
+ const seen=new Set(round?.done||[]),left=ids.filter(id=>!seen.has(id))
+ return {key,mode,ids,left,next,lap:round?.lap||1,finished:!!round&&!left.length,paused:paused25(key)}
+}
+function paused25(key){return progressState.savedSessions.find(x=>x.drill25?.key===key)}
+let later25=new Set()
+function daily25(rows){
+ const today=localDateKey(),key='daily:'+today,d=state25()
+ const existing=d.today?.date===today?d.today:null
+ const candidates=rows.filter(f=>f.priority>0&&!later25.has(f.id)&&localDateKey(new Date(f.r.updatedAt||0))!==today)
+ const ids=existing?existing.ids:candidates.slice(0,5).map(f=>f.id)
+ const left=ids.filter(id=>QUESTION_MAP.has(id)&&!existing?.done.includes(id)&&(!existing||localDateKey(new Date(progressState.perQ[id]?.updatedAt||0))!==today))
+ return {key,ids,left,paused:paused25(key),finished:!!existing&&!left.length}
+}
+function labels25(q,order){
+ const keys=Object.keys(q.choices)
+ return Array.isArray(order)&&order.length===keys.length&&new Set(order).size===keys.length&&order.every(k=>keys.includes(k))?order:keys
+}
+function order25(q,enabled){
+ const keys=Object.keys(q.choices)
+ if(!enabled||getQuestionImages(q).length||/上記|以下のすべて|いずれも|前述|上のすべて|組合せ|組み合わせ|[a-eＡ-Ｅａ-ｅ][と〜～、・及び][a-eＡ-Ｅａ-ｅ]/i.test([q.text,...Object.values(q.choices)].join(' ')))return keys
+ const result=shuffle(keys.slice())
+ if(result.every((v,i)=>v===keys[i]))result.push(result.shift())
+ return result
+}
+let launching25=false
+async function start25(daily=false){
+ if(launching25)return
+ launching25=true
+ try{
+  const d=state25(),rows=facts25(),p=daily?daily25(rows):pool25(rows)
+  if(p.paused)return await resumeSession(p.paused)
+  const ids=p.finished&&!daily?p.next:p.left
+  if(!ids.length){openWeak25();return}
+  if(daily){
+   if(d.today?.date!==localDateKey())d.today={date:localDateKey(),ids:p.ids,done:[]}
+  }else if(!d.rounds[p.key]||p.finished){
+   d.rounds[p.key]={ids:ids.slice(),done:[],lap:p.lap+Number(p.finished)}
+  }
+  const selected=daily?ids:shuffle(ids.slice()).slice(0,d.settings.size||ids.length)
+  const pool=hydrateQuestionIds(selected),byId=new Map(rows.map(f=>[f.id,f]))
+  const drill25={key:p.key,daily,mode:d.mode,settings:d.settings,reasons:pool.map(q=>byId.has(q.id)?reason25(byId.get(q.id)):'定着確認'),order:pool.map(q=>order25(q,!daily&&d.settings.mix))}
+  sessionState={sessionId:newSessionId(),questions:pool,index:0,mode:'seq',year:null,category:daily?'今日の弱点克服':'直前演習 ・ '+modes25[d.mode],srsMode:null,submitted:{},userAns:{},correct:0,startMs:Date.now(),drill25}
+  await saveSessionState()
+  await renderQuestion();showPage('pg-quiz')
+ }catch(e){console.error(e);showToast('演習を開始できませんでした。保存容量を確認してください。','error')}
+ finally{launching25=false}
+}
+function mark25(s,q,i){
+ const meta=s.drill25
+ if(!meta)return
+ const d=state25(),round=meta.daily?(meta.key==='daily:'+d.today?.date?d.today:null):d.rounds[meta.key]
+ if(round&&!round.done.includes(q.id))round.done.push(q.id)
+}
+function button25(id,text,gold=false,disabled=false){
+ return '<button id="'+id+'" class="cta'+(gold?' gold':'')+'" '+(disabled?'disabled':'')+'>'+text+(disabled?'':icons25.chev)+'</button>'
+}
+function head25(icon,title,aside=''){
+ return '<div class="row"><h2>'+icons25[icon]+title+'</h2><span class="small">'+aside+'</span></div>'
+}
+function legend25(text,n,color){
+ return '<div class="legend"><i style="background:'+color+'"></i>'+text+'<b>'+n+'問</b></div>'
+}
+function progress25(p){
+ const n=p.ids.length,left=p.left.length
+ return '<div class="row" style="margin-top:12px;font-size:13px"><b>'+modes25[p.mode]+'　'+(n-left)+' / '+n+'問</b><span class="minor">'+(p.finished?p.lap+'周目完了！':n?'あと'+left+'問で一巡':'対象なし')+'</span></div><div class="stepbar"><i style="width:'+(n?100*(n-left)/n:0)+'%"></i></div>'
+}
+function size25(p){const n=(p.finished?p.next:p.left).length;return Math.min(n,state25().settings.size||n)}
+function sprint25(rows){
+ const d=state25(),pools=modes25.map((_,i)=>pool25(rows,i)),p=pools[d.mode],n=size25(p)
+ const label=p.paused?'中断した演習を再開':!n?(p.finished?'対象をすべて克服':'対象の問題がありません'):p.finished?(p.lap+1)+'周目を始める（'+n+'問）':'ランダムに'+n+'問解く'
+ return '<section class="sprint">'+head25('shuffle','直前演習','<button class="settings25" id="options25">条件を変更　›</button>')+
+ '<div class="options">'+pools.map((x,i)=>'<button data-mode25="'+i+'" aria-pressed="'+(d.mode===i)+'">'+modes25[i]+'<small>'+x.ids.length+'問</small></button>').join('')+'</div>'+
+ progress25(p)+(!n&&!p.finished?'<p>条件を広げるか、過去問を解くと対象が増えます。</p>':'')+
+ button25('start25',label,true,!n&&!p.paused)+'</section>'
+}
+function renderDaily25(rows){
+ const p=daily25(rows),ids=p.paused?p.paused.questionIds.filter((id,i)=>!p.paused.submitted[i]):p.left
+ const names=['繰り返し間違えた','自信ありで間違えた','迷った・わからないで正解','前回の誤答']
+ const colors=['#df6275','#e9a431','#5693cf','#987ac4'],counts=[0,0,0,0]
+ for(const id of ids){
+  const f=rows.find(x=>x.id===id)
+  counts[f?.repeated?0:f?.mistaken?1:f?.uncertain?2:3]++
+ }
+ const bar=counts.map((n,i)=>('<i style="background:'+colors[i]+'"></i>').repeat(n)).join('')
+ return '<section>'+head25('target','今日の弱点克服',ids.length?icons25.clock+'約'+ids.length+'分':'')+
+ (ids.length?'<div class="part">'+bar+'</div>'+counts.map((n,i)=>n?legend25(names[i],n,colors[i]):'').join(''):
+ '<p class="status25">'+(p.paused?'すべて回答済みです。結果を確認できます。':p.finished?'今日の分は完了です。明日また確認しましょう。':'今日は対象がありません。次の復習日までに、新しい問題に挑戦しましょう。')+'</p>')+
+ (ids.length||p.paused?button25('daily25',p.paused?'続きから再開':'今日の'+ids.length+'問を始める'):'')+'</section>'
+}
+async function openWeak25(){
+ const today=localDateKey()
+ later25=new Set((await SRS.all().catch(()=>[])).filter(x=>x.inPool&&x.nextDue>today).map(x=>x.id))
+ sessionState=null
+ $('details25').hidden=false;$('details25').open=false
+ renderDetails25();renderDash25()
+ showPage('pg-weak');$('pg-weak').querySelector('.scroll-area').scrollTop=0
+}
+function renderDash25(){
+ const rows=facts25(),d=state25()
+ const cats=buildWeakCategoryStats().map(c=>{
+  const items=rows.filter(f=>f.priority&&f.q.category===c.category)
+  return {...c,items,risk:items.reduce((s,f)=>s+f.priority,0)/(5+c.attempted)}
+ }).filter(c=>c.items.length).sort((a,b)=>b.risk-a.risk).slice(0,3)
+ $('dash25').innerHTML=renderDaily25(rows)+sprint25(rows)+'<section class="areas">'+head25('chart','重点強化分野','直近の正解率')+
+ (cats.map((c,i)=>'<div class="subject"><div class="pick"><div class="row"><b>'+escapeHtml(c.category)+'</b><span class="score">'+c.pct+'%</span></div><div class="track"><i style="width:'+c.pct+'%"></i></div></div><button class="pill" data-cat25="'+i+'">'+Math.min(5,c.items.length)+'問解く '+icons25.chev+'</button></div>').join('')||'<p class="status25">5問以上解いた分野に誤答や迷いがあれば表示します。</p>')+'</section>'
+ $('dash25').querySelectorAll('[data-cat25]').forEach(b=>b.onclick=()=>{
+  const c=cats[+b.dataset.cat25];startD(c.items.slice(0,5).map(f=>f.q),'弱点 ・ '+c.category)
+ })
+ $('dash25').querySelectorAll('[data-mode25]').forEach(b=>b.onclick=()=>{
+  d.mode=+b.dataset.mode25;renderDash25();saveProgressState().catch(error25)
+ })
+ if($('daily25'))$('daily25').onclick=()=>start25(true)
+ $('start25').onclick=()=>start25()
+ $('options25').onclick=settings25
+}
+function error25(){showToast('保存できませんでした。空き容量を確認してください。','error')}
+function settings25(){
+ const box=$('settings25'),d=state25(),o={...d.settings},rows=facts25()
+ const select=(key,title,values)=>'<label class="optionrow">'+title+'<select id="'+key+'25">'+values.map(([v,t])=>'<option value="'+escapeHtml(String(v))+'" '+(v===o[key]?'selected':'')+'>'+escapeHtml(t)+'</option>').join('')+'</select></label>'
+ const toggle=(key,title)=>'<label class="optionrow">'+title+'<input type="checkbox" id="'+key+'25" '+(o[key]?'checked':'')+'></label>'
+ box.innerHTML='<div class="sheet"><div class="row"><h2>直前演習の設定</h2><button class="close25" aria-label="閉じる">×</button></div><h3>ミックスに含める問題</h3>'+
+ names25.map((name,i)=>'<label class="cond"><input type="checkbox" data-type25="'+i+'" '+(o.types.includes(i)?'checked':'')+'>'+name+'<span></span></label>').join('')+
+ '<h3>1回の問題数</h3><div class="sizes">'+[5,10,20,0].map(n=>'<button data-size25="'+n+'">'+(n||'全')+'問</button>').join('')+'</div><h3>絞り込み</h3>'+
+ select('min','通算の誤答回数',[2,3,5].map(v=>[v,v+'回以上']))+select('years','年度',[[0,'全年度'],[5,'直近5年'],[10,'直近10年']])+
+ select('cat','分野',[['','全分野'],...Array.from(new Set(QUESTIONS.map(q=>q.category).filter(Boolean)),c=>[c,c])])+
+ toggle('hide','克服済みを除く')+toggle('mix','選択肢をシャッフル')+'<div class="bottom25"><p id="count25"></p>'+button25('save25','設定を保存')+'</div></div>'
+ let mode=d.mode
+ function sync(){
+  o.types=Array.from(box.querySelectorAll('[data-type25]:checked'),b=>+b.dataset.type25)
+  mode=o.types.join()===d.settings.types.join()?d.mode:2
+  o.min=+$('min25').value;o.years=+$('years25').value;o.cat=$('cat25').value
+  o.hide=$('hide25').checked;o.mix=$('mix25').checked
+  const scope=eligible25(rows,o),p=pool25(rows,mode,o)
+  box.querySelectorAll('.cond span').forEach((el,i)=>el.textContent=scope.filter(f=>matches25(f,o)[i]).length+'問')
+  box.querySelectorAll('[data-size25]').forEach(b=>{b.classList.toggle('sel',o.size===+b.dataset.size25);b.setAttribute('aria-pressed',String(o.size===+b.dataset.size25))})
+  $('save25').disabled=!o.types.length
+  $('count25').textContent=!o.types.length?'ミックスの条件を1つ以上選んでください。':modes25[mode]+'　'+(p.finished?'次の周回は'+p.next.length+'問':p.ids.length+'問中、残り'+p.left.length+'問')
+ }
+ box.onchange=sync
+ box.querySelector('.close25').onclick=()=>box.close()
+ box.querySelectorAll('[data-size25]').forEach(b=>b.onclick=()=>{o.size=+b.dataset.size25;sync()})
+ $('save25').onclick=async()=>{d.settings=o;d.mode=mode;box.close();renderDash25();await saveProgressState().catch(error25)}
+ sync();box.showModal();box.scrollTop=0
+}
+function result25(s){
+ const daily=s.drill25.daily,rows=facts25(),p=daily?null:pool25(rows),nums=[0,0,0,0]
+ const cells=s.questions.map((q,i)=>{
+  const ok=isCorrect(q,s.userAns[i]||[]),conf=s.conf8?.[i]
+  nums[!ok?2:!conf?3:conf==='sure'?0:1]++
+  return '<button data-i25="'+i+'" aria-label="第'+(i+1)+'問 '+(ok?'正解':'不正解')+'" class="'+(ok?'':'miss')+'">'+(ok?'○':'×')+'</button>'
+ }).join('')
+ const scheduled=Object.values(s.notes8||{}).filter(x=>x&&x!=='復習完了').length
+ const n=daily?0:size25(p)
+ $('details25').hidden=true
+ $('dash25').innerHTML='<section class="result"><span class="pill" style="width:fit-content;margin:auto">'+escapeHtml(s.category)+'</span><div style="margin:13px 0 5px"><strong>'+s.correct+'</strong><b style="font-size:20px"> / '+s.questions.length+' 問正解</b></div><div class="scorecells">'+cells+'</div><p>○ × を押すと解説を確認できます</p></section><section>'+
+ head25('chart','今回の内訳')+legend25('自信ありで正解',nums[0],'#00847b')+legend25('迷った・わからないで正解',nums[1],'#e9a431')+legend25('不正解',nums[2],'#df6275')+(nums[3]?legend25('自信度未選択で正解',nums[3],'#82909d'):'')+
+ (scheduled?'<p>'+scheduled+'問を復習に登録しました。</p>':'')+'</section><section>'+
+ (daily?head25('cup','今日の弱点克服を完了')+'<p>今週克服した問題は'+rows.filter(f=>f.mastered&&mondayD(f.mastered)===mondayD(Date.now())).length+'問です。明日も「今日の弱点克服」を確認しましょう。</p>'+button25('again25','弱点に戻る'):
+ head25('shuffle','一巡までの進み具合')+progress25(p)+(n?button25('again25',p.finished?(p.lap+1)+'周目を始める（'+n+'問）':'続けて'+n+'問解く'):'<p>すべての対象を解き終えました。</p>'))+
+ '<button class="subcta" id="end25">今日はここまで</button></section>'
+ $('dash25').querySelectorAll('[data-i25]').forEach(b=>b.onclick=()=>answer25(s,+b.dataset.i25))
+ if($('again25'))$('again25').onclick=()=>daily?openWeak25():start25()
+ $('end25').onclick=()=>$('bn-home').click()
+ showPage('pg-weak');$('pg-weak').querySelector('.scroll-area').scrollTop=0
+}
+function answer25(s,i){
+ const box=$('answer25'),q=s.questions[i],good=getCorrectChoices(q),mine=s.userAns[i]||[]
+ box.innerHTML='<div class="head25 switch25"><b>第'+(i+1)+'問　'+escapeHtml(String(q.year))+'年度</b><button aria-label="閉じる" id="closeAns25">✕</button></div><p style="white-space:pre-wrap">'+escapeHtml(q.text)+'</p>'+
+ getQuestionImages(q).map(x=>'<img src="'+escapeHtml(x.src)+'" alt="'+escapeHtml(x.alt||'問題画像')+'">').join('')+
+ labels25(q,s.drill25.order[i]).map(k=>'<div style="margin:6px 0;padding:9px;border-radius:8px;background:'+(good.includes(k)?'#dcf6ed':mine.includes(k)?'#fce6e8':'#f3f5f6')+'">'+escapeHtml(k+'　'+q.choices[k])+'</div>').join('')+
+ '<p><b>正答　'+escapeHtml(good.join(', '))+'</b>　あなたの回答　'+escapeHtml(mine.join(', '))+'</p><p>'+escapeHtml(s.notes8?.[i]||'')+'</p><div style="white-space:pre-wrap;margin:12px 0">'+escapeHtml(q.explanation||'解説は未登録です。')+'</div><div class="switch25"><button id="prev25">‹ 前の問題</button><button id="next25">次の問題 ›</button></div>'
+ $('closeAns25').onclick=()=>box.close()
+ $('prev25').disabled=i===0;$('next25').disabled=i===s.questions.length-1
+ $('prev25').onclick=()=>answer25(s,i-1);$('next25').onclick=()=>answer25(s,i+1)
+ if(!box.open)box.showModal()
+ box.scrollTop=0
+}
 
 </script></body>
 </html>
