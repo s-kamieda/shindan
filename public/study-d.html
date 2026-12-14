@@ -848,8 +848,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
  #pg-home .scroll-area{padding:clamp(5px,1vh,12px) 16px 73px}
  #pg-home .inner{max-width:1160px;display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:clamp(6px,1.15vh,14px)}
  #pg-home .inner>*{min-width:0}
- #pg-home .inner>.switchD,#pg-home .inner>.home-card{grid-column:1/-1}
- #pg-home .inner>.switchD{margin:0!important}
+ #pg-home .inner>.home-card{grid-column:1/-1}
  #pg-home .inner>.home-card,#pg-home .inner>.pairD,#pg-home .inner>.top-cards,#pg-home #searchD,#pg-home #notesD{margin:0}
  #pg-home .inner>.home-card{padding:clamp(8px,1.2vh,14px) 14px}
  #pg-home .top-cards>*{min-height:clamp(76px,10vh,94px)}
@@ -872,7 +871,6 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
  #pg-home .inner{gap:6px}
  #pg-home .inner>.home-card,#pg-home #historyD{padding:6px 10px}
  #pg-home .scroll-area{padding-top:3px;padding-bottom:61px}
- #pg-home .switchD a{padding:4px 10px!important}
  #pg-home .top-cards>*{min-height:68px;gap:1px;padding:4px 2px}
  #pg-home .hc-head{font-size:13px;margin-bottom:4px}
  #pg-home .yc-year{font-size:16px}
@@ -951,7 +949,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
  #pg-quiz .tb-btn{padding-inline:9px;font-size:13px}
  .stat-val{font-size:20px}
 }
-#run7,#switch7{display:block;width:100%;margin:8px 0;padding:13px 6px;border-radius:10px;font-weight:700;background:#ffda7b;color:#523906}#run7:disabled,#switch7:disabled{background:#eee;color:#707479}#switch7{background:#e1f4f1;color:#006a62}#summary7{line-height:1.55}#state7{color:#146e68}#backup-modal-bg .modal{padding:18px}#backup-modal-bg .modal-opt{padding:10px 12px}#signals8{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#run7,#switch7{display:block;width:100%;margin:8px 0;padding:13px 6px;border-radius:10px;font-weight:700;background:#ffda7b;color:#523906}#run7:disabled,#switch7:disabled{background:#eee;color:#707479}#switch7{background:#e1f4f1;color:#006a62}#summary7{line-height:1.55}#backup-modal-bg .modal{padding:18px}#backup-modal-bg .modal-opt{padding:10px 12px}#signals8{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 #signals8 button,#confidence8 button{border:1px solid transparent;font:inherit;font-size:13px;font-weight:600;color:#294453;border-radius:12px;background:#e4f6f1;padding:12px 4px;cursor:pointer}
 #signals8 button:nth-child(2){background:#e8f2ff}#signals8 button:nth-child(3){background:#ffecef}#signals8 button:last-child{background:#fff3ce}
 #signals8 button:disabled{cursor:default;color:#596671}
@@ -1230,19 +1228,44 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 #pg-quiz .reason25{background:#fff1cb;color:#764d00}
 @media(min-width:650px){#settings25{margin:auto;border-radius:20px}}
 @media(max-width:358px){.w25{padding-inline:9px}.w25 section,.w25 .sprint{padding-inline:11px}.w25 .options button{font-size:12px}.w25 .scorecells{grid-template-columns:repeat(5,1fr)}}
+</style><style>
+#pg-home .topbar{min-height:62px;flex-shrink:0;height:auto;flex-wrap:wrap}
+#pg-home .topbar-actions{margin-left:auto;align-items:center}
+#pg-home .exam-switch{display:flex;align-items:center;justify-content:center;gap:6px;background:#e6f7f5;color:#007970;font-size:14px;font-weight:600;line-height:1.3;min-height:44px;padding:0 15px;border-radius:13px;white-space:nowrap;text-decoration:none}
+#pg-home .exam-switch:hover{background:#cef0ed}
+#pg-home .exam-switch:focus-visible{outline:2px solid #00897f}
+@media(max-width:590px){
+ #pg-home .topbar{padding-inline:12px}
+ #pg-home .topbar-actions{gap:5px}
+ #pg-home .topbar-title{font-size:16px;line-height:1.35}
+ #pg-home .topbar-title .book{display:block;margin:1px 0 0;font-size:14px}
+ #pg-home .exam-switch{font-size:12px;padding:0 9px}
+ #pg-home .exam-switch svg{display:none}
+}
+@media(max-width:389px){
+ #pg-home .exam-switch{text-align:center;padding-inline:6px}
+ #pg-home .exam-switch span span{display:block}
+}
+@media(max-width:350px){
+ #pg-home .topbar{padding-inline:6px}
+ #pg-home .topbar-title{font-size:14px}
+ #pg-home .topbar-actions{gap:3px}
+ #pg-home .exam-switch{font-size:11px;padding-inline:4px}
+}
 </style></head>
 <body>
 <div id="pg-home" class="page with-nav">
   <div class="topbar">
     <h1 class="topbar-title">放射線診断専門医<span class="book">過去問集</span></h1>
     <div class="topbar-actions">
+      <a class="exam-switch" href="../../resident/public/study-d.html?v=header26"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg><span>放射線科専門医<span>に切替</span></span></a>
       <button class="tb-btn" id="searchD" title="年度・問題番号・キーワードで検索" aria-label="年度・問題番号・キーワードで検索" onclick="pickD()"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg></button><button class="tb-btn" id="btn-backup" title="バックアップ管理" aria-label="バックアップ管理" ><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 3v6h9V3M7 21v-8h10v8M13 5v1"/></svg></button>
     </div>
   </div>
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7"></span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=weak25">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -4477,7 +4500,6 @@ function paint7(){
  $('run7').hidden=ready
  $('switch7').disabled=busyD
  $('switch7').textContent=route7?.active?'取り込み前の試用版に戻す':'取り込み済みの記録に戻る'
- $('state7').textContent=ready?(route7.active?'取り込み済み':'取り込み前を表示中'):''
  $('summary7').textContent=ready?('取り込み時　'+route7.info+'。切り替え後も両方の記録は残ります。'):(verified7?'同じ問題の成績は新しい方を優先し、メモと画像は両方残します。':'')
 }
 function open7(name,create=false){
