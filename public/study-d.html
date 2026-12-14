@@ -1115,6 +1115,15 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 #quotes23{max-height:78dvh;overflow:auto}
 #quotes23 button{display:block;width:100%;line-height:1.65;font-size:14px;text-align:left;background:#eff8f6;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
 #quotes23 button:last-child{text-align:center;background:white}
+</style><style>
+#pg-home .year-scroll.wheel24{scroll-snap-type:none}
+#pg-stats,#pg-weak{padding-top:env(safe-area-inset-top)}
+#pg-stats .stats-inner{padding-top:0}
+#pickD.notes24 .closeD{display:grid;place-items:center;width:40px;height:40px;padding:0;margin:0 0 10px 10px;border-radius:50%;background:#eff4f4;color:#46595a}
+#pickD.notes24 .closeD:hover{background:#dcf1ed;color:#007d75}
+#pickD.notes24 #actions12{margin:0 0 12px;min-height:40px}
+#pickD.notes24 #actions12 button{min-height:40px}
+#pickD.notes24 #actions12 button:first-child{flex:1.6}
 </style></head>
 <body>
 <div id="pg-home" class="page with-nav">
@@ -1127,7 +1136,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   <div id="runtime-banner" class="runtime-banner hidden"></div>
   <div class="scroll-area">
     <div class="inner">
-      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7"></span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=memo23">放射線科専門医に切替 ›</a></div><div class="home-title">
+      <div class="switchD" style="display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:11px;color:#64646c"><span id="state7"></span><a style="background:#e2f6f2;color:#00746e;border-radius:18px;padding:7px 12px" href="../../resident/public/study-d.html?v=nav24">放射線科専門医に切替 ›</a></div><div class="home-title">
         <p id="home-subtitle">2016〜2025年 計824問</p>
       </div>
 
@@ -1264,13 +1273,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   </div>
 </div>
 
-<div id="pg-stats" class="page with-nav hidden">
-  <div class="topbar">
-    <span class="topbar-title">学習記録</span>
-    <div class="topbar-actions">
-      <button class="tb-btn" id="btn-stats-home">ホーム</button>
-    </div>
-  </div>
+<div id="pg-stats" class="page with-nav hidden" role="region" aria-label="学習記録">
   <div class="scroll-area">
     <div class="inner stats-inner">
       <div class="ov-grid" id="ov-grid"></div>
@@ -1284,9 +1287,8 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
   </div>
 </div>
 
-<div id="pg-weak" class="page with-nav hidden">
- <div class="topbar"><span class="topbar-title">弱点</span></div>
- <div class="scroll-area"><div class="inner"><div class="home-card">
+<div id="pg-weak" class="page with-nav hidden" role="region" aria-label="弱点">
+  <div class="scroll-area"><div class="inner"><div class="home-card">
  <h2 class="hc-head">重点的に復習したい問題</h2>
  <div id="signals8"></div><p class="weak-intro">気になる項目をタップすると最大５問を解き直せます。直近の解答で判定し、同じ問題が複数の項目に入ることがあります。繰り返しは通算２回以上の誤答、７日以上は前回の正解からの間隔です。</p><p class="weak-intro">分野別では５問以上採点した分野のうち、繰り返しの誤答や自信度を考慮して最大４分野を表示します。旧版で初回の結果が不明な問題は初回集計から除きます。</p>
  <div id="weak-cats"></div></div></div></div>
@@ -1361,7 +1363,7 @@ summary{padding:12px;font-size:14px;cursor:pointer}dialog{width:min(92vw,540px);
 </div>
 
 <dialog id="quotes23" aria-label="引用する内容を選択"></dialog>
-<dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="pickTitleD"></h3><div id="actions12" class="row12" hidden><button class="act12" onclick="openIdeas12()">あとで調べる</button><button class="act12" onclick="openPersonal13()">Anki</button></div><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off"><div id="listD"></div><button id="playD"></button></dialog>
+<dialog id="pickD"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><div id="actions12" class="row12" hidden><button class="act12" onclick="openIdeas12()">あとで調べる</button><button class="act12" onclick="openPersonal13()">Anki</button></div><input id="termD" type="search" aria-label="年度・問題番号・キーワード" placeholder="例　2024-61、MRI など" autocomplete="off"><div id="listD"></div><button id="playD"></button></dialog>
 <dialog id="newsDialogD" aria-labelledby="newsHead10"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><h3 id="newsHead10">最新テーマ</h3><div class="row12" id="toolbar12"><button class="act12" onclick="openIdeas12()">あとで調べる</button></div><div id="nav10"></div><div id="body10"></div><div id="related10">関連する過去問を探す<div id="tagsD"></div></div></dialog>
 <dialog id="dialog9"><button class="closeD" onclick="this.parentNode.close()">閉じる</button><div class="week-summary9" id="recap9"></div><button class="btn btn-primary" id="again9">もう一度解く</button></dialog>
 <dialog id="ideas12" class="tools12" aria-labelledby="ideaHeading12">
@@ -3698,7 +3700,28 @@ async function requestPersistentStorage() {
   }
 }
 
+function wheelRow24(row){
+  const card=row.closest('.home-card')
+  // Let swipes and horizontal trackpad gestures use native scrolling.
+  card.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch')row.classList.remove('wheel24')
+  },{passive:true})
+  card.addEventListener('wheel',e=>{
+    if(e.defaultPrevented||!e.cancelable||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||
+       Math.abs(e.deltaY)<=Math.abs(e.deltaX))return
+    const limit=row.scrollWidth-row.clientWidth
+    if(limit<=0||(e.deltaY<0?row.scrollLeft<=Math.min(2,limit/3):row.scrollLeft>=limit-Math.min(2,limit/3)))return
+    const unit=e.deltaMode===1?16:e.deltaMode===2?row.clientWidth:1
+    const step=Math.sign(e.deltaY)*Math.max(1,Math.abs(e.deltaY)*unit)
+    e.preventDefault()
+    row.classList.add('wheel24')
+    row.scrollLeft+=step
+  },{passive:false})
+}
+
 function wireEvents() {
+  wheelRow24($('year-grid'))
+  wheelRow24($('groupD'))
   $("bn-home")?.addEventListener("click", async () => {
     await renderHome();
     showPage("pg-home");
@@ -3777,11 +3800,6 @@ function wireEvents() {
   });
   $("btn-retry")?.addEventListener("click", () => {
     void retryWrong();
-  });
-
-  $("btn-stats-home")?.addEventListener("click", async () => {
-    await renderHome();
-    showPage("pg-home");
   });
 
   $("btn-search-home")?.addEventListener("click", async () => {
@@ -4198,8 +4216,11 @@ async function pickD(notes=false){
  input.placeholder=notes?'学習メモ・問題を検索':'例　2024-61、MRI など'
  const chosen=new Set()
  input.value=''
- $('pickTitleD').hidden=!notes
- $('pickTitleD').textContent=notes?'ノート':''
+ dialog.classList.toggle('notes24',notes)
+ dialog.setAttribute('aria-label',notes?'ノート':'問題検索')
+ const close=dialog.querySelector('.closeD')
+ close.setAttribute('aria-label','閉じる')
+ close.innerHTML=notes?'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>':'閉じる'
  function paint(){
   const term=input.value.trim().normalize('NFKC').toLowerCase()
   const number=/^(?:(\d{4})[-年 ]+)?(\d{1,3}(?:[-,、]\d{1,3})*)$/.exec(term)
